@@ -135,7 +135,7 @@ export class SetupConfigProvider {
   private savedPaymentHandles: SavedPaymentHandle[] = [];
   private deletedPaymentHandlesIds: string[] = [];
   tradeMarkLogos: any = [];
-  cardsList: any = this.utilService.cardsList;
+  cardsList: any;
   set savedAddresses(addresses: any[]) {
     this._savedAddresses = addresses;
   }
@@ -169,6 +169,7 @@ export class SetupConfigProvider {
     private globalStateService: GlobalStateService,
     private whitelabelService: WhitelabellingService
   ) {
+    this.cardsList = this.utilService.cardsList;
     this.registerConfigurationListener();
     communication.sendLoaded();
   }

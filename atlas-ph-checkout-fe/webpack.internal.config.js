@@ -1,185 +1,257 @@
-const { angularWebpackPlugin } = require("@ngtools/webpack");
-const htmlWebpackPlugin = require("html-webpack-plugin");
-const miniCssExtractPlugin = require("mini-css-extract-plugin");
-const path = require("path");
-const terserPlugin = require("terser-webpack-plugin");
-const tsconfigPathsPlugin = require("tsconfig-paths-webpack-plugin");
-const webpack = require("webpack");
-const { noEmitOnErrorsPlugin } = require("webpack");
+const { AngularWebpackPlugin } = require('@ngtools/webpack');
+const HtmlWebpackPlugin = require('html-webpack-plugin');
+const MiniCssExtractPlugin = require('mini-css-extract-plugin');
+const path = require('path');
+const TerserPlugin = require('terser-webpack-plugin');
+const TsconfigPathsPlugin = require('tsconfig-paths-webpack-plugin');
+const webpack = require('webpack');
+const { existsSync } = require('fs');
 
-const entryPoints = ["scripts", "main"];
+module.exports = (env = { debug: false }) => {
+  const isDebug = Boolean(env.debug);
+  const projectRoot = __dirname;
+  const srcPath = path.join(projectRoot, 'internal/src');
+  const distPath = path.join(projectRoot, 'internal/dist');
 
-module.exports = function (env) {
-  console.log("Environment:", env);
-  let config = {
-    // mode: env && env.debug ? "development" : "production",
-    mode: "development",
-    devtool: "source-map",
+  // Validate critical paths with better error messages
+  const requiredPaths = {
+    template: path.join(srcPath, 'index.ejs'),
+    entry: path.join(srcPath, 'main.ts'),
+    styles: path.join(srcPath, 'styles/styles.scss'),
+    tsConfig: path.join(srcPath, 'tsconfig.app.json')
+  };
+
+  Object.entries(requiredPaths).forEach(([key, filePath]) => {
+    if (!existsSync(filePath)) {
+      throw new Error(`Missing required ${key} file at: ${filePath}`);
+    }
+  });
+
+  // Base configuration
+  const config = {
+    mode: isDebug ? 'development' : 'production',
+    devtool: isDebug ? 'eval-cheap-module-source-map' : 'source-map',
+    stats: {
+      errorDetails: true,
+      children: true,
+      assets: true,
+      modules: false
+    },
+    infrastructureLogging: {
+      level: 'verbose'
+    },
     resolve: {
-      extensions: [".ts", ".js", ".mjs", ".ejs"],
-      modules: ["./node_modules"],
-      plugins: [new tsconfigPathsPlugin()]
+      extensions: ['.ts', '.js', '.mjs'],
+      plugins: [
+        new TsconfigPathsPlugin({
+          configFile: requiredPaths.tsConfig,
+          logLevel: 'INFO',
+          extensions: ['.ts', '.js']
+        })
+      ],
+      symlinks: false
     },
     entry: {
       main: [
-        "./internal/src/polyfills.ts",
-        "./internal/src/main.ts",
-        "./internal/src/styles/styles.scss"
-      ]
+        path.join(srcPath, 'polyfills.ts'),
+        requiredPaths.entry,
+        requiredPaths.styles
+      ],
+      ...(isDebug && {
+        scripts: [
+          `${require.resolve('script-loader')}!../atlas-psp-hosted/frontend/common/credit-cards.js`
+        ]
+      })
     },
     output: {
-      path: path.resolve(__dirname, "internal/dist"),
-      filename: "[name].[fullhash].bundle.js",
-      chunkFilename: "[id].[fullhash].chunk.js"
+      path: distPath,
+      filename: isDebug ? '[name].bundle.js' : '[name].[contenthash].bundle.js',
+      chunkFilename: isDebug ? '[id].chunk.js' : '[id].[contenthash].chunk.js',
+      publicPath: '/',
+      clean: true,
+      assetModuleFilename: 'assets/[hash][ext][query]'
     },
     module: {
       rules: [
         {
           test: /\.html$/,
-          loader: "html-loader"
+          use: [{
+            loader: 'html-loader',
+            options: {
+              minimize: !isDebug,
+              sources: false
+            }
+          }]
         },
         {
-          test: /\.(svg|jpg|png|gif|otf|ttf|woff|woff2|cur|ani)$/,
-          loader: "url-loader",
-          options: {
-            name: "[name].[hash:20].[ext]",
-            limit: 10000
+          test: /\.(svg|jpg|png|gif|otf|ttf|woff|woff2|cur|ani)$/i,
+          type: 'asset/resource',
+          generator: {
+            filename: 'assets/[path][name][ext]'
           }
         },
         {
-          exclude: [path.join(__dirname, "internal/src/styles/styles.scss")],
-          test: /\.scss$|\.sass$/,
+          test: /\.component\.(scss|sass)$/,
           use: [
+            'to-string-loader',
             {
-              loader: "to-string-loader"
-            },
-            {
-              loader: "css-loader",
+              loader: 'css-loader',
               options: {
-                sourceMap: false,
-                importLoaders: 1
+                esModule: false,
+                sourceMap: isDebug
               }
             },
             {
-              loader: "postcss-loader"
-            },
-            {
-              loader: "sass-loader"
+              loader: 'sass-loader',
+              options: {
+                sourceMap: isDebug,
+                sassOptions: {
+                  outputStyle: isDebug ? 'expanded' : 'compressed'
+                }
+              }
             }
-          ]
+          ],
+          exclude: [requiredPaths.styles]
         },
         {
           test: /\.(scss|sass)$/,
           use: [
             MiniCssExtractPlugin.loader,
             {
-              loader: "css-loader",
+              loader: 'css-loader',
               options: {
-                sourceMap: false,
+                sourceMap: isDebug,
                 importLoaders: 1
               }
             },
-            "postcss-loader",
-            "sass-loader"
+            'postcss-loader',
+            {
+              loader: 'sass-loader',
+              options: {
+                sourceMap: isDebug
+              }
+            }
           ],
-          include: [path.join(__dirname, "internal/src/styles/styles.scss")]
+          include: [requiredPaths.styles]
         },
         {
           test: /\.ts$/,
           use: [
             {
-              loader: "ts-loader",
+              loader: '@ngtools/webpack',
               options: {
-                configFile: path.resolve(__dirname, "tsconfig.app.json")
+                directTemplateLoading: false,
+                jitMode: isDebug
               }
             }
-          ]
-        },
-        {
-          test: /\.ts$/,
-          loader: "@ngtools/webpack"
+          ],
+          exclude: /node_modules/
         }
       ]
     },
     plugins: [
-      new noEmitOnErrorsPlugin(),
       new webpack.ProgressPlugin(),
-      new htmlWebpackPlugin({
-        template: "./internal/src/index.ejs",
-        filename: "./index.html",
-        intect: true,
-        chunksSortMode: function sort(left, right) {
-          const leftIndex = left.names
-            ? entryPoints.indexOf(left.names[0])
-            : -1;
-          const rightIndex = right.names
-            ? entryPoints.indexOf(right.names[0])
-            : -1;
-
-          // Handle cases where names are not defined
-          if (leftIndex === -1 || rightIndex === -1) {
-            return leftIndex === -1 ? 1 : -1;
-          }
-
-          return leftIndex - rightIndex;
+      new HtmlWebpackPlugin({
+        template: requiredPaths.template,
+        filename: 'index.html',
+        inject: 'body',
+        chunksSortMode: 'auto',
+        minify: !isDebug && {
+          collapseWhitespace: true,
+          removeComments: true,
+          removeRedundantAttributes: true,
+          useShortDoctype: true,
+          minifyCSS: true,
+          minifyJS: true
         },
-        // Pass any necessary options here
-        minify:
-          env && env.debug
-            ? false
-            : {
-              collapseWhitespace: true,
-              removeComments: true,
-              removeRedundantAttributes: true,
-              useShortDoctype: true
-            }
+        showErrors: true,
+        cache: true
       }),
       new MiniCssExtractPlugin({
-        filename: "[name].bundle.css",
-        ignoreOrder: false
+        filename: isDebug ? '[name].css' : '[name].[contenthash].css',
+        chunkFilename: isDebug ? '[id].css' : '[id].[contenthash].css',
+        ignoreOrder: true
       }),
-      new angularWebpackPlugin({
-        tsConfigPath: path.join(__dirname, "internal/src/tsconfig.app.json"),
-        entryModule: path.join(
-          __dirname,
-          "internal/src/app/app.module#AppModule"
-        ),
-        sourceMap: true
+      new AngularWebpackPlugin({
+        tsConfigPath: requiredPaths.tsConfig,
+        entryModule: path.join(srcPath, 'app/app.module#AppModule'),
+        sourceMap: isDebug,
+        jitMode: isDebug
+      }),
+      new webpack.DefinePlugin({
+        'process.env': JSON.stringify({
+          NODE_ENV: isDebug ? 'development' : 'production',
+          DEBUG: isDebug
+        })
+      }),
+      new webpack.ProvidePlugin({
+        process: 'process/browser'
       })
     ],
     optimization: {
-      minimize: !(env && env.debug === "true"),
+      minimize: !isDebug,
       minimizer: [
         new TerserPlugin({
+          parallel: true,
+          extractComments: false,
           terserOptions: {
-            output: {
-              comments: false
-            },
             compress: {
-              warnings: false
-            }
+              warnings: false,
+              drop_console: !isDebug,
+              pure_funcs: isDebug ? [] : ['console.log']
+            },
+            mangle: !isDebug,
+            output: {
+              comments: false,
+              beautify: isDebug
+            },
+            sourceMap: isDebug
           }
         })
-      ]
+      ],
+      splitChunks: {
+        chunks: 'all',
+        minSize: 30000,
+        maxSize: 244000,
+        cacheGroups: {
+          defaultVendors: {
+            test: /[\\/]node_modules[\\/]/,
+            priority: -10,
+            reuseExistingChunk: true,
+            name: 'vendors'
+          },
+          default: {
+            minChunks: 2,
+            priority: -20,
+            reuseExistingChunk: true
+          }
+        }
+      },
+      runtimeChunk: {
+        name: 'runtime'
+      }
     },
-    node: {
-      global: true,
-      __filename: "mock",
-      __dirname: "mock"
+    performance: {
+      hints: isDebug ? false : 'warning',
+      maxAssetSize: 512000,
+      maxEntrypointSize: 512000,
+      assetFilter: (assetFilename) => {
+        return !/\.(map|svg|jpg|png)$/.test(assetFilename);
+      }
     },
-    stats: {
-      errorDetails: true // Enable detailed error information
+    cache: {
+      type: 'filesystem',
+      buildDependencies: {
+        config: [__filename]
+      }
     }
   };
 
-  if (env && env.debug === "true") {
-    config.entry.scripts = [
-      "script-loader!../atlas-psp-hosted/frontend/common/credit-cards.js"
-    ];
+  if (isDebug) {
     config.plugins.push(
       new webpack.ContextReplacementPlugin(
-        /angular(\\|\/)core/,
-        path.join(__dirname, "/internal/src"),
+        /angular(\\|\/)core(\\|\/)/,
+        srcPath,
         {}
       )
     );

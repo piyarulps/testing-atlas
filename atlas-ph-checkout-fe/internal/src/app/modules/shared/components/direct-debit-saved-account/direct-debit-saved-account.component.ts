@@ -44,10 +44,9 @@ export class DirectDebitSavedAccountComponent implements OnInit {
   pageSize = 3;
   merchantConfig: any = {};
   isPayOut: boolean;
-  paymentMethod = this.setupConfigProvider.directDebitType;
-  paymentMethodLowerCase =
-    this.paymentMethod && this.paymentMethod.toLowerCase();
-  directDebitFields = DIRECT_DEBIT_FIELDS[this.paymentMethod] || [];
+  paymentMethod :any;
+  paymentMethodLowerCase:any;
+  directDebitFields:any;
 
   constructor(
     public paymentHandleService: PaymentHandleService,
@@ -60,7 +59,12 @@ export class DirectDebitSavedAccountComponent implements OnInit {
     private router: Router,
     private configService: ConfigService,
     private paymentFailureService: PaymentFailureService
-  ) {}
+  ) {
+    this.paymentMethod = this.setupConfigProvider.directDebitType;
+    this.paymentMethodLowerCase =
+    this.paymentMethod && this.paymentMethod.toLowerCase();
+    this.directDebitFields  = DIRECT_DEBIT_FIELDS[this.paymentMethod] || [];
+  }
 
   ngOnInit() {
     this.isMobileLayout = this.configService.getLayout() === 'mobile';

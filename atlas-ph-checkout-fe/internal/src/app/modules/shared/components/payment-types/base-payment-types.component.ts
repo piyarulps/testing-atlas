@@ -23,7 +23,7 @@ import { WhitelabellingService } from './../../../../services/whitelabelling.ser
 
 @Directive()
 export abstract class BasePaymentTypesComponent implements OnInit, OnDestroy {
-  allPaymentMethods = this.utilService.clone(PAYMENT_METHODS);
+  allPaymentMethods :any;
   paymentMethods: any[] = [];
   selectedPaymentMethod: any = {};
   configSubscription: Subscription;
@@ -52,7 +52,9 @@ export abstract class BasePaymentTypesComponent implements OnInit, OnDestroy {
     protected configService: ConfigService,
     protected globalStateService: GlobalStateService,
     protected whitelabellingService: WhitelabellingService
-  ) {}
+  ) {
+    this.allPaymentMethods = this.utilService.clone(PAYMENT_METHODS);
+  }
 
   ngOnInit() {
     this.arrangeHeading();

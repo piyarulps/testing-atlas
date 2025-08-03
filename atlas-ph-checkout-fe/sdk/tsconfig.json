@@ -1,0 +1,10 @@
+{
+  "extends": "../tsconfig-angular.json",
+  "compilerOptions": {
+    "outDir": "../out-tsc/sdk",
+    "baseUrl": "./",
+    "module": "es2020"
+  },
+  "include": ["**/*"],
+  "exclude": ["**/*.spec.ts"]
+}

@@ -14,7 +14,7 @@ import { BaseCreditDebitCardsComponent } from './../../../shared/components/cred
   styleUrls: ['mobile-credit-debit-cards.component.scss']
 })
 export class MobileCreditDebitComponent extends BaseCreditDebitCardsComponent {
-  allPaymentMethods: any[] = this.utilService.clone(PAYMENT_METHODS);
+  allPaymentMethods: any[] ;
   newCardObject: any = {};
   savedCardsObject: any = {};
   SAVED_CARDS_IMAGES_HEIGHT = '15px';
@@ -28,6 +28,7 @@ export class MobileCreditDebitComponent extends BaseCreditDebitCardsComponent {
     protected router: Router,
     private utilService: UtilService
   ) {
+    
     super(
       globalStateService,
       setupConfigProvider,
@@ -35,6 +36,7 @@ export class MobileCreditDebitComponent extends BaseCreditDebitCardsComponent {
       paymentFailureService,
       router
     );
+    this.allPaymentMethods = this.utilService.clone(PAYMENT_METHODS);
   }
 
   ngOnInit() {

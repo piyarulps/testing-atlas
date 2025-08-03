@@ -54,7 +54,7 @@ export class AddNewCreditDebitCardComponent implements OnInit {
     src: ''
   };
   selectedCard = this.defaultCard;
-  cards: any = this.utilService.cardsList;
+  cards: any ;
   address: any;
   cardPipe: Function;
   cardMask: Array<any>;
@@ -92,6 +92,7 @@ export class AddNewCreditDebitCardComponent implements OnInit {
     private communicationProvider: CommunicationProvider,
     private redirectionHandlerService: RedirectionHandlerService
   ) {
+    this.cards = this.utilService.cardsList;
     this.cardPipe = this.pipeCard();
     this.cardMask = this.prepareMask(20);
     this.translate.use(

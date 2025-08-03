@@ -39,9 +39,9 @@ export class DirectDebitNewAccountComponent implements OnInit {
   errorMsg: string;
   accountForm: FormGroup;
   isMobileLayout: boolean;
-  paymentMethod = this.setupConfigProvider.directDebitType;
-  directDebitFields = DIRECT_DEBIT_FIELDS[this.paymentMethod] || [];
-  fieldValidators = DIRECT_DEBIT_VALIDATORS[this.paymentMethod] || {};
+  paymentMethod :any;
+  directDebitFields:any;
+  fieldValidators:any;
   theme: string = '';
 
   constructor(
@@ -55,7 +55,11 @@ export class DirectDebitNewAccountComponent implements OnInit {
     private configService: ConfigService,
     private paymentFailureService: PaymentFailureService,
     public translate: TranslateService
-  ) {}
+  ) {
+    this.paymentMethod = this.setupConfigProvider.directDebitType;
+    this.directDebitFields = DIRECT_DEBIT_FIELDS[this.paymentMethod] || [];
+    this.fieldValidators = DIRECT_DEBIT_VALIDATORS[this.paymentMethod] || {};
+  }
 
   ngOnInit(): void {
     this.isMobileLayout = this.configService.getLayout() === 'mobile';

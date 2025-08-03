@@ -50,7 +50,7 @@ export class UsedDebitCreditCardComponent implements OnInit {
   accountConfig: any = {};
   isPayOut: boolean;
   cvvMask: Array<any> = this.prepareMask(4);
-  cardsList: any = this.utilService.cardsList;
+  cardsList: any ;
   paymentInProgress: boolean;
 
   constructor(
@@ -65,7 +65,9 @@ export class UsedDebitCreditCardComponent implements OnInit {
     private router: Router,
     private configService: ConfigService,
     private paymentFailureService: PaymentFailureService
-  ) {}
+  ) {
+    this.cardsList = this.utilService.cardsList;
+  }
 
   ngOnInit() {
     this.isMobileLayout = this.configService.getLayout() === 'mobile';

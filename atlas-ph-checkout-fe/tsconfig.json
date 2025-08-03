@@ -1,22 +1,35 @@
 {
   "compilerOptions": {
-    "target": "es5",
-    "module": "commonjs",
+    "target": "es2020",
+    "module": "es2020",
     "moduleResolution": "node",
     "sourceMap": true,
     "experimentalDecorators": true,
-    "removeComments": false,
+    "emitDecoratorMetadata": true,
+    "skipLibCheck": true,
+    "strict": false,
     "noImplicitAny": false,
-    "noUnusedLocals": false,
+    "strictNullChecks": false,
+    "baseUrl": "./",
+    "paths": {
+      "@app/*": ["src/app/*"],
+      "@env/*": ["src/environments/*"]
+    },
     "typeRoots": [
       "node_modules/@types"
     ],
     "lib": [
-      "es2015",
+      "es2020",
       "dom"
     ]
   },
+  "include": [
+    "src/**/*",
+    "sdk/**/*",
+    "internal/src/**/*"
+  ],
   "exclude": [
-    "node_modules"
+    "node_modules",
+    "**/*.spec.ts"
   ]
 }
