@@ -1,0 +1,127 @@
+@import "variables.scss";
+@import "mixin.scss";
+
+.info-title {
+  height: $row-height__small;
+  padding-left: 25px;
+  color: #3d3d3d;
+  font-size: 15px;
+  font-weight: 600;
+  text-align: left;
+  border-bottom: solid 1px $border-color;
+  > p {
+    display: inline-block;
+    vertical-align: middle;
+  }
+}
+
+.form-input-container {
+  position: relative;
+  float: left;
+  @include display-flex(center);
+  justify-content: space-between;
+  width: 100%;
+  height: $row-height;
+  font-size: 19px;
+  border-bottom: solid 1px $border-color;
+  @include box-sizing(border-box);
+  &[disabled] {
+    background-color: $accent-background-color;
+
+    #cards-form-name, #cards-form-card {
+      color: #999999;
+      border-left: solid 5px #fafafa;
+    }
+  }
+  input {
+    float: left;
+    width: 100%;
+    height: 100%;
+    padding: 23px 20px 23px 20px;
+    background-color: transparent;
+    color: #333333;
+    font-size: inherit;
+    letter-spacing: -0.5px;
+    border: none;
+    border-left: solid 5px transparent;
+    @include transition(all .2s ease-out, -webkit-box-shadow 0ms);
+    @include box-sizing(border-box);
+    &:focus, &:not(.empty) {
+      padding-bottom: 17px;
+      padding-top: 30px;
+    }
+
+    &.ng-dirty {
+      &.ng-valid {
+        border-left-color: #78e985;
+      }
+
+      &.ng-invalid {
+        border-left-color: #eb6266;
+      }
+    }
+
+    &.ng-dirty:focus {
+      &.ng-invalid {
+        & ~ .form-input-error {
+          display: block;
+          transform: none;
+        }
+      }
+    }
+  }
+  span.form-input-container {
+    border-bottom: none;
+  }
+}
+
+.form-input-error {
+  position: absolute;
+  bottom: 0;
+  left: 26px;
+  display: none;
+  margin: 0px;
+  color: #d31b22;
+  font-size: 11px;
+  letter-spacing: -0.2px;
+  text-align: left;
+}
+
+span.form-input-container {
+  float: left;
+  width: 50%;
+  &:nth-of-type(2n) {
+    border-left: solid 1px $border-color;
+  }
+}
+
+.form-input-container {
+  .form-input-label {
+    position: absolute;
+    top: calc((100% - 15px) / 2);
+    left: 26px;
+    margin: 0;
+    color: #adadad;
+    font-size: 15px;
+    letter-spacing: -0.4px;
+    text-align: left;
+    pointer-events: none;
+    @include transition(all .2s ease-out);
+  }
+}
+
+@media (max-width: 500px), (max-height: 700px) {
+  .info-title
+   {
+    height: $row-height__small--mobile;
+    font-size: 14px;
+  }
+  .form-input-container {
+    height: $row-height--mobile;
+    font-size: 18px;
+    .form-input-label {
+      top: calc((100% - 12px) / 2);
+      font-size: 12px;
+    }
+  }
+}

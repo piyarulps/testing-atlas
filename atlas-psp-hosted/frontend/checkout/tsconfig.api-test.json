@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "module": "amd",
+    "importHelpers": false
+  },
+  "include": [
+    "api-test/**/*"
+  ]
+}

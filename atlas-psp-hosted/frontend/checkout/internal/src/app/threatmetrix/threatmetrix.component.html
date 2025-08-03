@@ -1,0 +1,8 @@
+<div *ngIf="threatMetrixEnabled">
+    <script type="text/javascript" [src]="threatMetrixUrl"></script>
+    <noscript>
+        <iframe style="display: none" 
+            [src]="threatMetrixUrl">
+        </iframe>
+    </noscript>
+</div>

@@ -1,0 +1,8 @@
+<div class="overlay"
+     [@overlayState]="modalStateService.overlayState"
+     [tabindex]="-1"
+     (@overlayState.done)="triggerHandler($event)">
+</div>
+<div id="modal-container" [ngStyle]="{'display': modalStateService.isModalVisible ? 'block' : 'none'}">
+    <app-modal></app-modal>
+</div>

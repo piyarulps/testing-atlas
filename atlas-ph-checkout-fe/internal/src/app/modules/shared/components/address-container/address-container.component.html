@@ -1,0 +1,62 @@
+<div
+  class="checkout-app-address-container"
+  [ngClass]="{ mobile: isMobileLayout, transparent: mode != 'create' }"
+>
+  <div class="row" *ngIf="selectedAddress">
+    <div class="col-5">
+      <h4 class="side-heading mb-2">
+        Billing Address
+      </h4>
+    </div>
+    <div class="col-7 text-right edit-billing-block" *ngIf="!blockEditBillingDetails">
+      <a (click)="changeAddress()" tabindex="0">Change</a>
+    </div>
+  </div>
+  <div class="row selected-address-block" *ngIf="selectedAddress">
+    <div class="col-sm-12">
+      <div *ngIf="selectedAddress.nickName">
+        <h6 class="name inline-block">
+          {{ selectedAddress.nickName }}
+        </h6>
+      </div>
+      <div class="address text-truncate" *ngIf="!selectedAddress.nickName">
+        <span  tooltip="{{getAddressString(selectedAddress)}}" tooltipPlacement="top">{{ getAddressString(selectedAddress) }}</span>
+      </div>
+    </div>
+    <div class="col-sm-12" *ngIf="selectedAddress.nickName">
+      <div class="address text-truncate">
+          <span  tooltip="{{getAddressString(selectedAddress)}}" tooltipPlacement="top">{{ getAddressString(selectedAddress) }}</span>
+      </div>
+    </div>
+  </div>
+  <div class="row no-address-info-block" *ngIf="!selectedAddress">
+    <div class="col-sm-12">
+      <div class="address">You don't have any saved addresses</div>
+      <a
+        class="add-address clearfix mt10"
+        tabindex="0"
+        (click)="addNewAddress()"
+        >Add New</a
+      >
+    </div>
+  </div>
+  <div
+    [ngClass]="{
+      'panel-selection': !isMobileLayout,
+      'slide-in': !isMobileLayout && showAddressManageSection,
+      'slide-out': !isMobileLayout && !showAddressManageSection,
+      'pop-up-overlay': isMobileLayout,
+      'slide-up': isMobileLayout && showAddressManageSection,
+      'slide-down': isMobileLayout && !showAddressManageSection
+    }"
+  >
+    <div [class.checkout-app-pop-up]="isMobileLayout">
+      <div [class.pop-up-container]="isMobileLayout">
+        <app-address-form *ngIf="addressFormEnabled"></app-address-form>
+        <app-address-listing
+          *ngIf="addressListingEnabled"
+        ></app-address-listing>
+      </div>
+    </div>
+  </div>
+</div>

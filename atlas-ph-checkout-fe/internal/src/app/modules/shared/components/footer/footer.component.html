@@ -1,0 +1,15 @@
+<div class="footer-container" [class.mobile]="isMobileLayout">
+    <div class="left">
+        <img *ngIf="setupConfigProvider.imageBank.footerLogo != ''" [src]="setupConfigProvider.imageBank.footerLogo">
+    </div>
+    <div class="center">
+        <p>{{setupConfigProvider.footerText}}</p>
+    </div>
+    <div class="right">
+        <ng-container *ngFor="let icon of setupConfigProvider.imageBank.trustMarkerLogos">
+            <div class="img-wrapper">
+                <img *ngIf="icon != ''" [src]="icon" alt="trust-mark-logos">
+            </div>
+        </ng-container>
+    </div>
+</div>

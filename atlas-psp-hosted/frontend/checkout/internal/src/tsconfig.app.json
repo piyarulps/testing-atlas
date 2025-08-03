@@ -1,0 +1,18 @@
+{
+  "extends": "../../tsconfig-angular.json",
+  "compilerOptions": {
+    "outDir": "internal/src/out-tsc/app",
+    "paths": {
+      "tslib" : ["../../node_modules/tslib/tslib.d.ts"]
+    },
+  },
+  "include": [
+    "**/*.ts"
+  ],
+  "exclude": [
+    "../../node_modules",
+    "../../typings",
+    "test.ts",
+    "**/*.spec.ts"
+  ]
+}

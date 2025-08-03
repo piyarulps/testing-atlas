@@ -1,0 +1,17 @@
+{
+  "extends": "../../tsconfig-angular.json",
+  "compilerOptions": {
+    "outDir": "internal/src/out-tsc/spec",
+    "paths": {
+      "tslib" : ["../../node_modules/tslib/tslib.d.ts"]
+    },
+    "types": [
+      "jasmine",
+      "node"
+    ]
+  },
+  "files": [
+    "test.ts",
+    "polyfills.ts"
+  ]
+}

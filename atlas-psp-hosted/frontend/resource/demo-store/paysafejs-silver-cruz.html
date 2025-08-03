@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="static/bootstrap/3.3.7/css/bootstrap.min.css">
+    <link rel="stylesheet" href="static/bootstrap/3.3.7/css/bootstrap-theme.min.css">
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,400i,600,600i,700,800|Ubuntu:400,500,700" rel="stylesheet">
+    <link rel="shortcut icon" href="images/logo.jpg" />
+    <link rel="stylesheet" href="main.css">
+    <script src="https://hosted.paysafe.com/hosted/js/v1/latest/paysafe.min.js"></script>
+    <title>PAYS store - Silver Cruz</title>
+    <meta name="format-detection" content="telephone=no">
+  </head>
+  <body style="color: #333333;">
+    <nav class="navbar navbar-static-top" style="background-color: white; background-image: none; height: 120px; margin-bottom: 0px;">
+      <div class="container">
+        <div class="row">
+          <div class="navbar-header">
+            <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+              <span class="sr-only">Toggle navigation</span>
+              <span class="icon-bar"></span>
+              <span class="icon-bar"></span>
+              <span class="icon-bar"></span>
+            </button>
+            <a class="navbar-brand" href="index.html" style="height: auto; padding-top: 22px; padding-bottom: 23px;">
+                <img src="images/logo.png"/>
+            </a>
+          </div>
+          <div id="navbar" class="navbar-collapse collapse" style="padding-top: 35px; max-height: 80%;">
+            <ul class="nav navbar-nav main-nav">
+              <li class="active">FRESH IN</li>
+              <li>LADIES</li>
+              <li>MEN</li>
+              <li>BLOG</li>
+              <li>CONTACT</li>
+            </ul>
+            <ul class="nav navbar-nav pull-right">
+              <li>
+                <img src="images/search.png"/>
+              </li>
+              <li>
+                <img src="images/shopping-cart.png"/>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </nav>
+    <div class="container" style="width: 100%; padding-bottom: 74px;">
+      <div class="row">
+        <div class="vertical-align content-background">
+            <div class="centered-div checkout-main">
+                <div class="col-md-6 paysafe-js paysafe-js-details-description">
+                    <img src="images/paysafejs/silver-cruz.jpg" id="watch-image" style="margin-top: 55px; margin-left: 105px;">
+                    <p class="title">Silver Cruz</p>
+                    <p class="overview">Brushed silver, White watch face</p>
+                    <p class="price">$129</p>
+                </div>
+                <div class="col-md-6 paysafe-js-form">
+                    <div class="form-content">
+                        <div class="row">
+                            <div class="col-xs-6">
+                                <span class="label">FIRST NAME:</span>
+                            </div>
+                            <div class="col-xs-6 second">
+                                <span class="label">LAST NAME:</span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-6">
+                                <input type="text" name="first-name" value="Thomas"/>
+                            </div>
+                            <div class="col-xs-6 second">
+                            <input type="text" name="last-name" value="Jenkins"/>
+                            </div>
+                        </div>
+
+                        <div class="row" style="margin-top: 20px;">
+                            <div class="col-xs-12">
+                                <span class="label">EMAIL:</span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12">
+                                <input type="text" name="email" style="width: 440px;" value="thomasjenkins@gmail.com"/>
+                            </div>
+                        </div>
+
+                        <div class="row" style="margin-top: 20px;">
+                            <div class="col-xs-6">
+                                <span class="label">HOUSE NUMBER:</span>
+                            </div>
+                            <div class="col-xs-6 second">
+                                <span class="label">POSTCODE:</span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-6">
+                                <input type="text" name="house-number" value="59"/>
+                            </div>
+                            <div class="col-xs-6 second">
+                            <input type="text" name="postcode" value="E10 6LW"/>
+                            </div>
+                        </div>
+
+                        <div class="row" style="margin-top: 20px; margin-left: 0px;">
+                            <img src="images/logos/maestro.png" style="margin-right: 32px;"/>
+                            <img src="images/logos/mastercard.png" style="margin-right: 27px;"/>
+                            <img src="images/logos/visa.png" style="margin-right: 31px;"/>
+                            <img src="images/logos/amex.png"/>
+                        </div>
+                        
+                        <div class="row" style="margin-top: 20px;">
+                            <div class="col-xs-12">
+                                <span class="label">CARD NUMBER:</span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-12" style="width: 440px;" id="card-number"></div>
+                            <div id="card-brand-logo"></div>
+                        </div>
+                        
+                        <div class="row" style="margin-top: 20px;">
+                            <div class="col-xs-6">
+                                <span class="label">SECURITY NUMBER:</span>
+                            </div>
+                            <div class="col-xs-6 second">
+                                <span class="label">EXPIRY DATE:</span>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-xs-6" id="cvv">
+                            </div>
+                            <div class="col-xs-6 second" id="expiry-date" style="margin-left: 20px;">
+                            </div>
+                        </div>
+                        
+                        <div class="row" style="margin-top: 20px;">
+                            <div class="col-xs-12">
+                                <div id="error-label">Error occurred, please try again.</div>
+                                <div class="pay-now-button disabled unselectable" id="pay-now-button">
+                                    PAY NOW
+                                </div>
+                            </div>
+                            <div class="credit-cards">
+                                <p>
+                                    <span class="brand" style="padding-right: 50px;">Visa: </span>
+                                    <span class="number">4111111111111111</span>
+                                </p>
+                                <p>
+                                    <span class="brand">Visa + 3DS: </span>
+                                    <span class="number">4107857757053670</span>
+                                </p>
+                                <p>
+                                    <span class="brand">MasterCard: </span>
+                                    <span class="number">5191330000004415</span>
+                                </p>
+                                <p>
+                                    <span class="brand">MasterCard + 3DS: </span>
+                                    <span class="number">5186750368967720</span>
+                                </p>
+                                <p>
+                                    <span class="brand instructions">Use any future date for expiry and any 3 digit number for CVV</span>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+      </div>
+    </div>
+    <div class="container footer">
+        <div class="row">
+            <div class="col-md-5 col-sm-4">
+                <p class="title">OUR COMPANY</p>
+                <p class="content">Buying online has never been easier or more secure with PAYS Store. Our beautifully designed checkout enables consumers from around the world to purchase online in their own currency by using a variety of global payment methods, providing them with a world-class secure online experience.</p>
+            </div>
+            <div class="col-md-4 col-sm-4">
+                <p class="title">CUSTOMER SERVICE</p>
+                <div class="col-md-6 col-sm-6 customer-service">
+                    <p>Help</p>
+                    <p>Warranty</p>
+                    <p>Terms</p>
+                </div>
+                <div class="col-md-6 col-sm-6 customer-service">
+                    <p>My Account</p>
+                    <p>Returns</p>
+                    <p>Gift voucher</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-4">
+                <p class="title">CONTACT</p>
+                <p>
+                    <span class="gold contact bold">T:</span>
+                    <a href="tel:1-866-826-8003" class="contact gray">1-866-826-8003</a>
+                </p>
+                <p>
+                    <span class="gold bold contact">E:</span>
+                    <a href="mailto:sales@paysafe.com" class="bold contact gray">sales@paysafe.com</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="line" style="margin-top: 83px;"/>
+        <div class="container" style="padding: 20px 0 20px 0">
+            <div class="pull-left" style="font-size: 16px; line-height: 1.75; text-align: left; color: #919292;">&copy;PAYS store 2017</div>
+            <div class="pull-right social">
+                <img src="images/facebook.png"/>
+                <a href="https://twitter.com/paysafegroup">
+                    <img src="images/twitter.png"></img>
+                </a>
+                <img src="images/instagram.png"/>
+            </div>
+        </div>
+    </footer>
+
+    <script type="text/javascript" src="paysafejs.js"></script>
+  </body>
+</html>

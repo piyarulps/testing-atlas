@@ -1,0 +1,6 @@
+<div class="alert-component">
+  <div class="alert" [ngClass]="{ 'alert-success': type === 'success', 'alert-warning': type === 'warning', 'alert-danger': type === 'error' }" role="alert">
+    {{message | translate}}
+    <i class="psi psi-times-v1 psi-hover close-button"  (click)="close.emit()" alt="close button" ></i>
+  </div>
+</div>

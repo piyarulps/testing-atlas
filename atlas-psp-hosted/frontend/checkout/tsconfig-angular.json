@@ -1,0 +1,7 @@
+{
+  "extends": "./tsconfig.json",
+  "compileOnSave": false,
+  "compilerOptions": {
+    "outDir": "internal/src/dist/out-tsc",
+  }
+}

@@ -1,0 +1,96 @@
+<div id="ach-form" class="modal-form">
+    <form novalidate autocomplete="off" autocapitalize="off">
+        <div class="info-title">
+            <p>{{setupConfigProvider.translation.directDebitAccountDetails}}</p>
+        </div>
+        <div class="form-input-container">
+            <input checkout-input-validation id="account-holder-name" spellcheck="false"
+                   [value]="initialAccountHolderName" (input)="accountHolderName = $event.target.value"
+                   [ngClass]="{'empty': !accountHolderName}"
+                   maxlength="22"
+                   minlength="1"
+                   [readonly]="modalStateService.isPending() || modalStateService.isRouterAnimationActive"
+                   [tabindex]="(modalStateService.isPending() || modalStateService.isRouterAnimationActive) ? -1 : 4"
+                   name="name"
+                   autocorrect="off"
+                   [attr.aria-label]="setupConfigProvider.translation.directDebitAccountHolderNamePlaceHolder"/>
+            <label for="account-holder-name" class="form-input-label"
+               [innerText]="setupConfigProvider.translation.directDebitAccountHolderNamePlaceHolder"></label>
+            <p class="form-input-error" [innerText]="setupConfigProvider.translation.invalidField"></p>
+        </div>
+        <div class="form-input-container">
+            <input checkout-input-validation id="account-number" spellcheck="false" type="tel"
+                   (input)="accountNumber = $event.target.value"
+                   [ngClass]="{'empty': !accountNumber}"
+                   maxlength="17"
+                   minlength="4"
+                   [readonly]="modalStateService.isPending() || modalStateService.isRouterAnimationActive"
+                   [tabindex]="(modalStateService.isPending() || modalStateService.isRouterAnimationActive) ? -1 : 5"
+                   name="accountNumber"
+                   autocorrect="off"
+                   [attr.aria-label]="setupConfigProvider.translation.directDebitAccountNumberPlaceHolder"/>
+            <label for="account-number" class="form-input-label noselect"
+               [innerText]="setupConfigProvider.translation.directDebitAccountNumberPlaceHolder"></label>
+            <p class="form-input-error" [innerText]="setupConfigProvider.translation.invalidField"></p>
+        </div>
+        <span class="form-input-container">
+            <input checkout-input-validation id="routing-number" spellcheck="false" type="tel"
+                   (input)="routingNumber = $event.target.value"
+                   [ngClass]="{'empty': !routingNumber}"
+                   maxlength="9"
+                   minlength="9"
+                   [readonly]="modalStateService.isPending() || modalStateService.isRouterAnimationActive"
+                   [tabindex]="(modalStateService.isPending() || modalStateService.isRouterAnimationActive) ? -1 : 6"
+                   name="routingNumber"
+                   autocorrect="off"
+                   [attr.aria-label]="setupConfigProvider.translation.directDebitRoutingNumber"/>
+            <label for="routing-number" class="form-input-label noselect"
+               [innerText]="setupConfigProvider.translation.directDebitRoutingNumber"></label>
+            <p class="form-input-error" [innerText]="setupConfigProvider.translation.invalidField"></p>
+        </span>
+        <span class="form-input-container" *ngIf="modalStateService.isMobile()">
+            <select id="account-type-mobile"
+                    [value]="accountType" name="account-type"
+                    (input)="accountType = $event.target.value"
+                    [ngClass]="{'empty ng-invalid': !accountType, 'ng-valid ng-dirty': accountType}"
+                    [disabled]="modalStateService.isPending() || modalStateService.isRouterAnimationActive"
+                    [tabindex]="(modalStateService.isPending() || modalStateService.isRouterAnimationActive) ? -1 : 7"
+                    [attr.aria-label]="setupConfigProvider.translation.directDebitAccountType">
+                <option value="" class="hidden" disabled selected></option>
+                <option *ngFor="let acc of accountTypeKeys" [value]="acc">{{acc}}</option>
+            </select>
+            <div class="validation-marker"></div>
+            <label for="account-type-mobile" class="form-input-label noselect"
+               [innerText]="setupConfigProvider.translation.directDebitAccountType"></label>
+            <p class="form-input-error" [innerText]="setupConfigProvider.translation.invalidField"></p>
+        </span>
+        <span class="form-input-container" *ngIf="!modalStateService.isMobile()">
+            <input id="account-type" [value]="accountType"
+                   name="account-type" class="dropdown"
+                   [ngClass]="{'empty ng-invalid': !accountType, 'selected': isSelected, 'ng-valid ng-dirty': accountType}"
+                   [tabindex]="modalStateService.isPending() ? -1 : 7"
+                   (mousedown)="isSelected = !modalStateService.isPending()"
+                   (focus)="isSelected = !modalStateService.isPending()"
+                   (blur)="isSelected = false"
+                   [attr.aria-label]="setupConfigProvider.translation.directDebitAccountType"
+                   readonly/>
+            <div class="arrow noselect" [ngStyle]="{'border-color': setupConfigProvider.buttonColor}"></div>
+            <div class="items">
+                <div class="items-mask">&nbsp;</div>
+                <div class="items-container">
+                    <div class="item" *ngFor="let acc of accountTypeKeys"
+                         [innerHTML]="acc"
+                         (mousedown)="accountType = acc"
+                         [ngClass]="{selected: accountType === acc}"></div>
+                </div>
+            </div>
+            <label for="account-type" class="form-input-label noselect"
+               [innerText]="setupConfigProvider.translation.directDebitAccountType"></label>
+            <p class="form-input-error" [innerText]="setupConfigProvider.translation.invalidField"></p>
+        </span>
+    </form>
+    <checkout-button-area
+        [paymentButtonLabel]="setupConfigProvider.buttonLabel ? setupConfigProvider.buttonLabel : setupConfigProvider.translation.paymentButtonLabel"
+        buttonId="payment-button">
+    </checkout-button-area>
+</div>

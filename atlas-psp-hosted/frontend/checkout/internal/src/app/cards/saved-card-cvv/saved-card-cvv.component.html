@@ -1,0 +1,88 @@
+<div id="saved-cards-container">
+    <div class="info-title">
+        <p>{{translation.cardInformation}}</p>
+    </div>
+    <form [formGroup]="form" class="saved-cards-form-bordered"
+    novalidate
+    autocomplete="off"
+    autocapitalize="off">
+      <div class="form-input-container">
+          <div class="saved-card-details-grid saved-cards-inline-block">
+              <div
+                  class="saved-cards-icon saved-cards-inline-block" [ngClass]="card.cardBrand"></div>
+              <div class="saved-cards-details saved-cards-inline-block">
+                  <div id="card-ends-with"
+                      [innerHTML]="translation.cardEndsWith(card.lastDigits)"></div>
+                  <div id="card-expires"
+                      [innerHTML]="translation.cardExpires(card.cardExpiry.month, card.cardExpiry.year)"></div>
+              </div>
+          </div>
+          <div class="saved-cards-actions saved-cards-inline-block">
+              <button class="saved-cards-icon saved-cards-action-button actions-edit"
+                      [attr.aria-label]="setupConfigProvider.translation.buttonUpdate"
+                      tabindex="4"
+                      (click)="editCard()"></button>
+          </div>
+      </div>
+      <div *ngIf="showCardHolder" id="cards-form-name-container" class="form-input-container"
+           [ngClass]="card.holderName ? 'cards-form-compact-label' : ''">
+          <input type="text" id="cards-form-name"
+                (focus)="processFocus($event)"
+                (focusout)="processBlur($event)"
+                maxlength="160"
+                [readonly]="modalStateService.isPending()"
+                [tabindex]="modalStateService.isPending() ? -1 : 5"
+                autocorrect="off"
+                autocomplete="off"
+                spellcheck="false"
+                formControlName="name"
+                [attr.aria-label]="setupConfigProvider.translation.cardHolderPlaceHolder"
+          />
+          <label for="cards-form-name" class="form-input-label" [innerText]="setupConfigProvider.translation.cardHolderPlaceHolder"></label>
+          <p class="form-input-error" [innerText]="setupConfigProvider.translation.invalidField"></p>
+      </div>
+
+      <div id="cards-form-date-cvv-container" class="form-input-container" [@.disabled]="disableTooltipAnimation">
+          <div *ngIf="showTooltip" [@tooltipState]="showTooltip" id="cvv-tooltip">
+              <p id="cvv-tooltip-message"
+                [innerText]="card.cardBrand === 'american_express' ? setupConfigProvider.translation.cardDigitsAmex : setupConfigProvider.translation.cardDigits"></p>
+              <button id="close-cvv-tooltip-button" (click)="showTooltip = false">&#10005;</button>
+              <span class="arrow"></span>
+          </div>
+
+          <span id="cards-form-date-container" class="form-input-container">
+              <p class="saved-cards-text">
+                  {{translation.cardSecurityInformation}}
+              </p>
+          </span>
+
+          <span id="cards-form-cvv-container" class="form-input-container">
+              <input
+                  id="cards-form-cvv"
+                  type="{{setupConfigProvider.maskCvv ? 'password' : 'tel'}}"
+                  (focus)="processFocus($event)"
+                  (focusout)="processBlur($event)"
+                  autocorrect="off"
+                  autocomplete="off"
+                  spellcheck="false"
+                  [readonly]="modalStateService.isPending()"
+                  [tabindex]="modalStateService.isPending() ? -1 : 6"
+                  [textMask]="{mask: cvvMask, guide: false}"
+                  [attr.maxlength]="cvvMaxLength"
+                  formControlName="cvv"
+                  [attr.aria-label]="setupConfigProvider.translation.cvvPlaceHolder">
+              <label
+                  for="cards-form-cvv" class="form-input-label"
+                  [innerText]="translation.cvvPlaceHolder"></label>
+              <p class="form-input-error" [innerText]="translation.invalidField"></p>
+
+              <div class="cards-form-cvv-info-icon" (click)="showTheTooltip()"></div>
+          </span>
+      </div>
+  </form>
+
+    <checkout-button-area
+        [paymentButtonLabel]="setupConfigProvider.buttonLabel ? setupConfigProvider.buttonLabel : setupConfigProvider.translation.paymentButtonLabel"
+        buttonId="payment-button">
+    </checkout-button-area>
+</div>

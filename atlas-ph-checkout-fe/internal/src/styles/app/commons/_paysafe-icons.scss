@@ -1,0 +1,548 @@
+// @charset "UTF-8";
+
+.psi {
+  font-family: 'paysafe-icons' !important;
+  font-style: normal !important;
+  font-weight: normal !important;
+  font-variant: normal !important;
+  color: #999999;
+  text-transform: none !important;
+  speak: none;
+  line-height: 1;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  display: inline-block;
+  &-hover,
+  &-active {
+    cursor: pointer;
+    &:hover {
+      color: var(--iconHoverColor) !important;
+    }
+  }
+}
+
+.psi-add-payment:before {
+  content: '\61';
+}
+.psi-api:before {
+  content: '\62';
+}
+.psi-api-keys:before {
+  content: '\63';
+}
+.psi-bell:before {
+  content: '\64';
+}
+.psi-calendar:before {
+  content: '\65';
+}
+.psi-check-circle:before {
+  content: '\66';
+}
+.psi-check-circle-md:before {
+  content: '\67';
+}
+.psi-check-list:before {
+  content: '\68';
+}
+.psi-checkout:before {
+  content: '\69';
+}
+.psi-chevron-double-left:before {
+  content: '\6a';
+}
+.psi-chevron-double-right:before {
+  content: '\6b';
+}
+.psi-chevron-left:before {
+  content: '\6c';
+}
+.psi-chevron-right:before {
+  content: '\6d';
+}
+.psi-chevron-down:before {
+  content: '\6e';
+}
+.psi-clock-pending:before {
+  content: '\6f';
+}
+.psi-credit-card:before {
+  content: '\71';
+}
+.psi-dashboard:before {
+  content: '\72';
+}
+.psi-developer-blog:before {
+  content: '\73';
+}
+.psi-developer-center:before {
+  content: '\74';
+}
+.psi-download:before {
+  content: '\75';
+}
+.psi-edit:before {
+  content: '\76';
+}
+.psi-envelope:before {
+  content: '\77';
+}
+.psi-exclamation-circle:before {
+  content: '\78';
+}
+.psi-exclamation-circle-md:before {
+  content: '\79';
+}
+.psi-exclamation-triangle:before {
+  content: '\7a';
+}
+.psi-exclamation-triangle-md:before {
+  content: '\41';
+}
+.psi-eye:before {
+  content: '\42';
+}
+.psi-eye-slash:before {
+  content: '\43';
+}
+.psi-file:before {
+  content: '\44';
+}
+.psi-file-doc:before {
+  content: '\45';
+}
+.psi-file-excel:before {
+  content: '\46';
+}
+.psi-file-jpg:before {
+  content: '\47';
+}
+.psi-file-multiple:before {
+  content: '\48';
+}
+.psi-file-not-found:before {
+  content: '\49';
+}
+.psi-file-pdf:before {
+  content: '\4a';
+}
+.psi-file-png:before {
+  content: '\4b';
+}
+.psi-file-txt:before {
+  content: '\4c';
+}
+.psi-file-word:before {
+  content: '\4d';
+}
+.psi-filter:before {
+  content: '\4e';
+}
+.psi-help-and-support:before {
+  content: '\4f';
+}
+.psi-info-circle:before {
+  content: '\51';
+}
+.psi-info-circle-md:before {
+  content: '\52';
+}
+.psi-minus:before {
+  content: '\54';
+}
+.psi-minus-circle:before {
+  content: '\55';
+}
+.psi-minus-square:before {
+  content: '\56';
+}
+.psi-optimise:before {
+  content: '\57';
+}
+.psi-paper-plane:before {
+  content: '\58';
+}
+.psi-paperclip:before {
+  content: '\59';
+}
+.psi-pen:before {
+  content: '\5a';
+}
+.psi-plus:before {
+  content: '\30';
+}
+.psi-plus-circle:before {
+  content: '\31';
+}
+.psi-plus-square:before {
+  content: '\32';
+}
+.psi-profile:before {
+  content: '\33';
+}
+.psi-resend:before {
+  content: '\35';
+}
+.psi-reset:before {
+  content: '\36';
+}
+.psi-search:before {
+  content: '\37';
+}
+.psi-sync:before {
+  content: '\39';
+}
+.psi-timer:before {
+  content: '\21';
+}
+.psi-times:before {
+  content: '\22';
+}
+.psi-times-circle:before {
+  content: '\23';
+}
+.psi-times-md:before {
+  content: '\24';
+}
+.psi-total-transactions:before {
+  content: '\25';
+}
+.psi-transactions:before {
+  content: '\26';
+}
+.psi-trash:before {
+  content: '\27';
+}
+.psi-user:before {
+  content: '\28';
+}
+.psi-expand-new-tab:before {
+  content: '\29';
+}
+.psi-drag:before {
+  content: '\2a';
+}
+.psi-resize-maximize:before {
+  content: '\2b';
+}
+.psi-resize-minimize:before {
+  content: '\2c';
+}
+.psi-print:before {
+  content: '\2d';
+}
+.psi-transactions-md:before {
+  content: '\2e';
+}
+.psi-support-md:before {
+  content: '\2f';
+}
+.psi-home-md:before {
+  content: '\3a';
+}
+.psi-integrate-md:before {
+  content: '\3b';
+}
+.psi-profile-md:before {
+  content: '\3c';
+}
+.psi-reports-md:before {
+  content: '\3d';
+}
+.psi-cog-md:before {
+  content: '\3e';
+}
+.psi-optimise-md:before {
+  content: '\3f';
+}
+.psi-arrow-to-bottom:before {
+  content: '\40';
+}
+.psi-bar-chart:before {
+  content: '\5b';
+}
+.psi-check-circle-filled:before {
+  content: '\5d';
+}
+.psi-filter-alt:before {
+  content: '\5e';
+}
+.psi-gesture:before {
+  content: '\5f';
+}
+.psi-graph:before {
+  content: '\60';
+}
+.psi-reset-circle:before {
+  content: '\7b';
+}
+.psi-resize-circle:before {
+  content: '\7c';
+}
+.psi-pie-chart:before {
+  content: '\7d';
+}
+.psi-table:before {
+  content: '\7e';
+}
+.psi-stacked-line-graph:before {
+  content: '\5c';
+}
+.psi-horizontal-bar-graph:before {
+  content: '\e000';
+}
+.psi-bar-line-graph:before {
+  content: '\e001';
+}
+.psi-donut-chart:before {
+  content: '\e002';
+}
+.psi-clone-user:before {
+  content: '\e003';
+}
+.psi-info-circle-sm:before {
+  content: '\e004';
+}
+.psi-back-to-top:before {
+  content: '\e007';
+}
+.psi-credit-cards:before {
+  content: '\e008';
+}
+.psi-search-rectangle:before {
+  content: '\e009';
+}
+.psi-merchant:before {
+  content: '\e005';
+}
+.psi-merchant-group:before {
+  content: '\e006';
+}
+.psi-ellipsis-v-circle:before {
+  content: '\e01e';
+}
+.psi-list-view:before {
+  content: '\e01f';
+}
+.psi-grid-view:before {
+  content: '\e020';
+}
+.psi-list-view-outline:before {
+  content: '\e022';
+}
+.psi-skrill-prepaid-card:before {
+  content: '\e023';
+}
+.psi-credit-and-debit-cards-line:before {
+  content: '\e024';
+}
+.psi-exchange-alt:before {
+  content: '\e025';
+}
+.psi-ellipsis-h-circle:before {
+  content: '\e026';
+}
+.psi-file-with-text:before {
+  content: '\e027';
+}
+.psi-revoke:before {
+  content: '\e029';
+}
+.psi-download-square:before {
+  content: '\e02a';
+}
+.psi-upload-square:before {
+  content: '\e02b';
+}
+.psi-paper-plane-rotated:before {
+  content: '\e02c';
+}
+.psi-chevron-down-v1:before {
+  content: '\e00a';
+}
+.psi-check-circle-v1-md:before {
+  content: '\e00b';
+}
+.psi-chevron-left-v1:before {
+  content: '\e00c';
+}
+.psi-chevron-right-v1:before {
+  content: '\e00d';
+}
+.psi-clock-v1:before {
+  content: '\e00e';
+}
+.psi-check-circle-v1:before {
+  content: '\e00f';
+}
+.psi-file-copy-v1:before {
+  content: '\e010';
+}
+.psi-exclamation-circle-v1:before {
+  content: '\e011';
+}
+.psi-exclamation-triangle-v1:before {
+  content: '\e012';
+}
+.psi-info-circle-v1:before {
+  content: '\e013';
+}
+.psi-info-circle-v1-md:before {
+  content: '\e014';
+}
+.psi-lock-v1:before {
+  content: '\e015';
+}
+.psi-lock-v1-md:before {
+  content: '\e016';
+}
+.psi-pen-v1:before {
+  content: '\e017';
+}
+.psi-trash-v1:before {
+  content: '\e018';
+}
+.psi-times-v1:before {
+  content: '\e019';
+}
+.psi-plus-square-v1:before {
+  content: '\e01a';
+}
+.psi-plus-circle-filled-v1:before {
+  content: '\e01b';
+}
+.psi-minus-square-v1:before {
+  content: '\e01c';
+}
+.psi-times-circle-v1:before {
+  content: '\e01d';
+}
+.psi-file-csv:before {
+  content: '\e02d';
+}
+.psi-block:before {
+  content: '\e02e';
+}
+.psi-snooze:before {
+  content: '\e02f';
+}
+.psi-dolar-with-circles:before {
+  content: '\e030';
+}
+.psi-tetris:before {
+  content: '\e031';
+}
+.psi-exclamation-circle-filled:before {
+  content: '\e021';
+}
+.psi-mass-payments:before {
+  content: '\e028';
+}
+.psi-cog:before {
+  content: '\70';
+}
+.psi-reports:before {
+  content: '\34';
+}
+.psi-integrate:before {
+  content: '\53';
+}
+.psi-support:before {
+  content: '\38';
+}
+.psi-home:before {
+  content: '\50';
+}
+.psi-3d-secure-lhn:before {
+  content: '\e032';
+}
+.psi-api-doc-lhn:before {
+  content: '\e033';
+}
+.psi-api-keys-lhn:before {
+  content: '\e034';
+}
+.psi-balance-lhn:before {
+  content: '\e035';
+}
+.psi-bank-lhn:before {
+  content: '\e036';
+}
+.psi-bell-lhn:before {
+  content: '\e037';
+}
+.psi-branding-lhn:before {
+  content: '\e038';
+}
+.psi-cog-lhn:before {
+  content: '\e039';
+}
+.psi-dashboard-lhn:before {
+  content: '\e03a';
+}
+.psi-dns-lhn:before {
+  content: '\e03b';
+}
+.psi-exchange-money-lhn:before {
+  content: '\e03c';
+}
+.psi-home-lhn:before {
+  content: '\e03d';
+}
+.psi-integrate-lhn:before {
+  content: '\e03e';
+}
+.psi-invoices-lhn:before {
+  content: '\e03f';
+}
+.psi-manage-bank-account-lhn:before {
+  content: '\e040';
+}
+.psi-mass-payments-lhn:before {
+  content: '\e041';
+}
+.psi-optimise-lhn:before {
+  content: '\e043';
+}
+.psi-payment-method-lhn:before {
+  content: '\e044';
+}
+.psi-exclamation-circle-lhn:before {
+  content: '\e042';
+}
+.psi-reports-lhn:before {
+  content: '\e045';
+}
+.psi-salvage-configuration-lhn:before {
+  content: '\e046';
+}
+.psi-send-money-lhn:before {
+  content: '\e047';
+}
+.psi-support-lhn:before {
+  content: '\e048';
+}
+.psi-transactions-lhn:before {
+  content: '\e049';
+}
+.psi-transfer-lhn:before {
+  content: '\e04a';
+}
+.psi-upload-money-lhn:before {
+  content: '\e04b';
+}
+.psi-users-lhn:before {
+  content: '\e04c';
+}
+.psi-webhooks-lhn:before {
+  content: '\e04d';
+}
+.psi-withdraw-money-lhn:before {
+  content: '\e04e';
+}
+.psi-question-circle:before {
+  content: '\e04f';
+}
+.psi-arrow-circle-left:before {
+  content: '\e050';
+}

@@ -1,0 +1,16 @@
+<div id="apm-paypal-container" class="modal-form">
+    <div id="apm-paypal-text"
+         class="paypal-text-center modal-form-content"
+         tabindex="4"
+         [attr.aria-label]="setupConfigProvider.translation.apmPayPalText">
+        <p [innerText]="setupConfigProvider.translation.apmPayPalText"></p>
+    </div>
+    <checkout-button-area [customButton]="true">
+        <div id="apm-paypal-button-container" class="paypal-button-container">
+            <div *ngIf="loading">
+                <img src="/checkout/resource/spinner.gif" alt="spinner" width="50" height="50"/>
+            </div>
+            <div id="paypal-button"></div>
+        </div>
+    </checkout-button-area>
+</div>

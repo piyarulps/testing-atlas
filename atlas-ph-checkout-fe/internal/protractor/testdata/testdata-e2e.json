@@ -1,0 +1,22 @@
+{
+    "mtl-qa": {
+        "user-credentials" : {
+            "username": "user001",
+            "password": "password001"
+        }
+    },
+    "mtl-prep": {
+        "user-credentials" : {
+            "username": "",
+            "password": ""
+        }
+    },
+    "mtl-dev": {
+        "user-credentials" : {
+            "username": "",
+            "password": ""
+        }
+    }
+
+    
+}

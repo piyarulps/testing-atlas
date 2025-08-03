@@ -1,0 +1,70 @@
+<div class="app-payment-details" *ngIf="paymentMethodsProcessed">
+  <div class="payment-type-container" *ngIf="paymentMethods?.length === 1 ? !setupConfigProvider?.merchantConfiguration?.hideLeftMenu : true">
+    <input type="radio" id="tab{{i}}{{payment?.id}}" name="tab-control" [checked]="payment?.id === selectedPaymentMethod?.id" *ngFor="let payment of paymentMethods; let i = index">
+    <ul class="payment-list">
+      <li><span class="side-heading">{{heading}}</span></li>
+      <ng-container *ngFor="let payment of paymentMethods; let i = index">
+        <li [class.selected]="payment?.id === selectedPaymentMethod?.id" (click)="selectPaymentMethod($event, payment)" class="payment-methods">
+            <ng-container>
+              <label for="tab{{i}}{{payment?.id}}">
+                <div>
+                  <img *ngIf="payment?.showImage" src="{{setupConfigProvider.theme === 'dark' ? payment?.imageDark : payment?.image}}" srcset="{{payment?.imageSrcSet}}" class="pay-with-icon"
+                  alt="{{payment?.imageAlt}}" [style.height]="payment?.height"  [style.width]="payment.width">
+                  <!-- [ngStyle]="payment.styles" -->
+                  <span class="option-name" *ngIf="!payment?.showImage">{{payment?.description}}</span>
+                  <p class="offers" *ngIf="payment?.offer">{{payment?.offer}}</p>
+                </div>
+              </label>
+            </ng-container>
+        </li>
+      </ng-container>
+      <ng-container *ngIf="!isPayOut">
+        <ng-container *ngFor="let payment of customPaymentMethods; let i = index">
+          <li [class.selected]="payment?.id === selectedPaymentMethod?.id" (click)="selectPaymentMethod($event, payment)" class="payment-methods">
+              <ng-container>
+                <label for="tab{{i}}{{payment?.id}}">
+                  <div>
+                    <img *ngIf="payment?.logoUrl" src="{{payment?.logoUrl}}" srcset="{{payment?.logoUrl}}" class="pay-with-icon"
+                    alt="{{payment?.logoUrl}}" height="30px">
+                    <!-- [ngStyle]="payment.styles" -->
+                  </div>
+                </label>
+              </ng-container>
+          </li>
+        </ng-container>
+      </ng-container>
+    </ul>
+  </div>
+  <div class="payment-details-container" [class.full-width]="paymentMethods?.length < 2 && setupConfigProvider?.merchantConfiguration?.hideLeftMenu">
+    <div class="container">
+      <div class="row">
+        <div class="col-sm-12">
+          <div class="message-container" *ngIf="!selectedPaymentMethod?.id">
+            <div class="default-img"></div>
+            <h3>{{mainHeading}}</h3>
+            <p class="message">{{mainMessage}}</p>
+          </div>
+          <app-credit-debit-cards *ngIf="selectedPaymentMethod?.id === 'card'"></app-credit-debit-cards>
+          <app-direct-debit *ngIf="allDirectDebitPaymentMethods.indexOf(selectedPaymentMethod?.id?.toUpperCase()) !== -1"></app-direct-debit>
+          <app-vippreferred [paymentHandle]="paymentHandle" *ngIf="selectedPaymentMethod?.id === 'vippreferred'"></app-vippreferred>
+          <app-sightline [paymentHandle]="paymentHandle" *ngIf="selectedPaymentMethod?.id === 'sightline'"></app-sightline>
+          <app-skrill [isDirectRedirect]="isDirectRedirect" [paymentHandle]="paymentHandle" *ngIf="selectedPaymentMethod?.id === 'skrill'"></app-skrill>
+          <app-neteller [isDirectRedirect]="isDirectRedirect" *ngIf="selectedPaymentMethod?.id === 'neteller'"></app-neteller>
+          <app-paysafecard [isDirectRedirect]="isDirectRedirect" [paymentHandle]="paymentHandle" *ngIf="selectedPaymentMethod?.id === 'paysafecard'"></app-paysafecard>
+          <app-paysafecash [isDirectRedirect]="isDirectRedirect" [paymentHandle]="paymentHandle" *ngIf="selectedPaymentMethod?.id === 'paysafecash'"></app-paysafecash>
+          <app-instantach [isDirectRedirect]="isDirectRedirect" [paymentHandle]="paymentHandle" *ngIf="selectedPaymentMethod?.id === 'instantach'" ></app-instantach>
+          <app-paypal [isDirectRedirect]="isDirectRedirect" [paymentHandle]="paymentHandle" *ngIf="selectedPaymentMethod?.id === 'paypal'"></app-paypal>
+          <app-interac [paymentHandle]="paymentHandle" #interac *ngIf="selectedPaymentMethod.id === 'interac'"></app-interac>
+          <app-custom-payment-method [selectedPaymentMethod]="selectedPaymentMethod" *ngIf="selectedPaymentMethod?.type === 'custom'"></app-custom-payment-method>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- <div class="loader" *ngIf="!paymentMethodsProcessed">
+  <app-section-loader></app-section-loader>
+</div> -->
+<div class="loader loader-container text-center" *ngIf="!paymentMethodsProcessed">
+  <app-loader></app-loader>
+  Please Wait...
+</div>

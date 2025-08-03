@@ -1,0 +1,12 @@
+<div id="apm-interac-container" class="modal-form">
+    <div id="apm-interac-text"
+         class="interac-text-center modal-form-content"
+         tabindex="4"
+         [attr.aria-label]="setupConfigProvider.translation.apmInteracText">
+        <p [innerText]="setupConfigProvider.translation.apmInteracText"></p>
+    </div>
+    <checkout-button-area
+        [paymentButtonLabel]="setupConfigProvider.translation.apmButtonPay"
+        buttonId="payment-button">
+    </checkout-button-area>
+</div>

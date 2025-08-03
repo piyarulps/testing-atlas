@@ -1,0 +1,47 @@
+
+{
+    "LANGUAGE": "French",
+    "ERRORS": {
+        "PLEASE_ENTER_A_VALID_NAME": "Merci d'entrer un nom valide",
+        "PLEASE_ENTER_A_VALID_CARD_NUMBER": "S'il vous plaît entrez un numéro de carte valide",
+        "EXPIRY_DATE_SHOULD_BE_IN_FUTURE": "S'il vous plaît entrez un numéro de carte valide",
+        "PLEASE_ENTER_A_VALID_CVV": "S'il vous plaît entrez un numéro de carte valide",
+        "PLEASE_ENTER_VALID_ADDRESS": "S'il vous plaît entrez un numéro de carte valide",
+        "PLEASE_ENTER_A_VALID_ZIP_CODE": "S'il vous plaît entrez un numéro de carte valide",
+        "PLEASE_ENTER_A_VALID_CITY_NAME": "S'il vous plaît entrez un numéro de carte valide",
+        "PLEASE_ENTER_A_VALID_STATE_NAME": "S'il vous plaît entrez un numéro de carte valide",
+        "PLEASE_ENTER_A_VALID_COUNTRY_NAME": "S'il vous plaît entrez un numéro de carte valide",
+        "PLEASE_ENTER_A_VALID_BANK_ACCOUNT_NUMBER": "S'il vous plaît entrez un numéro de carte valide",
+        "PLEASE_ENTER_A_VALID_ROUTING_NUMBER": "S'il vous plaît entrez un numéro de carte valide"
+    },
+    "WARNINGS": {
+        "ARE_YOU_SURE_YOU_WANT_TO_DELETE_THE_CARD": "Êtes-vous sûr de vouloir supprimer la carte?",
+        "POPUP_BLOCKER_ENABLED": "Pop up blocker activé",
+        "PLEASE_CLICK_CONFIRM_TO_ALLOW_POPUPS_FROM_THIS_SITE": "Cliquez sur 'Confirmer' pour autoriser les fenêtres pop-up de ce site",
+        "PLEASE_WAIT": "S'il vous plaît, attendez...",
+        "PAYMENT_IN_PROCESS_AT_SKRILL_WEBSITE": "Paiement en cours sur le site Web de Skrill. S'il vous plaît ne pas fermer / actualiser cette fenêtre. Nous mettrons à jour votre paiement une fois que vous avez terminé",
+        "PAYMENT_IN_PROCESS_AT_NETELLER_WEBSITE": "Paiement en cours sur le site Web de Neteller. S'il vous plaît ne pas fermer / actualiser cette fenêtre. Nous mettrons à jour votre paiement une fois que vous avez terminé",
+        "PAYMENT_IN_PROCESS_AT_PAYSAFE_CARD_WEBSITE": "Paiement en cours sur le site Web de paysafecard. S'il vous plaît ne pas fermer / actualiser cette fenêtre. Nous mettrons à jour votre paiement une fois que vous avez terminé",
+        "PAYMENT_IN_PROCESS_AT_PAYSAFE_CASH_WEBSITE": "Paiement en cours sur le site Web de Paysafecash. S'il vous plaît ne pas fermer / actualiser cette fenêtre. Nous mettrons à jour votre paiement une fois que vous avez terminé",
+        "PLEASE_DO_NOT_CLOSE": "S'il vous plaît ne pas fermer / actualiser cette fenêtre. Nous vous tiendrons au courant une fois terminé",
+        "REDIRECT_SKRILL":"Vous serez redirigé vers le site Web de Skrill pour finaliser votre paiement. Veuillez ne pas fermer / actualiser cette fenêtre. Nous vous mettrons à jour une fois terminé",
+        "REDIRECT_NETELLER":"Vous serez redirigé vers le site Web de Neteller pour finaliser votre paiement. Veuillez ne pas fermer / actualiser cette fenêtre. Nous vous mettrons à jour une fois terminé",
+        "REDIRECT_PAYSAFECARD":"Vous serez redirigé vers le site Web de paysafecard pour finaliser votre paiement. Veuillez ne pas fermer / actualiser cette fenêtre. Nous vous mettrons à jour une fois terminé",
+        "REDIRECT_PAYSAFECASH":"Vous serez redirigé vers le site Web de Paysafecash pour finaliser votre paiement. Veuillez ne pas fermer / actualiser cette fenêtre. Nous vous mettrons à jour une fois terminé"
+    },
+    "MESSAGES": {
+        "SOMETHING_IS_WRONG": "Désolé, il semble que quelque chose ne va pas. Nous sommes en train de le réparer. Veuillez réessayer dans quelque temps",
+        "PLEASE_CHECK_YOUR_INTERNET": "Désolé, il semble que vous rencontriez des problèmes de connectivité en ce moment. Veuillez vérifier votre connexion Internet et réessayer",
+        "PLEASE_TRY_IN_SOMETIME": "Désolé! Nous sommes confrontés à des difficultés pour traiter la transaction en ce moment. Veuillez réessayer dans quelque temps",
+        "PAYMENT_SUCCESSFUL": "Paiement réussi",
+        "WITHDRAW_SUCCESSFUL": "Withdrawal Successful",
+        "PAYMENT_DECLINED": "Paiement refusé!",
+        "TRANSACTION_TIMEDOUT": "Transaction Time out!",
+        "PAYMENT_SUCCESSFUL_DESCRIPTION": "Merci pour le paiement. Votre paiement est réussi et votre solde de portefeuille sera mis à jour sous peu",
+        "WITHDRAW_SUCCESSFUL_DESCRIPTION": "Your withdraw is successful and your wallet balance will be updated shortly",
+        "PAYMENT_DECLINED_DESCRITION": "Nous avons le regret de vous informer que votre paiement a été refusé. Veuillez réessayer",
+        "TRANSACTION_TIMEDOUT_DESCRIPTION": "Désolé! nous n'avons pas pu traiter votre paiement car la transaction avait expiré. Veuillez réessayer",
+        "API_ERROR": "Désolé! Nous sommes confrontés à des difficultés pour traiter la transaction en ce moment. Veuillez réessayer dans quelque temps"
+    }
+}
+  

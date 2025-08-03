@@ -1,0 +1,68 @@
+@import '../../../../../styles/app/desktop/helpers/variables';
+
+.app-delete-card {
+  background-color: var(--rhsBackgroundColor);
+  .msg-container {
+    padding: 30px 100px;
+    color: var(--cardTextColor);
+    .title {
+      color: var(--titleColor);
+    }
+    p {
+      font-size: 0.875rem;
+      margin: 0;
+      line-height: 1.35;
+      color: var(--cardTextColor);
+      &.grey-text {
+        color: var(--cardDetailsTextColor) !important;
+      }
+    }
+    .hz-saperator {
+      height: 1px;
+      width: 100%;
+      background-color: var(--saperator);
+    }
+  }
+  .small-saperator {
+    height: 1px;
+    width: 100px;
+    background-color: var(--saperator);
+    display: inline-block;
+  }
+}
+
+.mobile {
+  .msg-container {
+    padding: 30px 20px;
+  }
+}
+
+.psi-exclamation-circle-md {
+  font-size: 48px;
+  color: color('shades', 'error');
+}
+
+//IE - 10 & 11 Specific Styles
+@media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
+  .app-delete-card {
+    background-color: #fff;
+    .msg-container {
+      color: #2d2341;
+      .title {
+        color: #2d2341;
+      }
+      p {
+        color: #2d2341;
+        &.grey-text {
+          color: #727272 !important;
+        }
+      }
+      .hz-saperator {
+        background-color: #d8d8d8;
+      }
+    }
+    .small-saperator {
+      background-color: #d8d8d8;
+    }
+  }
+}

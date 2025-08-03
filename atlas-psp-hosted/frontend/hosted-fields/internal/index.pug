@@ -1,0 +1,86 @@
+doctype html
+html
+    head
+        style.
+            /* CSS reset */
+            html {
+                font-family: sans-serif;
+                -ms-text-size-adjust: 100%;
+                -webkit-text-size-adjust: 100%;
+                width: 100%;
+                height: 100%;
+            }
+
+            body {
+                margin: 0;
+                width: 100%;
+                height: 100%;
+            }
+
+            input {
+                border-width: 0;
+                margin: 0;
+                padding: 0;
+                overflow: visible;
+                font: inherit;
+                font-size: inherit;
+                font-weight: inherit;
+                outline: none;
+                width: 100%;
+                height: 100%;
+                background: transparent;
+            }
+
+            input:-webkit-autofill {
+                transition: background-color 9999999s
+            }
+
+            input:focus {
+                outline: none;
+            }
+
+            ::-ms-clear {
+                display: none;
+            }
+
+            #paysafe-threat-metrix-iframe {
+                display: none;
+            }
+
+            #hidden-card-detail {
+                width: 2px;
+                height: 2px;
+                opacity: 0;
+                padding: 0;
+                position: absolute;
+                left: -200%;
+                top: 0px;
+            }
+    body
+        input(
+        type="tel"
+        autocorrect="off"
+        autocapitalize="none"
+        spellcheck="false"
+        autocomplete="off"
+        aria-labelledby="aria-labelledby"
+        )
+        span(
+          id="aria-labelledby"
+          style="display:none"
+        )
+        span(
+          id="aria-describedby"
+          style="display:none"
+        )
+        input(
+        id="hidden-card-detail"
+        autocorrect="off"
+        autocapitalize="none"
+        spellcheck="false"
+        tabIndex="-1"
+        autocomplete="off"
+        aria-hidden="true"
+        )
+        each jsFile in htmlWebpackPlugin.files.js
+            script(type="text/javascript") !{compilation.assets[jsFile.substr(htmlWebpackPlugin.files.publicPath.length)].source()}

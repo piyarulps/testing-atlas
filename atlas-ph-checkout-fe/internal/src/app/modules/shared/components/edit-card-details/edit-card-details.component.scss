@@ -1,0 +1,100 @@
+@import '../../../../../styles/app/desktop/helpers/variables';
+
+.app-edit-card {
+  .desktop-bg {
+    background-color: var(--cardBackgroundColor);
+    border: 1px solid var(--borderColor);
+    padding: 15px;
+    //box-shadow: var(--boxShadow);
+  }
+  .page-heading {
+    font-size: 1rem;
+    line-height: 1.31;
+    color: var(--titleColor);
+  }
+  h4.side-heading {
+    font-size: 0.875rem;
+    font-weight: $font-weight-bold;
+    color: var(--colorPrimary);
+    line-height: 0.71;
+    margin-bottom: 1.75rem;
+  }
+  .edit-container {
+    background-color: var(--cardSelectedBackgroundColor);
+    padding: 1rem;
+    border-radius: 4px;
+  }
+  .mtN-24px {
+    margin-top: -24px;
+  }
+  .mtN-12 {
+    margin-top: -12px;
+  }
+  .custom {
+    top: -10px;
+    font-size: 0.75rem;
+    margin: 0;
+  }
+}
+
+.mobile {
+  margin-top: 65px;
+  background-color: var(--cardSelectedBackgroundColor);
+  border-radius: 5px;
+  .desktop-bg {
+    background-color: var(--cardSelectedBackgroundColor);
+    border: 0;
+    padding: 0;
+    box-shadow: 0 0 0;
+  }
+  .header {
+    background-color: var(--cardBackgroundColor);
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    padding: 20px;
+    text-align: center;
+    h6.page-heading {
+      color: var(--titleColor) !important;
+      margin-bottom: 0 !important;
+    }
+  }
+  .edit-container {
+    margin: 0;
+  }
+  .border-bottom {
+    border-bottom: 1px solid var(--borderColor) !important;
+  }
+  .edit-container {
+    border: none !important;
+    background-color: var(--cardSelectedBackgroundColor);
+    padding: 0 !important;
+  }
+}
+
+.highlight-label {
+  color: var(--colorPrimary);
+}
+
+//IE - 10 & 11 Specific Styles
+@media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
+  .app-edit-card {
+    .desktop-bg {
+      background-color: #fafafa;
+      border: 1px solid #d8d8d8;
+    }
+    .page-heading {
+      color: #2d2341;
+    }
+    h4.side-heading {
+      color: #7887e6;
+    }
+    .edit-container {
+      background-color: #fff;
+    }
+  }
+  .highlight-label {
+    color: #7887e6;
+  }
+}

@@ -1,0 +1,113 @@
+@import '../../../../../styles/app/mobile/helpers/variables';
+@import '../../../../../styles/app/mobile/helpers/mixins';
+
+.cards {
+  .card {
+    border: 0;
+    background-color: var(--cardBackgroundColor);
+    &.selected {
+      background-color: var(--cardSelectedBackgroundColor);
+    }
+    .card-header {
+      height: 69px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      cursor: pointer;
+      background-color: transparent;
+      .card-heading {
+        color: var(--cardTextColor);
+      }
+      p {
+        margin: 7px 0 0 0;
+        font-size: 0.625rem;
+        font-weight: normal;
+        color: var(--colorOfferText);
+        line-height: 1;
+      }
+      .arrow {
+        position: absolute;
+        right: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        transition: 333ms all ease-in-out;
+        &.psi-chevron-down {
+          color: var(--cardDetailsTextColor);
+        }
+        &.rotate {
+          color: #d8d8d8;
+          transform: rotate(180deg) translateY(50%);
+          transition: 333ms all ease-in-out;
+        }
+      }
+    }
+    .card-body {
+      &.card-expand {
+        max-height: 999px;
+        height: auto;
+        transition: max-height 1s;
+        //overflow: hidden;
+      }
+      &.card-collapse {
+        max-height: 0;
+        height: 0;
+        overflow: hidden;
+        padding: 0;
+        margin: 0;
+        transition: max-height 1s;
+      }
+    }
+  }
+  .grey-bg {
+    background: var(--cardSelectedBackgroundColor);
+  }
+}
+
+.message-container {
+  color: color('navy', 'base');
+  font-size: 0.875rem;
+  background-color: #fff8e5;
+  border: 1px solid #febd00;
+  border-radius: 2px;
+  padding: 10px 10px 10px 57px;
+  margin-bottom: 15px;
+  line-height: 1.25;
+  position: relative;
+  p {
+    margin: 0;
+    line-height: 1.3;
+    span {
+      font-weight: 600;
+    }
+  }
+  &:before {
+    content: '\e012';
+    font-family: 'paysafe-icons';
+    font-size: 1.5rem;
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    transform: translateY(-50%);
+    color: #febd00;
+  }
+}
+
+.border-bottom {
+  border-bottom: 1px solid var(--borderColor) !important;
+}
+
+.pb-15 {
+  padding-bottom: 15px;
+}
+
+.payment-cards-wrapper {
+  padding: 0 15px 0;
+  margin-bottom: 5px;
+  .cards {
+    border: 1px solid var(--borderColor);
+    margin-bottom: 10px;
+    .card {
+      border-bottom: 0 !important;
+    }
+  }
+}

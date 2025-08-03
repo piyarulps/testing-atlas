@@ -1,0 +1,46 @@
+<div id="modal"
+     [@modalState]="modalStateService.modalState"
+     (@modalState.done)="triggerHandler($event)"
+     [tabindex]="-1"
+     [ngClass]="{'pending': modalStateService.isPending(),
+                 'activeState': modalStateService.isActiveState(),
+                 'success-state-content': modalStateService.checkoutFormState == 'success_result'}">
+    <div class="content">
+        <div id="header-container">
+            <button id="close-button" aria-hidden="true" [tabindex]="-1" (click)="modalStateService.closeModal()">&#10005;</button>
+            <button *ngIf="isSlideBackActive"
+                    id="back-button"
+                    aria-label="Back"
+                    [tabindex]="1" (click)="slideBack()"
+                    [disabled]="modalStateService.isPending() || modalStateService.isRouterAnimationActive">&lsaquo;</button>
+
+            <div id="merchant-logo" [ngStyle]="{'background-image': 'url(' + setupConfigProvider.imageUrl + ')'}"></div>
+            <p *ngIf="setupConfigProvider.companyName"
+                id="company-name"
+                [attr.aria-label]="setupConfigProvider.companyName"
+                [tabindex]="2"
+                [ngStyle]="{'font-size': 'calc(25px - ' + ceil(setupConfigProvider.companyName.length / 12) +'px)'}"
+                [innerText]="setupConfigProvider.companyName">
+            </p>
+        </div>
+
+        <div id="selection-container">
+            <payment-method-selection
+            [@routeOrderSelection]="paymentMethodNavigationService.getRoutingOrder(routerOutlet)"
+                                    (@routeOrderSelection.start)="modalStateService.setRouterAnimationStarted()"
+                                    (@routeOrderSelection.done)="modalStateService.setRouterAnimationEnded()">
+            </payment-method-selection>
+        </div>
+
+        <div id="modal-content"
+        [@routeOrderComponents]="paymentMethodNavigationService.getRoutingOrder(routerOutlet)">
+            <span id="form-input-error" style="display:none" [innerText]="setupConfigProvider.translation.invalidField"></span>
+            <router-outlet #routerOutlet="outlet"></router-outlet>
+        </div>
+        <div id="footer-container" aria-hidden="true">
+            <div class="powered-by" [innerText]="setupConfigProvider.translation.poweredBy"></div>
+            <div class="logo"></div>
+        </div>
+        <threatmetrix></threatmetrix>
+    </div>
+</div>

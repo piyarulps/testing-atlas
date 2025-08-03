@@ -1,0 +1,26 @@
+<div class="app-neteller" [class.mobile]="isMobileLayout">
+  <div class="row" *ngIf="!isMobileLayout">
+    <div class="col">
+      <!-- <h4 class="payment-type-heading">Neteller</h4> -->
+    </div>
+  </div>
+  <div class="row">
+    <div class="col">
+      <div class="message-container cmb">
+        <p *ngIf="!payout">By clicking ‘Proceed to Pay’ button, you will be redirected to Neteller website to make the payment.</p>
+        <p *ngIf="payout">
+            <ng-container *ngIf="neteller && neteller.consumerId">By clicking on 'Proceed to withdraw', we will credit
+              your Neteller account {{neteller?.consumerId}} with the withdrawal amount.</ng-container>
+            <ng-container *ngIf="!neteller">By clicking on 'Proceed to withdraw', we will credit your
+              Neteller account with the withdrawal amount</ng-container>
+          </p>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col text-right">
+      <button *ngIf="!payout" class="btn btn-primary" (click)="pay()">Proceed to Pay</button>
+      <button *ngIf="payout" class="btn btn-primary" (click)="pay()">Proceed to Withdraw</button>
+    </div>
+  </div>
+</div>

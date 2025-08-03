@@ -1,0 +1,31 @@
+<svg id="institution_id" data-name="institution id" xmlns="http://www.w3.org/2000/svg" width="240" height="146.853" viewBox="0 0 240 146.853">
+  <g id="Group_9" data-name="Group 9">
+    <g id="Group_4" data-name="Group 4">
+      <rect id="Rectangle" width="240" height="126" rx="4" fill="#f4f4f4"/>
+      <text id="Your_Bank" data-name="Your Bank" transform="translate(8 12)" fill="#909099" font-size="10" font-family="SourceSansPro-Regular, Source Sans Pro" letter-spacing="0.009em"><tspan x="0" y="10">Your Bank</tspan></text>
+      <g id="Group_3" data-name="Group 3" transform="translate(177 4)">
+        <text id="_1234" data-name="1234" transform="translate(0 5)" fill="#909099" font-size="8" font-family="SourceSansPro-Regular, Source Sans Pro" letter-spacing="-0.005em"><tspan x="39.216" y="8">1234</tspan></text>
+        <path id="Line" d="M0,.5H51" transform="translate(4 15.5)" fill="none" stroke="#8f9099" stroke-linecap="square" stroke-miterlimit="10" stroke-width="0.7" opacity="0.483"/>
+      </g>
+      <rect id="Rectangle-2" data-name="Rectangle" width="43" height="16" transform="translate(189 42.5)" fill="none" stroke="#8f9099" stroke-miterlimit="10" stroke-width="0.7"/>
+      <text id="_" data-name="$" transform="translate(178 39)" fill="#8f9099" font-size="12" font-family="SourceSansPro-Regular, Source Sans Pro" letter-spacing="-0.005em"><tspan x="0" y="12">$</tspan></text>
+      <g id="Group_2" data-name="Group 2" transform="translate(8 99)">
+        <text id="_12345_:_567_:_123456" data-name="12345 : 567 : 123456" transform="translate(0 5)" fill="#494a50" font-size="10" font-family="SourceSansPro-Bold, Source Sans Pro" font-weight="700" letter-spacing="-0.005em"><tspan x="0" y="10" xml:space="preserve">12345      :       567      :       1234567</tspan></text>
+      </g>
+      <path id="Line-2" data-name="Line" d="M.5.5,121,1" transform="translate(7.5 41.5)" fill="none" stroke="#8f9099" stroke-linecap="square" stroke-miterlimit="10" stroke-width="0.7"/>
+      <path id="Line_Copy" data-name="Line Copy" d="M.5,1.5,80,1.25" transform="translate(7.5 61.25)" fill="none" stroke="#8f9099" stroke-linecap="square" stroke-miterlimit="10" stroke-width="0.7"/>
+      <g id="Group_11" data-name="Group 11" transform="translate(181 74.5)">
+        <path id="Line-3" data-name="Line" d="M0,.5H51" transform="translate(0 18)" fill="none" stroke="#8f9099" stroke-linecap="square" stroke-miterlimit="10" stroke-width="0.7" opacity="0.483"/>
+        <path id="Path_8" data-name="Path 8" stroke="#979797" d="M1.459,15.4S4.572,7.984,4.007,4.432-.18-2.6.007,2.776s4.5,10.453,5.808,11.442,1.8-4.445,2.948-4.826-1.084,5.142,2.564,3,5.26-8.506,7.245-8.753,1.546,7.662,1.546,7.662l13.96-5.374" fill="none" transform="translate(9 0.5)" stroke-linecap="round" stroke-linejoin="bevel" stroke-miterlimit="10" stroke-width="1" opacity="0.563"/>
+      </g>
+    </g>
+  </g>
+  <g id="Desktop_Tooltip_Short_Branded_Copy" data-name="Desktop /  Tooltip / Short / Branded Copy" transform="translate(105 120)">
+    <path id="Base" d="M4,26.289a4,4,0,0,1-4-4v-12a4,4,0,0,1,4-4h9.7L19.991,0,26.28,6.289H90a4,4,0,0,1,4,4v12a4,4,0,0,1-4,4Z" transform="translate(0 0.564)" fill="#423954"/>
+    <text id="Info_Message" data-name="Info Message" transform="translate(47.5 20.5)" fill="#fff" font-size="12" font-family="SourceSansPro-Regular, Source Sans Pro" letter-spacing="0.006em"><tspan x="-41.852" y="0">Account number</tspan></text>
+  </g>
+  <g id="Group_5" data-name="Group 5" transform="translate(-1087 1896.5)">
+    <path id="Union_1" data-name="Union 1" d="M49.309,20H4a4,4,0,0,1-4-4V4A4,4,0,0,1,4,0H153a4,4,0,0,1,4,4V16a4,4,0,0,1-4,4H64.672l-7.682,7.682Z" transform="translate(1101 -1820.357)" fill="#423954"/>
+    <text id="Info_Message-2" data-name="Info Message" transform="translate(1179.5 -1806)" fill="#fff" font-size="12" font-family="SourceSansPro-Regular, Source Sans Pro" letter-spacing="0.006em"><tspan x="-72.602" y="0">Financial institution Number</tspan></text>
+  </g>
+</svg>

@@ -1,0 +1,162 @@
+@import '../../../../../styles/app/desktop/helpers/variables';
+
+.app-paysafecash {
+  border: 1px solid var(--borderColor);
+  border-radius: 2px;
+  margin: 0 1px;
+  min-height: 400px;
+  padding: 36px 32px 0 32px;
+
+  h3.promotion-text {
+    color: var(--colorSecondary);
+    font-size: 1.5rem;
+    line-height: 1.33;
+    font-weight: 300;
+    margin-bottom: 0;
+  }
+
+  ul.payment-steps {
+    padding: 0;
+    margin: 1rem 0 1.5rem 0;
+    li {
+      display: inline-block;
+      list-style: none;
+      width: calc(33% - 2px);
+      vertical-align: top;
+      padding: 58px 15px 0 15px;
+      line-height: 1.33;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--colorSecondary);
+      text-align: center;
+      animation-name: fade-in;
+      animation-duration: 333ms;
+      animation-iteration-count: 1;
+      animation-timing-function: cubic-bezier(0.1, 0.3, 0.5, 0.7);
+      animation-fill-mode: forwards;
+      opacity: 0;
+      &:nth-child(1) {
+        background-image: var(
+          --paysafeCashPaymentStep1
+        ); // url(../../../../../assets/images/illustration-icons/pcash-1.svg);
+        background-size: 46px 62px;
+        background-position: 50% 0%;
+        background-repeat: no-repeat;
+      }
+      &:nth-child(2) {
+        background-image: var(
+          --paysafeCashPaymentStep2
+        ); // url(../../../../../assets/images/illustration-icons/pcash-2.svg);
+        background-size: 46px 56px;
+        background-position: 50% 0%;
+        background-repeat: no-repeat;
+        animation-delay: 333ms;
+      }
+      &:nth-child(3) {
+        background-image: var(
+          --paysafeCashPaymentStep3
+        ); // url(../../../../../assets/images/illustration-icons/pcash-3.svg);
+        background-size: 46px 63px;
+        background-position: 50% 0%;
+        background-repeat: no-repeat;
+        animation-delay: 666ms;
+      }
+    }
+  }
+
+  .message-container {
+    color: var(--colorSecondary);
+    font-size: 0.75rem;
+    background-color: var(--paysafeCashMsgContainerColor);
+    border: 1px solid var(--contentBorder);
+    border-radius: 0.5rem;
+    padding: 1rem 1rem 1rem 68px;
+    line-height: 1.33;
+    background-image: var(
+      --paysafeCashStoreIcon
+    ); //url('../../../../../assets/images/illustration-icons/paysafe-cash-icon.svg');
+    background-size: 36px 38px;
+    background-position: 16px 50%;
+    background-repeat: no-repeat;
+    p {
+      margin: 0;
+      color: var(--colorSecondary);
+    }
+  }
+  .mt20 {
+    margin-top: 20px;
+  }
+  .grey-text {
+    color: var(--grayText);
+    padding: 0;
+    margin: 20px 18px 20px 18px;
+    font-size: 0.75rem;
+    line-height: 1.33;
+  }
+  .btn-primary {
+    background-color: var(--paysafeCashPrimaryColor);
+    &:hover,
+    &:active,
+    &:focus {
+      background-color: var(--paysafeCashPrimaryColor) !important;
+      border-color: var(--paysafeCashPrimaryColor) !important;
+    }
+  }
+  &.mobile {
+    padding: 20px;
+    min-height: auto;
+    .grey-text {
+      padding-left: 0;
+      padding-right: 0;
+    }
+  }
+}
+
+//IE - 10 & 11 Specific Styles
+@media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
+  .app-paysafecash {
+    border: 1px solid #d8d8d8;
+    .message-container {
+      color: #2d2341;
+      background-color: #f0f0fa;
+      p {
+        color: #2d2341;
+      }
+    }
+    ui.payment-steps {
+      li {
+        color: #2d2341;
+      }
+    }
+    .btn-primary {
+      background-color: #6666cc;
+      &:hover,
+      &:active,
+      &:focus {
+        background-color: #6666cc !important;
+        border-color: #6666cc !important;
+      }
+    }
+    .grey-text {
+      color: #727272;
+    }
+    h3.promotion-text {
+      color: #2d2341;
+    }
+  }
+}
+
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 1;
+  }
+}

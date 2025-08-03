@@ -1,0 +1,296 @@
+buildscript {
+  ext {
+    atlasDependenciesVersion = "2.1.10"
+    springBootVersion = "2.1.10.RELEASE"
+    artifactory_contextUrl = "https://artifactory.repo.atlas.com/artifactory"
+  }
+
+  repositories {
+    maven {
+      url "${artifactory_contextUrl}/plugins-release"
+    }
+    maven {
+      url "${artifactory_contextUrl}/libs-release"
+    }
+  }
+
+  // Dependencies needed for the build
+  dependencies {
+    classpath "com.atlas.op.plugins:atlas-op-plugin-release:0.29.7"
+    classpath "com.atlas.op.plugins:atlas-op-plugin-microbuild:0.12.1"
+    classpath "org.oneplatform.plugin:oneplatform-plugin-qualitycheck:8.0.0"
+
+    classpath "org.springframework.boot:spring-boot-gradle-plugin:${springBootVersion}"
+
+    classpath "com.moowork.gradle:gradle-node-plugin:1.3.1"
+  }
+
+  // Check for updated versions of dependencies on every build (don`t cache them)
+  configurations.classpath {
+    resolutionStrategy {
+      cacheDynamicVersionsFor 0, "seconds"
+      cacheChangingModulesFor 0, "seconds"
+    }
+  }
+}
+
+apply plugin: "atlas-op-plugin-release"
+apply plugin: "atlas-op-plugin-microbuild-dependency"
+apply plugin: "oneplatform-plugin-qualitycheck"
+apply plugin: "atlas-op-plugin-microbuild-versioning"
+
+dependencyManagement {
+  imports {
+    mavenBom "com.atlas.op:atlas-op-dependencies:${atlasDependenciesVersion}"
+  }
+}
+apply plugin: "project-report"
+
+apply plugin: "com.moowork.node"
+
+// Apply plugins section end
+
+// Project specific dependencies section start
+dependencies {
+  compile ("com.atlas.ss:atlas-ss-logging:7.6.0") {
+    changing = true
+  }
+
+  compile ("com.atlas.op:atlas-op-commons-framework:1.2.0") {
+    changing = true
+  }
+
+  testCompile ("com.atlas.op:atlas-op-commons-test:0.7.8") {
+    changing = true
+  }
+
+  compile "org.springframework.retry:spring-retry"
+
+  compile "io.github.openfeign:feign-okhttp:10.1.0"
+}
+
+tasks.remove(npmInstall)
+// Project specific dependencies section end
+
+configurations.all {
+  exclude group: "org.liquibase", module: "liquibase-core" // - 2,017 KB
+  exclude group: "org.springframework.boot", module: "spring-boot-starter-tomcat" // - 3,061 KB
+}
+
+// Spring-restdocs section start
+ext {
+  snippetsDir = file("build/generated-snippets")
+}
+
+test {
+  systemProperty "org.springframework.restdocs.outputDir", snippetsDir
+  outputs.dir snippetsDir
+  testLogging {
+    events "passed", "skipped", "failed", "standardOut", "standardError"
+  }
+  dependsOn compileTestJava
+}
+
+apply plugin: "jacoco"
+jacocoTestReport {
+  group = "Reporting"
+  reports {
+    xml.enabled true
+    csv.enabled false
+    html.destination file("${buildDir}/reports/coverage")
+  }
+
+  afterEvaluate {
+    classDirectories = files(classDirectories.files.collect {
+      fileTree(dir: it, exclude: [
+        "**/*test*/**",
+        "**/psp/hosted/connector/resource/**/*.*",
+        "**/psp/hosted/web/rest/resource/request/*.*",
+        "**/psp/hosted/web/rest/resource/**/*.*",
+        "**/psp/hosted/config/*.*"
+      ])
+      fileTree(dir: it, include: [
+        "**/psp/hosted/web/rest/resource/request/DetailsTypeIdResolver.*"
+      ])
+    })
+  }
+}
+
+bootJar {
+  dependsOn "buildFrontend"
+  def staticPath = "BOOT-INF/classes/static"
+
+  from ("${buildDir}/database/docs") {
+    into "${staticPath}/docs/db"
+  }
+
+  from ("frontend/versions/hosted-fields/static/") {
+    into "${staticPath}/js/"
+  }
+
+  from ("frontend/versions/checkout/static/") {
+    into "${staticPath}/checkout/"
+  }
+
+  from ("frontend/versions/request/static/") {
+    into "${staticPath}/request/"
+  }
+
+  from ("frontend/common") {
+    include "credit-cards.js"
+    into "${staticPath}/js/common/"
+  }
+
+  from ("frontend/common") {
+    include "credit-cards.js"
+    into "${staticPath}/checkout/common/"
+  }
+
+  from ("frontend/common") {
+    include "credit-cards.js"
+    into "${staticPath}/request/common/"
+  }
+
+  from ("frontend/hosted-fields/demo/") {
+    into "${staticPath}/js/demo/"
+  }
+
+  from ("frontend/checkout/demo/") {
+    into "${staticPath}/checkout/demo/"
+  }
+
+  from ("frontend/request/demo/") {
+    into "${staticPath}/request/demo/"
+  }
+
+  from ("frontend/resource") {
+    into "${staticPath}/js/resource"
+  }
+
+  from ("frontend/resource") {
+    into "${staticPath}/checkout/resource"
+  }
+}
+// Spring-restdocs section end
+
+node {
+  // Version of node to use.
+  version = "${node_version}"
+
+  npmVersion = "${npm_version}"
+
+  // Base URL for fetching node distributions (change if you have a mirror).
+  distBaseUrl = "https://nodejs.org/dist"
+
+  // If true, it will download node using above parameters.
+  // If false, it will try to use globally installed node.
+  download = true
+
+  // Set the work directory for unpacking node
+  workDir = file("${project.buildDir}/nodejs")
+
+  // Set the work directory for NPM
+  npmWorkDir = file("${project.buildDir}/npm")
+}
+
+task npmInstallHostedFields(type: NpmTask, dependsOn: "npmSetup") {
+  execOverrides {
+    it.workingDir = "${project.projectDir}/frontend/hosted-fields"
+  }
+  args = ["install"]
+}
+
+task npmInstallCheckout(type: NpmTask, dependsOn: "npmSetup") {
+  execOverrides {
+    it.workingDir = "${project.projectDir}/frontend/checkout"
+  }
+  args = ["install"]
+}
+
+task npmInstallRequest(type: NpmTask, dependsOn: "npmSetup") {
+  execOverrides {
+    it.workingDir = "${project.projectDir}/frontend/request"
+  }
+  args = ["install"]
+}
+
+task buildHostedFields(type: NpmTask, dependsOn: "npmInstallHostedFields") {
+  execOverrides {
+    it.workingDir = "${project.projectDir}/frontend/hosted-fields"
+  }
+  args = ["run", "build"]
+}
+
+task buildCheckout(type: NpmTask, dependsOn: "npmInstallCheckout") {
+  execOverrides {
+    it.workingDir = "${project.projectDir}/frontend/checkout"
+  }
+  args = ["run", "build"]
+}
+
+task buildRequest(type: NpmTask, dependsOn: "npmInstallRequest") {
+  execOverrides {
+    it.workingDir = "${project.projectDir}/frontend/request"
+  }
+  args = ["run", "build"]
+}
+
+task testCheckout(type: NpmTask, dependsOn: "buildCheckout") {
+  execOverrides {
+    it.workingDir = "${project.projectDir}/frontend/checkout"
+  }
+  args = ["run", "test.full"]
+}
+
+task testHostedFields(type: NpmTask, dependsOn: "buildHostedFields") {
+  execOverrides {
+    it.workingDir = "${project.projectDir}/frontend/hosted-fields"
+  }
+  args = ["run", "test.full"]
+}
+
+task testRequest(type: NpmTask, dependsOn: "buildRequest") {
+  execOverrides {
+    it.workingDir = "${project.projectDir}/frontend/request"
+  }
+  args = ["run", "test.full"]
+}
+
+task deleteNodeModules(type: Delete, dependsOn: "buildFrontend") {
+  delete "frontend/checkout/node_modules", "frontend/hosted-fields/node_modules", "frontend/request/node_modules"
+}
+
+createDeploymentBundle.dependsOn "deleteNodeModules"
+
+// Use this task to build the backend only.
+// According to java gradle plugin - "build" task depends on check and assemble
+task buildBackend {
+  dependsOn "check"
+  dependsOn "assemble"
+}
+
+task buildFrontend {
+  dependsOn "buildCheckout"
+  dependsOn "buildHostedFields"
+  dependsOn "buildRequest"
+}
+
+componentTest.dependsOn "buildFrontend"
+
+clean.delete << file("frontend/hosted-fields/node_modules")
+clean.delete << file("frontend/checkout/node_modules")
+clean.delete << file("frontend/request/node_modules")
+clean.delete << file("frontend/hosted-fields/dist")
+clean.delete << file("frontend/checkout/dist")
+clean.delete << file("frontend/request/dist")
+
+dependencyLocking {
+  lockAllConfigurations()
+}
+
+sonarqube {
+  properties {
+    property 'sonar.coverage.exclusions', "**/com/atlas/psp/hosted/web/rest/resource/**/*"
+    property 'sonar.coverage.exclusions', "**/com/atlas/psp/hosted/connector/resource/**/*"
+  }
+}

@@ -1,0 +1,137 @@
+bamboo-tools
+/bin/
+/build/
+/frontend/**/dist
+/frontend/versions
+/.gradle/
+/.settings/
+/api-documentation/
+debug.log
+npm-debug.log
+local.log
+eslint-debug.log
+
+# OS Files #
+.DS_Store
+ 
+*.class
+
+# Package Files #
+*.jar
+!gradle/wrapper/gradle-wrapper.jar
+*.war
+*.ear
+*.db
+ 
+######################
+# Windows
+######################
+ 
+# Windows image file caches
+Thumbs.db 
+ 
+# Folder config file
+Desktop.ini
+ 
+######################
+# OSX
+######################
+
+ 
+.DS_Store
+.svn
+ 
+# Thumbnails
+._*
+ 
+# Files that might appear on external disk
+.Spotlight-V100
+.Trashes
+
+######################
+# IntelliJ IDEA
+######################
+
+.idea
+
+######################
+# Eclipse
+######################
+ 
+*.pydevproject
+.project
+.metadata
+bin/**
+tmp/**
+tmp/**/*
+*.tmp
+*.bak
+*.swp
+*~.nib
+local.properties
+.classpath
+.settings/
+.loadpath
+.factorypath
+/src/main/resources/rebel.xml
+# External tool builders
+.externalToolBuilders/
+ /.apt_generated/
+ 
+# Locally stored "Eclipse launch configurations"
+*.launch
+ 
+# CDT-specific
+.cproject
+ 
+# PDT-specific
+.buildpath
+
+*.*~
+/.apt_generated/
+
+############################
+# Visual Studio Code
+############################
+.vscode
+
+############################
+# PMD and checkstyle files
+############################
+.pmd
+.ruleset
+
+############################
+# NPM dependencies & typings
+############################
+/frontend/**/node_modules/
+/frontend/**/typings/
+
+############################
+# Transpiled *.ts files and their sourcemaps
+############################
+*.js.map
+
+frontend/checkout/**/*.js
+!frontend/checkout/*.js
+frontend/utils/**/*.js
+!frontend/utils/karma.conf.js
+frontend/hosted-fields/**/*.js
+frontend/request/**/*.js
+!frontend/hosted-fields/*.js
+!frontend/request/common/polyfills.js
+!frontend/hosted-fields/demo/**/*.js
+!frontend/request/*.js
+frontend/request/test-init.spec.js
+!frontend/request/demo/**/*.js
+!frontend/checkout/demo/**/*.js
+!frontend/checkout/internal/src/assets/scripts/*.js
+
+frontend/checkout/yarn.lock
+atlas-psp-hosted.iml
+out/
+frontend/checkout/coverage/
+frontend/checkout/testResults/
+frontend/request/coverage/
+frontend/checkout/proxy.pac
+frontend/checkout/logs/**/*

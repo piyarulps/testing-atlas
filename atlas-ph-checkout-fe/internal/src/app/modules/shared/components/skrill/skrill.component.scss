@@ -1,0 +1,112 @@
+@import '../../../../../styles/app/desktop/helpers/variables';
+
+.app-skrill {
+  border: 1px solid var(--borderColor);
+  border-radius: 2px;
+  margin: 0 1px;
+  min-height: 400px;
+  padding: 16px 32px 0 32px;
+
+  h3.promotion-text {
+    color: var(--colorSecondary);
+    font-size: 1.5rem;
+    line-height: 1.33;
+    font-weight: 300;
+    margin-bottom: 0;
+    padding-left: 48px;
+    padding-right: 48px;
+  }
+
+  div.skrill-icon {
+    background-image: var(
+      --skrillIcon
+    ); //url('../../../../../assets/images/illustration-icons/skrill-icon.svg');
+    background-size: 84px 90px;
+    background-position: 50% 50%;
+    background-repeat: no-repeat;
+    height: 90px;
+    margin: 1rem 0;
+  }
+
+  .message-container {
+    color: var(--colorSecondary);
+    font-size: 0.75rem;
+    background-color: var(--skrillMsgContainerColor);
+    border-radius: 0.5rem;
+    border: 1px solid var(--contentBorder);
+    padding: 1rem;
+    line-height: 1.33;
+    p {
+      margin: 0;
+      color: var(--colorSecondary);
+    }
+  }
+
+  .btn-primary {
+    background-color: var(--skrillColorPrimary);
+    &:hover,
+    &:active,
+    &:focus {
+      background-color: var(--skrillColorPrimary) !important;
+      border-color: var(--skrillColorPrimary) !important;
+    }
+  }
+
+  .grey-text {
+    color: var(--grayText);
+    padding: 0;
+    margin: 1rem auto;
+    font-size: 0.75rem;
+    line-height: 1.33;
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+  &.mobile {
+    padding: 20px;
+    min-height: auto;
+    h3.promotion-text {
+      padding-left: 16px;
+      padding-right: 16px;
+    }
+    .grey-text {
+      padding-left: 0;
+      padding-right: 0;
+    }
+  }
+}
+
+//IE - 10 & 11 Specific Styles
+@media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
+  :host {
+    border: 1px solid #d8d8d8;
+    
+      .app-skrill {
+        h3.promotion-text {
+          color: #2d2341;
+        }
+    
+        .message-container {
+          color: #2d2341;
+          background-color: #f3e9f0;
+    
+          p {
+            color: #2d2341;
+          }
+        }
+    
+        .grey-text {
+          color: #727272;
+        }
+    
+        .btn-primary {
+          background-color: #923774 !important;
+    
+          &:hover,
+          &:focus,
+          &:active {
+            background-color: #923774 !important;
+          }
+        }
+      }
+    }
+}

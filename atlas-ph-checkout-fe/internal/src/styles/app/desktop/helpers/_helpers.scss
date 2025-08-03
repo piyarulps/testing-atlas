@@ -1,0 +1,129 @@
+@import './variables';
+
+.primary-color {
+  color: $primary-color;
+}
+// creates classes for block, inline-block, inline and none wrt display values
+$display: block, inline-block, inline, none, flex, table, table-row, table-cell;
+
+@each $item in $display {
+  .#{$item} {
+    display: #{$item};
+  }
+}
+
+// borders
+$border: top, right, bottom, left;
+
+@each $item in $border {
+  .border-#{$item} {
+    border-#{$item}: 1px solid color('grey', 'other-2');
+  }
+}
+
+.mt-15 {
+  margin-top: 15px;
+}
+
+.lh-1 {
+  line-height: 1;
+}
+
+.capitalize {
+  text-transform: capitalize;
+}
+
+.no-margin {
+  margin: 0 !important;
+}
+.no-mt {
+  margin-top: 0 !important;
+}
+.no-mr {
+  margin-right: 0 !important;
+}
+.no-mb {
+  margin-bottom: 0 !important;
+}
+.no-ml {
+  margin-left: 0 !important;
+}
+
+.clickable {
+  cursor: pointer;
+}
+.not-allowed {
+  cursor: not-allowed;
+}
+.disabled {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.vis-show {
+  visibility: visible;
+}
+.vis-hide {
+  visibility: hidden;
+}
+
+.shadow {
+  // code for shadow
+  &-none {
+    box-shadow: none !important;
+  }
+}
+
+// text
+
+// alignment
+$align: left, right, center;
+@each $item in $align {
+  .text-#{$item} {
+    text-align: #{$item};
+  }
+}
+
+// vertical alignment
+$valign: top, bottom, middle, baseline;
+@each $item in $valign {
+  .vertical-#{$item} {
+    vertical-align: #{$item};
+  }
+}
+
+// text - cases
+$tcase: lowercase, uppercase, capitalize;
+@each $item in $tcase {
+  .text-#{$item} {
+    text-transform: #{$item};
+  }
+}
+
+//text-justification
+.text-justify {
+  text-align: justify !important;
+}
+.text-nowrap {
+  white-space: nowrap !important;
+}
+
+// font-weights
+.font-weight-light {
+  font-weight: $font-weight-light !important;
+}
+.font-weight-lighter {
+  font-weight: $font-weight-lighter !important;
+}
+.font-weight-normal {
+  font-weight: $font-weight-normal !important;
+}
+.font-weight-bold {
+  font-weight: $font-weight-bold !important;
+}
+.font-weight-bolder {
+  font-weight: $font-weight-bolder !important;
+}
+.font-italic {
+  font-style: italic !important;
+}

@@ -1,0 +1,58 @@
+@import '../../../../../styles/app/desktop/helpers/variables';
+
+.popup-overlay-container {
+  position: fixed;
+  width: $checkout-container-width-lg;
+  height: $checkout-container-height-lg;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  opacity: 0.4;
+  z-index: 1;
+  background: color('shades', 'black');
+}
+.popup-confirmation-container {
+  .content {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    bottom: auto;
+    width: 100%;
+    background-color: var(--rhsBackgroundColor); // $main-container-bg-color;
+    border-radius: 0;
+    z-index: 1;
+    h2 {
+      font-size: 1.125rem;
+      font-weight: 600;
+      margin: 0;
+      color: var(--titleColor);
+    }
+    p {
+      font-size: 0.75rem;
+      color: var(--descTextColor); // color('grey', 'lighten-2');
+      margin: 0;
+    }
+  }
+  .clock {
+    font-size: 2rem;
+    color: #fe8e45;
+  }
+}
+
+//IE - 10 & 11 Specific Styles
+@media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
+  .popup-confirmation-container {
+    .content {
+      background-color: #fff;
+      border-top: 1px solid #d8d8d8;
+      h2 {
+        color: #2d2341;
+      }
+      p {
+        color: #999;
+      }
+    }
+  }
+}

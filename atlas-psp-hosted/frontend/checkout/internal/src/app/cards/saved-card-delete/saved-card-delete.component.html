@@ -1,0 +1,31 @@
+<div id="saved-cards-delete-container">
+  <div class="modal-form">
+      <div class="saved-card-delete-title">
+          {{ translation.deleteCardTitle }}
+      </div>
+      <div class="saved-card-delete-subtitle">
+          {{ translation.deleteCardSubtitle }}
+      </div>
+      <div class="saved-card-delete-grid">
+          <div id="delete-card-digits" class="saved-cards-inline-block">
+              **** **** **** {{card.lastDigits}}
+          </div>
+          <div class="saved-card-delete-icon saved-cards-inline-block" [ngClass]="card.cardBrand"></div>
+      </div>
+  </div>
+  <checkout-button-area [customButton]="true"  buttonId="cancel-save-button" [isAmountVisible]="false">
+    <button class="secondary-button cancel-button"
+        (click)="cancelDelete()"
+        [attr.aria-label]="translation.buttonCancel"
+        tabindex="4">
+        {{ translation.buttonCancel }}
+    </button>
+    <button button-style
+        class="primary-button confirm-button"
+        (click)="confirmDelete()"
+        [attr.aria-label]="translation.buttonDelete"
+        tabindex="5">
+        {{ translation.buttonDelete }}
+    </button>
+  </checkout-button-area>
+</div>

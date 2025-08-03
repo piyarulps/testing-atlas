@@ -1,0 +1,130 @@
+@import '../../../../../styles/app/desktop/helpers/variables';
+
+.tooltip {
+  position: absolute;
+  z-index: 1070;
+  display: block;
+  font-style: normal;
+  font-weight: normal;
+  letter-spacing: normal;
+  line-break: auto;
+  line-height: 1.5;
+  text-align: left;
+  text-align: start;
+  text-decoration: none;
+  text-shadow: none;
+  text-transform: none;
+  white-space: normal;
+  word-break: normal;
+  word-spacing: normal;
+  font-size: 0.875rem;
+  word-wrap: break-word;
+  opacity: 0;
+
+  &.in {
+    opacity: 0.9;
+  }
+
+  &.tooltip-top {
+    padding: 5px 0;
+    margin-top: -4px;
+
+    .tooltip-inner::before {
+      bottom: 0;
+      left: 50%;
+      margin-left: -5px;
+      content: '';
+      border-width: 5px 5px 0;
+      border-top-color: var(--tooltipBackgroundColor);
+    }
+  }
+
+  &.tooltip-right {
+    padding: 0 5px;
+    margin-left: 4px;
+
+    .tooltip-inner::before {
+      top: 50%;
+      left: 0;
+      margin-top: -5px;
+      content: '';
+      border-width: 5px 5px 5px 0;
+      border-right-color: var(--tooltipBackgroundColor);
+    }
+  }
+
+  &.tooltip-bottom {
+    padding: 5px 0;
+    margin-top: 4px;
+
+    .tooltip-inner::before {
+      top: 0;
+      left: 50%;
+      margin-left: -5px;
+      content: '';
+      border-width: 0 5px 5px;
+      border-bottom-color: var(--tooltipBackgroundColor);
+    }
+  }
+
+  &.tooltip-left {
+    padding: 0 5px;
+    margin-left: -8px;
+
+    .tooltip-inner::before {
+      top: 50%;
+      right: 0;
+      margin-top: -5px;
+      content: '';
+      border-width: 5px 0 5px 5px;
+      border-left-color: var(--tooltipBackgroundColor);
+    }
+  }
+}
+
+.tooltip-inner {
+  max-width: 200px;
+  padding: 3px 8px;
+  color: var(--tooltipFontColor);
+  text-align: center;
+  background-color: var(--tooltipBackgroundColor);
+  border-radius: 0.25rem;
+}
+
+.tooltip-inner::before {
+  position: absolute;
+  width: 0;
+  height: 0;
+  border-color: transparent;
+  border-style: solid;
+}
+
+//IE - 10 & 11 Specific Styles
+@media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
+  .tooltip {
+    &.tooltip-top {
+      .tooltip-inner::before {
+        border-top-color: #000000;
+      }
+    }
+    &.tooltip-right {
+      .tooltip-inner::before {
+        border-right-color: #000000;
+      }
+    }
+    &.tooltip-bottom {
+      .tooltip-inner::before {
+        border-bottom-color: #000000;
+      }
+    }
+    &.tooltip-left {
+      .tooltip-inner::before {
+        border-left-color: #000000;
+      }
+    }
+  }
+  .tooltip-inner {
+    color: #fff;
+    background-color: #000000;
+  }
+}

@@ -1,0 +1,39 @@
+@import '../../../../../styles/app/mobile/helpers/variables';
+@import '../../../../../styles/app/mobile/helpers/mixins';
+
+.header {
+  background: var(--headerBackgroundColor);
+  height: 60px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  .img-wrapper {
+    display: flex;
+    width: 72px;
+    height: 40px;
+    margin-left: 15px;
+    img {
+      max-width: 100%;
+    }
+  }
+  h1.checkout-heading {
+    color: var(--headerTextColor);
+    font-size: $main-heading-size;
+    font-weight: $main-heading-weight;
+    margin: 0 15px;
+    min-width: calc(100% - 180px);
+    max-width: calc(100% - 180px);
+    text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .close-button {
+    position: absolute;
+    top: 50%;
+    right: 30px;
+    transform: translateY(-50%);
+    font-size: 14px;
+    color: var(--closeIconColor) !important;
+  }
+}

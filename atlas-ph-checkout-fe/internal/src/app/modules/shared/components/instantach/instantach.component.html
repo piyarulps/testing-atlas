@@ -1,0 +1,49 @@
+<div class="row" *ngIf="!isMobileLayout">
+  <div class="col">
+    <!-- <h3 class="payment-type-heading">Instant ACH</h3> -->
+  </div>
+</div>
+<div class="app-instantach" [class.mobile]="isMobileLayout" [class.payoutFlow]="payout">
+  <div class="row">
+    <div class="col text-center">
+      <h3 class="promotion-text" *ngIf="!payout">Pay instantly and conveniently with your online banking.</h3>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col">
+      <div class="ach-icon" *ngIf="!payout"></div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col mb-4">
+      <div class="message-container text-center">
+        <p class="grey-text" *ngIf="!payout">
+            By clicking ‘Proceed to Pay’ button, you will be redirected to iACH website to make the payment.
+        </p>
+        <P *ngIf="payout" class="desc-text">iACH will withdraw your funds to your deposit bank account.
+          We might take 2-3 days to transfer your funds into your bank account.</P
+        >
+      </div>
+    </div>
+  </div>
+  <div class="row text-center">
+    <div class="col">
+      <button
+        *ngIf="!payout"
+        class="btn btn-primary"
+        [class.disabled]="loading"
+        (click)="pay()"
+      >
+        Proceed to Pay
+      </button>
+      <button
+        *ngIf="payout"
+        class="btn btn-primary"
+        [class.disabled]="loading"
+        (click)="pay()"
+      >
+        Proceed to Withdraw
+      </button>
+    </div>
+  </div>
+</div>

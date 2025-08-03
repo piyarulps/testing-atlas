@@ -1,0 +1,29 @@
+<svg id="Routing_number_light" data-name="Routing number light" xmlns="http://www.w3.org/2000/svg" width="240" height="148.853" viewBox="0 0 240 148.853">
+  <g id="Group_4" data-name="Group 4">
+    <rect id="Rectangle" width="240" height="126" rx="4" fill="#f4f4f4"/>
+    <text id="Jean_Powers_083_Elli" data-name="Jean Powers 083 Elli" transform="translate(8 6)" fill="#909099" font-size="10" font-family="SourceSansPro-Regular, Source Sans Pro" letter-spacing="0.009em"><tspan x="0" y="10">Jean Powers</tspan><tspan x="0" y="22">083 Elliott Ridges U.S</tspan></text>
+    <g id="Group_3" data-name="Group 3" transform="translate(177 4)">
+      <text id="_1234" data-name="1234" transform="translate(0 5)" fill="#909099" font-size="8" font-family="SourceSansPro-Regular, Source Sans Pro" letter-spacing="-0.005em"><tspan x="39.216" y="8">1234</tspan></text>
+      <path id="Line" d="M0,.5H51" transform="translate(4 15.5)" fill="none" stroke="#8f9099" stroke-linecap="square" stroke-miterlimit="10" stroke-width="0.7" opacity="0.483"/>
+    </g>
+    <rect id="Rectangle-2" data-name="Rectangle" width="33" height="16" transform="translate(199 46.5)" fill="none" stroke="#8f9099" stroke-miterlimit="10" stroke-width="0.7"/>
+    <rect id="Rectangle_Copy_2" data-name="Rectangle Copy 2" width="66" height="16" transform="translate(88 46.5)" fill="none" stroke="#8f9099" stroke-miterlimit="10" stroke-width="0.7"/>
+    <text id="Pay_to_the_order_of" data-name="Pay to the order of" transform="translate(8 52.5)" fill="#909099" font-size="10" font-family="SourceSansPro-Regular, Source Sans Pro" letter-spacing="-0.005em"><tspan x="0" y="10">Pay to the order of</tspan></text>
+    <text id="_" data-name="$" transform="translate(188 43)" fill="#8f9099" font-size="12" font-family="SourceSansPro-Regular, Source Sans Pro" letter-spacing="-0.005em"><tspan x="0" y="12">$</tspan></text>
+    <text id="DOLLARS" transform="translate(184 73)" fill="#909099" font-size="10" font-family="SourceSansPro-Regular, Source Sans Pro" letter-spacing="-0.005em"><tspan x="9.43" y="10">DOLLARS</tspan></text>
+    <g id="Group_2" data-name="Group 2" transform="translate(8 99)">
+      <text id="_311385948" data-name="311385948" transform="translate(0 5)" fill="#494a50" font-size="10" font-family="SourceSansPro-Bold, Source Sans Pro" font-weight="700" letter-spacing="-0.005em"><tspan x="0" y="10">311385948</tspan></text>
+      <text id="_000123456789" data-name="000123456789" transform="translate(79 5)" fill="#494a50" font-size="10" font-family="SourceSansPro-Bold, Source Sans Pro" font-weight="700" letter-spacing="-0.005em"><tspan x="0" y="10">000123456789</tspan></text>
+      <text id="_0001" data-name="0001" transform="translate(161 5)" fill="rgba(73,74,80,0.56)" font-size="10" font-family="SourceSansPro-Bold, Source Sans Pro" font-weight="700" letter-spacing="-0.005em"><tspan x="0" y="10">0001</tspan></text>
+    </g>
+    <path id="Line-2" data-name="Line" d="M.5.5l224,1" transform="translate(8 89)" fill="none" stroke="#8f9099" stroke-linecap="square" stroke-miterlimit="10" stroke-width="0.7"/>
+  </g>
+  <g id="Desktop_Tooltip_Short_Branded" data-name="Desktop /  Tooltip / Short / Branded" transform="translate(4 122)">
+    <path id="Base" d="M4,26.289a4,4,0,0,1-4-4v-12a4,4,0,0,1,4-4H21.7L27.991,0,34.28,6.289H86a4,4,0,0,1,4,4v12a4,4,0,0,1-4,4Z" transform="translate(0 0.564)" fill="#423954"/>
+    <text id="Info_Message" data-name="Info Message" transform="translate(44.5 20.5)" fill="#fff" font-size="12" font-family="SourceSansPro-Regular, Source Sans Pro" letter-spacing="0.006em"><tspan x="-41.222" y="0">Routing number</tspan></text>
+  </g>
+  <g id="Desktop_Tooltip_Short_Branded_Copy" data-name="Desktop /  Tooltip / Short / Branded Copy" transform="translate(99 122)">
+    <path id="Base-2" data-name="Base" d="M4,26.289a4,4,0,0,1-4-4v-12a4,4,0,0,1,4-4H14.7L20.991,0,27.28,6.289H89a4,4,0,0,1,4,4v12a4,4,0,0,1-4,4Z" transform="translate(0 0.564)" fill="#423954"/>
+    <text id="Info_Message-2" data-name="Info Message" transform="translate(47 20.5)" fill="#fff" font-size="12" font-family="SourceSansPro-Regular, Source Sans Pro" letter-spacing="0.006em"><tspan x="-41.852" y="0">Account number</tspan></text>
+  </g>
+</svg>

@@ -1,0 +1,27 @@
+<div class="app-sightline" [class.in-mobile-view]="isMobileLayout">
+  <div class="row" *ngIf="!isMobileLayout">
+    <div class="col">
+      <!-- <h3 class="payment-type-heading">Play +</h3> -->
+    </div>
+  </div>
+  <!-- <app-section-loader *ngIf="loading" class="app-section-loader" ></app-section-loader> -->
+  <div class="app-section-loader text-center" *ngIf="loading">
+    <app-loader></app-loader>
+    Please Wait...
+  </div>
+  <div class="backdrop" *ngIf="loadIframeInFullScreen"></div>
+  <iframe
+    *ngIf="sightlinePageUrl"
+    [style.display]="isSightlinePageLoadedSuccessfully ? 'block' : 'none'"
+    [ngClass]="{'fullscreen': loadIframeInFullScreen, 'noscreen': !loadIframeInFullScreen, 'mobile': isMobileLayout, 'desktop': !isMobileLayout }"
+    [src]="sightlinePageUrl"
+    frameborder="0"
+    [style.height]="(!isMobileLayout && loadIframeInFullScreen) ? '600px' : (dimensions.height + 'px')"
+    [style.minHeight]="'280px'"
+    (load)="onSightlineIframeLoad()"
+  >
+  </iframe>
+  <div class="message-container" *ngIf="showSightlinePageLoadError">
+    <p>Error: This payment option is unavailable at the moment. Please try later or else use a different payment option.</p>
+  </div>
+</div>

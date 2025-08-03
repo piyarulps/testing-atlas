@@ -1,0 +1,87 @@
+@import '../../../../../styles/app/desktop/helpers/variables';
+
+.app-add-new-card {
+  border-top: 1px solid var(--borderColor);
+  // background-color: color('grey', 'lighten-5');
+  padding: 20px 15px 15px 15px;
+  box-shadow: var(--boxShadow);
+  hr {
+    margin: 15px 0;
+    border-top: 1px solid var(--borderColor);
+  }
+  input,
+  select {
+    background-color: color('shades', 'transparent');
+  }
+  a {
+    vertical-align: top;
+  }
+  .mt-n {
+    margin-top: -1rem;
+  }
+  .mb-15 {
+    margin-bottom: 15px;
+  }
+  ::ng-deep .checkout-app-address-container {
+    background-color: var(--cardSelectedBackgroundColor);
+    width: 100%;
+    padding: 0;
+  }
+  .card-icon {
+    position: absolute;
+    right: 0;
+    top: 0;
+    transition: 333ms all ease-in-out;
+    visibility: visible;
+  }
+  .checkbox {
+    label {
+      font-size: 0.875rem;
+      color: color('grey', 'lighten-2');
+    }
+  }
+  &.mobile {
+    border: 0 solid var(--borderColor) !important;
+    padding: 0;
+    border-radius: 0;
+    margin-bottom: 15px;
+    box-shadow: 0 0 0;
+    .card-details {
+      background-color: transparent;
+      padding: 10px 0 15px 0;
+      border-radius: 5px;
+    }
+    background-color: color('shades', 'transparent');
+    .mobile-btn {
+      text-align: center !important;
+      margin-top: 1rem;
+      margin-bottom: 1rem;
+      i {
+        color: #fff;
+      }
+    }
+    hr {
+      border-top: none !important;
+    }
+  }
+}
+.float-year-error {
+  margin-left: 100px;
+}
+
+.highlight-label {
+  color: var(--colorPrimary);
+}
+
+//IE - 10 & 11 Specific Styles
+@media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
+  .app-add-new-card {
+    border-top: 0 solid #d8d8d8;
+    hr {
+      border-top: 1px solid #d8d8d8;
+    }
+    ::ng-deep .checkout-app-address-container {
+      background-color: #fff;
+    }
+  }
+}

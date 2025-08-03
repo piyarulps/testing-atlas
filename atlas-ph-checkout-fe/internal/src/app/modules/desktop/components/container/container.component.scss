@@ -1,0 +1,277 @@
+@import '../../../../../styles/app/desktop/helpers/variables';
+
+.app-container {
+  position: fixed;
+  width: $checkout-container-width-lg;
+  height: $checkout-container-height-lg;
+  left: 50%;
+  top: 50%;
+  // max-height: calc(100vh - 60px);
+  // overflow-y: auto;
+  // overflow-x: hidden;
+  transform: translate(-50%, -50%);
+  background-color: var(--rhsBackgroundColor);
+  line-height: 1;
+  overflow-x: hidden;
+  &.overflow-hidden {
+    overflow: hidden;
+  }
+  .checkout {
+    position: relative;
+    height: $checkout-container-height-lg;
+    display: flex;
+    flex-direction: column;
+    .checkout-header {
+      height: 60px;
+      width: 100%;
+      background-color: var(--headerBackgroundColor);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      .img-wrapper {
+        display: flex;
+        width: 72px;
+        height: 40px;
+        margin-left: 15px;
+        img {
+          max-width: 100%;
+        }
+      }
+      h1.heading {
+        font-size: $main-heading-size;
+        font-family: $main-heading-font-family;
+        font-weight: $main-heading-weight;
+        color: var(--headerTextColor);
+        margin: 0 0 0 15px !important;
+        display: block;
+      }
+      .close-button {
+        font-size: 12px;
+        position: absolute;
+        right: 10px;
+        top: 10px;
+        color: var(--closeIconColor) !important;
+      }
+    }
+    .checkout-body {
+      display: flex;
+      flex: 1;
+      background-color: var(--rhsBackgroundColor);
+      .checkout-progress {
+        position: fixed;
+        width: 100%;
+        height: calc(100% - 100px);
+        top: 60px;
+        left: 0;
+        z-index: 99999;
+        background-color: var(--rhsBackgroundColor);
+        border-top: 1px solid var(--borderColor);
+        transform: translateZ(0);
+        transform: translate3d(0, 0, 0);
+      }
+    }
+    .checkout-footer {
+      height: 40px;
+    }
+  }
+  .paysafe-logo {
+    width: 74px;
+    height: 26px;
+    position: absolute;
+    bottom: 15px;
+    left: 15px;
+  }
+}
+
+.overlay {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: -1;
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.psi-exclamation-circle-md {
+  font-size: 48px;
+  color: color('shades', 'error');
+}
+
+.loader-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  z-index: 100;
+  padding: 33% 48%;
+}
+
+.popup-confirmation-container {
+  .content {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, calc(-50% - -8px));
+    width: $checkout-container-width-lg;
+    height: calc(#{$checkout-container-height-lg} - 98px);
+    background-color: var(--rhsBackgroundColor);
+    z-index: 1;
+    border-top: 1px solid var(--borderColor);
+    p {
+      font-size: 0.75rem;
+      color: var(--descTextColor);
+      margin: 0;
+    }
+  }
+  &.transaction-progress {
+    .content {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      transform: translate(-50%, calc(-50% - 20px));
+      height: calc(#{$checkout-container-height-lg} - 40px);
+      border-top: 0;
+      .wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        h2 {
+          font-size: 1.25rem;
+          color: var(--descTextColor);
+        }
+        p {
+          font-size: 1rem;
+        }
+      }
+    }
+  }
+}
+
+app-alert {
+  position: absolute;
+  width: 100%;
+  z-index: 100000;
+  top: 60px;
+}
+
+.alert-message {
+  font-size: 0.8125rem;
+  text-align: center;
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 600px;
+  transform: translateX(-50%);
+  z-index: 3;
+  p {
+    display: inline-block;
+    border-radius: 6px;
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
+    padding: 10px 20px;
+    background-color: #f8facb;
+    margin: 0;
+  }
+}
+
+app-salvage-alert {
+  display: block;
+  position: absolute;
+  background-color: var(--rhsBackgroundColor);
+  z-index: 2;
+  box-shadow: 0px 0px 5px #ddd;
+  top: 130px;
+}
+
+//IE - 10 & 11 Specific Styles
+@media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
+  .app-container {
+    background-color: #fff;
+    .checkout {
+      .checkout-header {
+        background-color: #423954;
+        h1.heading {
+          color: #f9f9f9;
+        }
+        .close-button {
+          color: #aba7d3 !important;
+        }
+      }
+      .checkout-body {
+        background-color: #fff;
+        .checkout-progress {
+          background-color: #fff;
+          border-color: 1px solid #d8d8d8;
+          width: 660px;
+          height: 500px;
+          top: 50%;
+          left: 50%;
+          transform: translate(-50%, -50%);
+        }
+      }
+    }
+  }
+  app-salvage-alert {
+    background-color: #fff;
+  }
+  .popup-confirmation-container {
+    .content {
+      background-color: #fff;
+      border-top: 1px solid #d8d8d8;
+      transform: translate(-50%, -50%);
+      height: 490px;
+      &.shadow {
+        box-shadow: 0 0 0 !important;
+      }
+      p {
+        color: #999;
+      }
+    }
+  }
+}
+
+#paypal-backdrop {
+  background-color: #000;
+  width: 100%;
+  height: 100%;
+  z-index: 999999;
+  position: absolute;
+  cursor: pointer;
+}
+
+#paypal-backdrop-text {
+  color: white;
+  text-align: center;
+}
+
+.paypal-backdrop-content {
+  margin-top: 400px;
+}
+
+.paypal-white {
+  width: 150px;
+  display: block;
+  text-align: center;
+  margin: 0 auto;
+}
+
+#paypal-info {
+  margin-top: 30px;
+  margin-bottom: 10px;
+}
+
+.popupIframe {
+  width: 100%;
+  height: 100%;
+  margin-top: 10px;
+  border: 1px solid #ddd;
+  background: #fff;
+}
+.container-close-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  cursor: pointer;
+}

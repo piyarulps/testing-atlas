@@ -1,0 +1,24 @@
+<div class="salvage-flow-alert-container" [class.mobile]="isMobileLayout">
+  <div class="msg-container text-center"[class.desktop]="!isMobileLayout">
+    <div class="border-container">
+      <div class="row">
+        <div class="col">
+            <i class="psi psi-exclamation-circle-md"></i>
+          <figcaption class="mt-2">Transaction Alert</figcaption>
+        </div>
+      </div>
+      <div class="row mt-3">
+        <div class="col message">
+          <p>This card transaction is likely to be declined by your bank based on our past records.
+            {{title}}</p>
+        </div>
+      </div>
+      <div class="row btn-row">
+        <div class="col">
+          <a (click)="ignore()">Ignore</a>
+          <button class="btn btn-primary" (click)="proceed()">{{buttonTxt}}</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

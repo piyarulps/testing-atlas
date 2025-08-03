@@ -1,0 +1,10 @@
+<div id="apm-paysafecard-container" class="modal-form">
+    <div id="apm-paysafecard-text"
+         class="paysafecard-text-center modal-form-content">
+        <p [innerText]="setupConfigProvider.translation.apmPaysafecardText"></p>
+    </div>
+    <checkout-button-area
+        [paymentButtonLabel]="setupConfigProvider.translation.apmButtonPay"
+        buttonId="payment-button">
+    </checkout-button-area>
+</div>

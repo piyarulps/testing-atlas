@@ -1,0 +1,31 @@
+.card {
+    padding: 1rem;
+    border: 1px solid #ccc;
+    border-radius: 10px;
+    cursor: pointer;
+    background-color: #fff;
+    transition:
+        border 0.2s,
+        box-shadow 0.2s;
+    box-shadow: 0 0 4px rgba(0, 0, 0, 0.04);
+
+    &_h3 {
+        margin: 0;
+        font-size: 1.2rem;
+    }
+
+    &_p {
+        margin-top: 0.5rem;
+        color: #555;
+        font-size: 0.95rem;
+    }
+
+    &:hover {
+        border-color: #0077ff;
+    }
+}
+
+.selected {
+    border: 2px solid #0077ff;
+    box-shadow: 0 0 0 2px rgba(0, 119, 255, 0.2);
+}

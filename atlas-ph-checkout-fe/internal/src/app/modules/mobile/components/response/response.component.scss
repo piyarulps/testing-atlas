@@ -1,0 +1,40 @@
+@import '../../../../../styles/app/desktop/helpers/variables';
+@import '../../../../../styles/app/mobile/helpers/mixins';
+
+.app-response {
+  padding: 0.9375rem 0;
+
+  h1 {
+    @include text-style(color('navy', 'base'), 1.25rem, 600);
+    margin: 0;
+  }
+
+  .msg-type {
+    @include text-style(color('navy', 'base'), 1.5rem, 500);
+    margin: 0;
+  }
+
+  p {
+    @include text-style(color('grey', 'lighten-2'), 0.875rem, 400);
+    margin: 0;
+    &.note {
+      font-size: 0.875rem;
+      padding: 0;
+    }
+  }
+
+  .details {
+    p {
+      color: color('navy', 'base');
+      font-size: 1rem;
+    }
+  }
+
+  .message-container {
+    background-color: color('grey', 'lighten-5');
+    border: 2px solid color('grey', 'other-2');
+    border-radius: 2px;
+    padding: 1.25rem;
+    line-height: 1.5;
+  }
+}

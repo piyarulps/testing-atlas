@@ -1,0 +1,174 @@
+<div class="app-add-new-card" [class.mobile]="isMobileLayout">
+  <form novalidate [formGroup]="cardsForm">
+    <div class="card-details">
+      <div class="row">
+        <div class="col-sm-12">
+          <div class="form-group">
+            <input
+              type="text"
+              class="form-control pr-4"
+              id="cardNumber"
+              [ngClass]="{ 'empty': cardsForm.controls.cardNumber.value?.length === 0, 'warning': isShowBinWarning}"
+              name="CardNumber"
+              formControlName="cardNumber"
+              [appCustomPipe]="cardPipe"
+              maxlength="23"
+              [mask]="cardMask"
+              onPaste="return false"
+              tabindex="0"
+              inputmode="numeric"
+              pattern="[0-9 ]*"
+            />
+            <label class="form-label" for="cardNumber">Card Number</label>
+            <img
+              src="{{ selectedCard?.name !== 'default' ? selectedCard?.src : 'assets/images/card-types/default-card.svg'}}"
+              height="28px"
+              width="30px"
+              class="card-icon"/>
+            <div
+              class="field-error-msg"
+              *ngIf="cardsForm.controls.cardNumber.invalid && cardsForm.controls.cardNumber.touched">
+              <span>{{ getCardsErrorResp("cardNumber") | translate}}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-sm-12">
+          <div class="form-group">
+            <input
+              type="text"
+              class="form-control"
+              id="cardHolderName"
+              [class.empty]="
+                cardsForm.controls.cardHolderName.value.length === 0
+              "
+              name="CardHolderName"
+              formControlName="cardHolderName"
+              maxlength="40"
+              onPaste="return false"
+              tabindex="0"
+            />
+            <label class="form-label" for="cardHolderName"
+              >Cardholder Name</label
+            >
+            <div
+              class="field-error-msg"
+              *ngIf="cardsForm.controls.cardHolderName.invalid && cardsForm.controls.cardHolderName.touched"
+            >
+            {{ 'ERRORS.PLEASE_ENTER_A_VALID_NAME' | translate }}
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-6">
+          <div class="form-group adjust">
+            <app-expiry-date
+              [class.empty]="cardsForm.controls.expiryDate.value?.length === 0"
+              name="expiryDate"
+              formControlName="expiryDate"
+            ></app-expiry-date>
+            <label class="form-label non-empty-label" for="expiryDate" [class.highlight-label]="cardsForm.controls.expiryDate.value?.length > 0"
+              >Valid Thru</label
+            >
+            <div
+              class="field-error-msg"
+              *ngIf="cardsForm.controls.expiryDate.invalid && cardsForm.controls.expiryDate.touched"
+            >
+            {{ 'ERRORS.EXPIRY_DATE_SHOULD_BE_IN_FUTURE' | translate }}
+            </div>
+          </div>
+        </div>
+        <div class="col-6">
+          <div class="form-group mb-0">
+            <input
+              type="password"
+              class="form-control pr-3"
+              id="cardSecurityCode"
+              [class.empty]="cardsForm.controls.cvv.value?.length === 0"
+              autocomplete="off"
+              name="securityCode"
+              formControlName="cvv"
+              maxlength="3"
+              onPaste="return false"
+              tabindex="0"
+              [mask]="cvvMask"
+              pattern="[0-9]*"
+              inputmode="numeric"
+            />
+            <label class="form-label" for="cardSecurityCode"
+              >CVV/Security Code</label
+            >
+            <img
+              src="assets/images/CVV.png"
+              class="security-code cvv"
+              height="15px"
+            />
+            <div
+              class="field-error-msg"
+              *ngIf="cardsForm.controls.cvv.invalid && cardsForm.controls.cvv.touched"
+            >
+            {{ 'ERRORS.PLEASE_ENTER_A_VALID_CVV' | translate }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row" *ngIf="!setupConfigProvider.payout">
+      <div class="col-sm-12">
+        <div class="form-group mb-0">
+          <div class="checkbox">
+            <input
+              type="checkbox"
+              id="checkbox1"
+              formControlName="saveCardDetails"
+            />
+            <label for="checkbox1"
+              >Save this card details for future transactions</label
+            >
+            <div
+              class="field-error-msg"
+              *ngIf="cardsForm.controls.saveCardDetails.invalid && cardsForm.controls.saveCardDetails.dirty"
+            >
+            Please select 'Save this card details for future transactions' as we allow only saved cards for Withdraw
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </form>
+  <hr *ngIf="!setupConfigProvider.payout"/>
+  <div class="row">
+    <div class="col-sm-12">
+      <app-address-container
+        [considerMerchantConfig]="true"
+        (select)="onNewAddressSelected($event)"
+      ></app-address-container>
+    </div>
+  </div>
+  <div class="row" *ngIf="errorMsg && errorMsg.length">
+    <div class="col-sm-12">
+      <div class="form-field-error">{{ errorMsg }}</div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-sm-12 text-right mt-15 mobile-btn">
+      <button
+        (click)="pay()"
+        [disabled]="isshowAllowedCardsWarning || !paymentHandleService.isValidAmount || cardsForm.invalid"
+        class="btn btn-primary"
+        tabindex="0"
+      >
+        <i
+          class="lock-icon mr-1 vertical-baseline psi psi-lock-v1"
+          *ngIf="!setupConfigProvider.payout"
+        ></i>
+        <span class="pr-1" *ngIf="setupConfigProvider.payout; else checkoutText">Withdraw</span>
+        <ng-template #checkoutText>Pay</ng-template>
+        {{ setupConfigProvider.displayButtonAmount }}
+      </button>
+    </div>
+  </div>
+</div>

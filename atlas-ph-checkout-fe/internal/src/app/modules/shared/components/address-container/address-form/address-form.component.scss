@@ -1,0 +1,78 @@
+@import '../../../../../../styles/app/desktop/helpers/variables';
+
+.checkout-app-address-form {
+  padding: 15px;
+  z-index: 2;
+  .bg-container {
+    background-color: var(--cardBackgroundColor);
+    padding: 15px;
+    border: 1px solid var(--borderColor);
+    margin: 1rem 0;
+  }
+  .page-heading {
+    font-size: 1rem;
+    margin-bottom: 0;
+    line-height: 1;
+    color: var(--titleColor);
+  }
+  h6.side-heading {
+    font-size: 0.875rem;
+    color: var(--colorPrimary);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+  .address-container {
+    background-color: var(--cardSelectedBackgroundColor);
+    padding: 20px 15px 0 15px;
+    border-radius: 4px;
+  }
+  .optional {
+    font-size: 80%;
+    color: color('grey', 'lighten-2') !important;
+  }
+  &.mobile {
+    padding: 1.25rem 2.5rem;
+    .bg-container {
+      background-color: var(--cardSelectedBackgroundColor); //#fff
+      padding: 0;
+      border: 0;
+      margin-top: 66px;
+      margin-bottom: 0;
+    }
+    .header-section {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      padding: 1.25rem 2.8125rem;
+      text-align: center;
+      background-color: var(--cardBackgroundColor);
+    }
+    .address-container {
+      background-color: var(
+        --cardSelectedBackgroundColor
+      ); //color('shades', 'white');
+      border: none;
+      padding: 10px 0 0 0;
+    }
+  }
+}
+
+//IE - 10 & 11 Specific Styles
+@media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
+  .checkout-app-address-form {
+    .bg-container {
+      background-color: #fafafa;
+      border: 1px solid #d8d8d8;
+    }
+    .page-heading {
+      color: #2d2341;
+    }
+    h6.side-heading {
+      color: #7887e6;
+    }
+    .address-container {
+      background-color: #fff;
+    }
+  }
+}

@@ -1,0 +1,123 @@
+{
+  "$schema": "./node_modules/@angular/cli/lib/config/schema.json",
+  "version": 1,
+  "newProjectRoot": "projects",
+  "projects": {
+    "atlas-checkout": {
+      "root": "internal",
+      "sourceRoot": "internal/src",
+      "projectType": "application",
+      "architect": {
+        "build": {
+          "builder": "@angular-devkit/build-angular:browser",
+          "options": {
+            "outputPath": "internal/dist",
+            "index": "internal/src/index.html",
+            "main": "internal/src/main.ts",
+            "tsConfig": "internal/src/tsconfig.app.json",
+            "polyfills": "internal/src/polyfills.ts",
+            "assets": [
+              "internal/src/assets",
+              "internal/src/pages",
+              "internal/src/favicon.ico"
+            ],
+            "styles": [
+              "internal/src/styles/styles.scss"
+            ],
+            "scripts": [
+              "../common/credit-cards.js"
+            ],
+            "aot": true,
+            "vendorChunk": true,
+            "extractLicenses": false,
+            "buildOptimizer": false,
+            "sourceMap": true,
+            "optimization": false,
+            "namedChunks": true
+          },
+          "configurations": {
+            "production": {
+              "optimization": true,
+              "outputHashing": "all",
+              "sourceMap": false,
+              "namedChunks": false,
+              "aot": true,
+              "extractLicenses": true,
+              "vendorChunk": false,
+              "buildOptimizer": true,
+              "fileReplacements": [
+                {
+                  "replace": "internal/src/environments/environment.ts",
+                  "with": "internal/src/environments/environment.prod.ts"
+                }
+              ]
+            }
+          },
+          "defaultConfiguration": ""
+        },
+        "serve": {
+          "builder": "@angular-devkit/build-angular:dev-server",
+          "options": {
+            "browserTarget": "atlas-checkout:build"
+          },
+          "configurations": {
+            "production": {
+              "browserTarget": "atlas-checkout:build:production"
+            }
+          }
+        },
+        "extract-i18n": {
+          "builder": "@angular-devkit/build-angular:extract-i18n",
+          "options": {
+            "browserTarget": "atlas-checkout:build"
+          }
+        },
+        "test": {
+          "builder": "@angular-devkit/build-angular:karma",
+          "options": {
+            "main": "internal/src/test.ts",
+            "karmaConfig": "./karma.angular.conf.js",
+            "polyfills": "internal/src/polyfills.ts",
+            "tsConfig": "internal/src/tsconfig.spec.json",
+            "scripts": [
+              "../common/credit-cards.js"
+            ],
+            "styles": [
+              "internal/src/styles/styles.scss"
+            ],
+            "assets": [
+              "internal/src/assets",
+              "internal/src/pages",
+              "internal/src/favicon.ico"
+            ]
+          }
+        }
+      }
+    },
+    "atlas-checkout-e2e": {
+      "root": "internal",
+      "sourceRoot": "internal/e2e",
+      "projectType": "application",
+      "architect": {
+        "e2e": {
+          "builder": "@angular-devkit/build-angular:protractor",
+          "options": {
+            "protractorConfig": "./protractor.conf.js",
+            "devServerTarget": "atlas-checkout:serve"
+          }
+        }
+      }
+    }
+  },
+  "schematics": {
+    "@schematics/angular:component": {
+      "prefix": "app"
+    },
+    "@schematics/angular:directive": {
+      "prefix": "app"
+    }
+  },
+  "cli": {
+    "analytics": "58859f31-67fd-447d-bc2d-34bbf2c52586"
+  }
+}

@@ -1,0 +1,72 @@
+<div id="eft-form" class="modal-form">
+    <form novalidate autocomplete="off" autocapitalize="off">
+        <div class="info-title">
+            <p>{{setupConfigProvider.translation.directDebitAccountDetails}}</p>
+        </div>
+        <div class="form-input-container">
+            <input checkout-input-validation id="account-holder-name" spellcheck="false"
+                   [value]="initialAccountHolderName" (input)="accountHolderName = $event.target.value"
+                   [ngClass]="{'empty': !accountHolderName}"
+                   maxlength="30"
+                   minlength="1"
+                   [readonly]="modalStateService.isPending() || modalStateService.isRouterAnimationActive"
+                   [tabindex]="(modalStateService.isPending() || modalStateService.isRouterAnimationActive) ? -1 : 4"
+                   name="name"
+                   autocorrect="off"
+                   [attr.aria-label]="setupConfigProvider.translation.directDebitAccountHolderNamePlaceHolder"/>
+            <label for="account-holder-name" class="form-input-label"
+               [innerText]="setupConfigProvider.translation.directDebitAccountHolderNamePlaceHolder"></label>
+            <p class="form-input-error" [innerText]="setupConfigProvider.translation.invalidField"></p>
+        </div>
+        <div class="form-input-container">
+            <input checkout-input-validation id="account-number" spellcheck="false" type="tel"
+                   (input)="accountNumber = $event.target.value"
+                   [ngClass]="{'empty': !accountNumber}"
+                   maxlength="12"
+                   minlength="4"
+                   [readonly]="modalStateService.isPending() || modalStateService.isRouterAnimationActive"
+                   [tabindex]="(modalStateService.isPending() || modalStateService.isRouterAnimationActive) ? -1 : 5"
+                   name="accountNumber"
+                   autocorrect="off"
+                   [attr.aria-label]="setupConfigProvider.translation.directDebitAccountNumberPlaceHolder"/>
+            <label for="account-number" class="form-input-label noselect"
+               [innerText]="setupConfigProvider.translation.directDebitAccountNumberPlaceHolder"></label>
+            <p class="form-input-error" [innerText]="setupConfigProvider.translation.invalidField"></p>
+        </div>
+        <span class="form-input-container">
+            <input checkout-input-validation id="transit-number" spellcheck="false" type="tel"
+                   (input)="transitNumber = $event.target.value"
+                   [ngClass]="{'empty': !transitNumber}"
+                   maxlength="5"
+                   minlength="5"
+                   [readonly]="modalStateService.isPending() || modalStateService.isRouterAnimationActive"
+                   [tabindex]="(modalStateService.isPending() || modalStateService.isRouterAnimationActive) ? -1 : 6"
+                   name="transitNumber"
+                   autocorrect="off"
+                   [attr.aria-label]="setupConfigProvider.translation.directDebitTransitNumber"/>
+            <label for="transit-number" class="form-input-label"
+               [innerText]="setupConfigProvider.translation.directDebitTransitNumber"></label>
+            <p class="form-input-error" [innerText]="setupConfigProvider.translation.invalidField"></p>
+        </span>
+        <span class="form-input-container">
+            <input checkout-input-validation id="institution-id" spellcheck="false" type="tel"
+                   (input)="institutionId = $event.target.value"
+                   [ngClass]="{'empty': !institutionId}"
+                   maxlength="3"
+                   minlength="3"
+                   [readonly]="modalStateService.isPending() || modalStateService.isRouterAnimationActive"
+                   [tabindex]="(modalStateService.isPending() || modalStateService.isRouterAnimationActive) ? -1 : 7"
+                   name="institutionId"
+                   autocorrect="off"
+                   [attr.aria-label]="setupConfigProvider.translation.directDebitInstitutionId"/>
+            <label for="institution-id" class="form-input-label"
+               [innerText]="setupConfigProvider.translation.directDebitInstitutionId"></label>
+            <p class="form-input-error" [innerText]="setupConfigProvider.translation.invalidField"></p>
+        </span>
+    </form>
+
+    <checkout-button-area
+        [paymentButtonLabel]="setupConfigProvider.buttonLabel ? setupConfigProvider.buttonLabel : setupConfigProvider.translation.paymentButtonLabel"
+        buttonId="payment-button">
+    </checkout-button-area>
+</div>

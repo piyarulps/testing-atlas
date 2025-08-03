@@ -1,0 +1,175 @@
+@import "../../styles/mixin.scss";
+@import "../../styles/variables.scss";
+
+$modal-height: $modal-header-height + $payment-methods-height + $modal-content-height + $footer-height + 5px;
+:host {
+  display: block;
+  width: 375px;
+  margin: calc((100vh - #{$modal-height})/2) auto;
+  perspective: 800px;
+}
+
+#modal {
+  position: relative;
+  overflow: hidden;
+  display: block;
+  .content {
+    background-color: #FFF;
+  }
+}
+
+#modal-content::ng-deep {
+  > *:not(router-outlet) {
+    height: $modal-content-height;
+  }
+  height: $modal-content-height;
+  .modal-form {
+    height: $modal-content-inner-height;
+    width: 100%;
+    text-align: center;
+    form, .modal-form-content {
+      position: relative;
+      height: 100%;
+      @include box-sizing(border-box);
+    }
+  }
+}
+
+#selection-container {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  width: 100%;
+}
+
+#header-container {
+  position: relative;
+  height: $modal-header-height;
+  #merchant-logo {
+    height: 50px;
+    width: 146px;
+    display: block;
+    padding-top: 46px;
+    margin: 0 auto;
+    background-repeat: no-repeat;
+    background-position: center;
+    background-origin: content-box;
+    background-size: contain;
+  }
+
+  #company-name {
+    display: block;
+    margin: 10.5px auto;
+    text-align: center;
+    word-wrap: break-word;
+    font-size: 23px;
+    font-weight: 600;
+  }
+}
+
+#close-button {
+  float: right;
+  padding: 0px;
+  margin: 12px 12px 0px 0px;
+  background-color: transparent;
+  color: #5b5f6b;
+  font-size: 24px;
+  line-height: 24px;
+  border: none;
+  cursor: pointer;
+}
+
+#back-button {
+  float: left;
+  padding: 0 12px 12px 12px;
+  background-color: transparent;
+  color: #5b5f6b;
+  font-size: 40px;
+  line-height: 40px;
+  border: none;
+  cursor: pointer;
+}
+
+#footer-container {
+  height: $footer-height;
+  margin: 0 auto;
+  background-color: $accent-background-color;
+
+  .powered-by {
+    position: absolute;
+    bottom: 10px;
+    left: 25px;
+    font-size: 11px;
+    letter-spacing: -0.1px;
+    color: #adadad;
+  }
+
+  .logo {
+    position: absolute;
+    bottom: 10px;
+    right: 25px;
+    width: 48px;
+    height: 17px;
+    background: url('../../assets/images/footer-logo.svg') no-repeat;
+    background-size: contain;
+  }
+}
+
+@media (max-width: 500px) {
+  :host {
+    width: 100%;
+  }
+}
+
+@media (max-width: 500px), (max-height: 700px) {
+  $modal-small-height: $modal-header-height--mobile + $payment-methods-height + $modal-content-height--mobile + $footer-height + 5px;
+  :host {
+    margin: calc((100vh - #{$modal-small-height})/2) auto;
+  }
+  #modal-content::ng-deep {
+    height: $modal-content-height--mobile;
+    .modal-form {
+      height: $modal-content-inner-height---mobile;
+    }
+    > *:not(router-outlet) {
+      height: $modal-content-height--mobile;
+    }
+  }
+  #header-container {
+    height: $modal-header-height--mobile;
+    #merchant-logo {
+      padding-top: 31px;
+    }
+    #company-name {
+      margin: 4px auto 15px auto;
+      font-size: 18px!important;
+    }
+  }
+  #footer-container {
+    height: calc(#{$footer-height} - 10px);
+    .powered-by {
+      bottom: 8px;
+      left: 20px;
+    }
+
+    .logo {
+      bottom: 7px;
+      right: 20px;
+      width: 45px;
+    }
+  }
+}
+
+@media (max-height: 650px) {
+  :host {
+    margin: 0 auto;
+  }
+}
+
+#modal.pending {
+  #modal-content {
+    pointer-events: none;
+    @include user-select(none);
+    cursor: default;
+  }
+}

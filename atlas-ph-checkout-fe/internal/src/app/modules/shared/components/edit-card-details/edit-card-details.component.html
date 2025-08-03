@@ -1,0 +1,71 @@
+<div [class.mobile]="isMobileLayout">
+  <div class="app-edit-card"  *ngIf="card && cardsForm">
+    <div class="row header">
+      <div class="col-12">
+        <h6 class="page-heading">Edit Card Ending With {{card.card.lastDigits}}</h6>
+      </div>
+    </div>
+    <div class="desktop-bg">
+      <form class="edit-container" novalidate [formGroup]="cardsForm">
+        <div class="row">
+          <div class="col-12">
+            <h4 class="side-heading">Card Details</h4>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-12">
+            <div class="form-group">
+              <input
+                id="cardHolderName"
+                type="text"
+                class="form-control"
+                [class.empty]="cardsForm.controls.cardHolderName.value.length === 0"
+                name="CardHolderName"
+                formControlName="cardHolderName"
+                maxlength="40"
+                tabindex="0"
+                autocomplete="off"
+              />
+              <label class="form-label" for="cardHolderName">Cardholder Name</label>
+              <div class="form-field-error"
+                *ngIf="cardsForm.submitted && ((cardsForm.controls.cardHolderName.dirty && cardsForm.controls.cardHolderName.invalid))"
+              >
+              Please enter a valid name
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-sm-6 col-xs-12">
+            <div class="form-group adjust">
+              <app-expiry-date name="expiryDate" formControlName="expiryDate" ></app-expiry-date>
+              <label class="form-label custom" for="expiryDate"  [class.highlight-label]="cardsForm.controls.expiryDate.value?.length > 0">Valid Thru</label>
+              <div class="form-field-error mb-0 mtN-24"
+                *ngIf="cardsForm.submitted && ((cardsForm.controls.expiryDate.dirty && cardsForm.controls.expiryDate.invalid))"
+              >
+              Expiry date should be in future
+              </div>
+            </div>
+          </div>
+          <div class="col-sm-6 col-xs-12"></div>
+        </div>
+        <div class="row">
+          <div class="col-sm-12">
+            <div class="mtN-12">
+              <app-address-container [considerMerchantConfig]="true" mode="edit" (select)="onNewAddressSelected($event)"></app-address-container>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+<div class="row mt-3">
+  <div class="col-6">
+    <button class="btn btn-secondary" type="button" (click)="cancel.emit()">Back</button>
+  </div>
+  <div class="col-6 text-right">
+    <button class="btn btn-primary" type="submit" (click)="save()">Save</button>
+  </div>
+</div>
+<app-message-bar *ngIf="loading"></app-message-bar>

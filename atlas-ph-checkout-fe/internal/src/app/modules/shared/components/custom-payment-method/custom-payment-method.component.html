@@ -1,0 +1,15 @@
+<div class="app-customized-payment" [class.mobile]="isMobileLayout">
+  <div class="row" *ngIf="!isMobileLayout">
+    <div class="col">
+      <h4 class="section-heading">{{selectedPaymentMethod?.name}}</h4>
+    </div>
+  </div>
+  <div class="row" *ngIf="!isMobileLayout">
+    <div class="col">
+      <div class="message-container cmb">
+        <p [innerHTML]="selectedPaymentMethod?.textToDisplay">
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

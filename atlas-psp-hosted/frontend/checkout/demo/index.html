@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Checkout</title>
+    <link rel="stylesheet" type="text/css" href="main.css">
+</head>
+<body id="body">
+    <div class="successPayMessage">Payment success</div>
+    <div class="failedPayMessage">Payment failed</div>
+    <button type="button" id="payNow">Pay Now</button>
+    <div class="window-background"></div>
+    <div class="window-popup">
+        <div class="processingContainer">
+            <div class="loadingMessage">Processing payment</div>
+            <br>
+            <div class="loadingIndicator"></div>
+        </div>
+        <div class="imgContainer">
+            <img class="imgCards" src="images/cards.png">
+            <img class="imgSkrill" src="images/skrill.png">
+            <img class="imgSofort" src="images/sofort.png">
+        </div>
+    </div>
+    <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/3.1.1/jquery.min.js"></script>
+    <script type="text/javascript" src="./demo.js"></script>
+</body>
+</html>

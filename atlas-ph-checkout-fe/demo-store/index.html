@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0"/>
+    <meta http-equiv="ScreenOrientation" content="autoRotate:disabled">
+    <link rel="stylesheet" href="static/bootstrap/3.3.7/css/bootstrap.min.css">
+    <link rel="stylesheet" href="static/bootstrap/3.3.7/css/bootstrap-theme.min.css">
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,400i,600,600i,700,800|Ubuntu:400,500,700" rel="stylesheet">
+    <link rel="shortcut icon" href="images/logo.jpg" />
+    <link rel="stylesheet" href="main.css">
+    <script type="text/javascript">
+        window.proxyDomain = "<%=proxyDomain%>";
+        window.atlasCheckoutPreloadEnvironmentUrl = location.protocol + "//" + location.host;
+        if (window.proxyDomain === "<%=proxyDomain%>") {
+            delete window.proxyDomain;
+        }
+    </script>
+    <script src="../atlas.checkout.min.js"></script>
+    <script src="https://bitbucket.atlas.com/projects/PLAYG/repos/checkout-demo-site-api-keys/raw/api-keys-config.js"></script>
+    <script src="https://bitbucket.atlas.com/projects/PLAYG/repos/checkout-demo-site-api-keys/raw/api-keys-config.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <title>PAYS IGaming Store</title>
+  </head>
+  <body style="color: #333333;">
+    <div class="col-xs-12 login-form hidden">
+        <div class="col-xs-1 col-md-4"></div>
+        <div class="col-xs-10 col-md-4">
+            <div class="wrapper">
+                <form class="form-signin" onsubmit="login(event)">
+                    <h2 class="form-signin-heading">Please login</h2>
+                    <input type="text" class="form-control" name="username" placeholder="User Name" required="" autofocus="" autocomplete="off" />
+                    <input type="password" class="form-control" name="password" placeholder="Password" required=""/>
+                    <label>
+                        <b>use credentials of format user---, password--- <br /> eg:- user000, password000</b>
+                    </label>
+                    <button class="btn btn-lg btn-primary btn-block" type="submit">Login</button>
+                </form>
+            </div>
+        </div>
+        <div class="col-xs-1 col-md-4"></div>
+    </div>
+    <div class="loader-container">
+        <div class="lds-roller"><div></div><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div>
+    </div>
+    <nav class="navbar navbar-static-top" style="background-color: white; background-image: none; height: 120px; margin-bottom: 0px;">
+      <div class="container">
+        <div class="row">
+          <div class="navbar-header">
+            <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+              <span class="sr-only">Toggle navigation</span>
+              <span class="icon-bar"></span>
+              <span class="icon-bar"></span>
+              <span class="icon-bar"></span>
+            </button>
+            <a class="navbar-brand" href="index.html" style="height: auto; padding-top: 22px; padding-bottom: 23px;">
+                <img src="images/logo.png"/>
+            </a>
+            <ul class="nav navbar-nav pull-right user-info-container hidden-md hidden-lg hidden">
+                <a class="withdraw" onclick="withdraw()">
+                    <img src="images/withdraw.png"/>
+                </a>
+                <a>
+                  <img src="images/user.png"/>
+                  <span id="user-name"></span>
+                </a>
+                <a onclick="logOut()">
+                  <img class="logout" src="images/logout.png"/>
+                </a>
+            </ul>
+          </div>
+          <div id="navbar" class="navbar-collapse collapse" style="padding-top: 35px; max-height: 80%;">
+            <ul class="nav navbar-nav main-nav">
+              <li class="active">IGaming</li>
+              <li>BLOG</li>
+              <li>CONTACT</li>
+            </ul>
+            <ul class="nav navbar-nav main-nav" onclick="editOptions()">
+                <li class="edit-options">Edit Setup options</li>
+            </ul>
+            <ul class="nav navbar-nav pull-right user-info-container hidden hidden-xs">
+              <li class="withdraw" onclick="withdraw()">
+                  WITHDRAW
+                  <img src="images/withdraw.png"/>
+              </li>
+              <li>
+                <img src="images/user.png"/>
+                <span id="user-name"></span>
+              </li>
+              <li onclick="logOut()">
+                <img class="logout" src="images/logout.png"/>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </nav>
+    <div class="container" style="width: 100%;">
+      <div class="row">
+        <div class="vertical-align" style="padding: 0; min-height: 450px; background: url('images/photo-4.jpg') no-repeat center; background-size: cover;">
+            <div class="centered-div" style="display: flex;">
+                <div class="col-xs-12 col-md-12 col-sm-12">
+                    <div class="col-xs-12 col-md-12 col-sm-12">
+                        <p style="font-size: 48px; font-weight: 500; letter-spacing: 8.6px; text-align: center; color: #ffffff; font-family: 'Ubuntu', sans-serif;">IGaming</p>
+                    </div>
+                    <div class="col-xs-12 col-md-12 col-sm-12">
+                        <p class="hero">Introducing our new 2019 collection of games that combine modern streamlined design with our exceptional precision craftmanship.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+      </div>
+    </div>
+    <div class="container" style="padding-top: 35px; padding-bottom: 35px; font-size: 1.2em;">
+        <div class="row">
+            <div class="col-md-2 col-sm-4" style="padding-left: 0px;">
+                <div class="pull-left">
+                    <font style="color: #cc9900;">6</font> Games
+                </div>
+            </div>
+            <div class="col-md-8 col-sm-4"></div>
+            <div class="col-md-2 col-sm-4" style="padding-right: 0px;"></div>
+        </div>
+    </div>
+    <div class="line"/>
+    <div class="container" style="margin-top: 52px;">
+        <div class="row">
+            <div class="col-xs-12 col-md-4 col-sm-6 item pull-left" onclick="launchCheckout(100, 'Casino game purchase', 'USD');">
+                <div class="watch-item">
+                    <div>
+                        <img src="images/casino.png">
+                        <p class="title">Casino</p>
+                        <p class="description"></p>
+                        <p class="price">$1</p>
+                    </div>
+                    <div class="buy-now-button">Buy now</div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-4 col-sm-6 item pull-left" onclick="launchCheckout(1040, 'Jackpot game purchase', 'USD');">
+                <div class="watch-item">
+                    <div>
+                        <img src="images/jackpot.png"><br/>
+                        <p class="title">Jackpot</p>
+                        <p class="description"></p>
+                        <p class="price">$10.40</p>
+                    </div>
+                    <div class="buy-now-button">Buy now</div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-4 col-sm-6 item pull-left" onclick="launchCheckout(50089, 'Slots game purchase', 'USD');">
+                <div class="watch-item">
+                    <img src="images/slots.png"><br/>
+                    <p class="title">Slots</p>
+                    <p class="description"></p>
+                    <p class="price">$500.89</p>
+                    <div class="buy-now-button">Buy now</div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-4 col-sm-6 item pull-left" onclick="launchCheckout(500, 'World Casino King game purchase', 'CAD');">
+                <div class="watch-item">
+                    <img src="images/world-casino-king.png"><br/>
+                    <p class="title">World Casino King</p>
+                    <p class="description"></p>
+                    <p class="price">5 CAD</p>
+                    <div class="buy-now-button">Buy now</div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-4 col-sm-6 item pull-left" onclick="launchCheckout(1000, '6 Million Free Coins game purchase', 'CAD');">
+                <div class="watch-item">
+                    <img src="images/6-million-free-coins.png"><br/>
+                    <p class="title">6 Million Free Coins</p>
+                    <p class="description"></p>
+                    <p class="price">10 CAD</p>
+                    <div class="buy-now-button">Buy now</div>
+                </div>
+            </div>
+            <div class="col-xs-12 col-md-4 col-sm-6 item pull-left" onclick="launchCheckout(1500, 'Rio Jackpot game purchase', 'CAD');">
+                <div class="watch-item">
+                    <img src="images/rio-jackpot.png"><br/>
+                    <p class="title">Rio Jackpot</p>
+                    <p class="description"></p>
+                    <p class="price">15 CAD</p>
+                    <div class="buy-now-button">Buy now</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container hidden" id="order-container">
+        <div class="row" style="height:100%;">
+            <div class="vertical-align content-background">
+                <div class="centered-div checkout-main">
+                    <div class="success">
+                        <img
+                            id="order-close"
+                            src="images/close.png"
+                            class="hidden-xs"
+                            alt="close icon"
+                            onclick="closeOrderDetails()"
+                        />
+                        <div class="checkout-success-message hidden">
+                            <p class="title">Order successful</p>
+                            <p class="description">
+                                Thank you for your order!</br>
+                                <p>Your order id <b><i id="order-id-details">{orderId}</i></b></p>
+                                You will receive an email confirmation shortly
+                            </p>
+                        </div>
+                        <div class="checkout-withdraw-success-message hidden">
+                            <p class="title">Withdrawal successful</p>
+                            <p class="description">
+                                Your withdrawal request has been placed. Please expect funds to be deposited withing 5-6 days!</br>
+                            </p>
+                        </div>
+                        <div class="visible-xs-block text-center">
+                            <button type="button" class="btn btn-xs btn-default" onclick="closeOrderDetails()">
+                                close
+                            </button>
+                        </div>
+                  </div>
+              </div>
+          </div>
+        </div>
+    </div>
+    <div class="container footer">
+        <div class="row">
+            <div class="col-md-5 col-sm-4">
+                <p class="title">OUR COMPANY</p>
+                <p class="content">Buying online has never been easier or more secure with PAYS Store. Our beautifully designed checkout enables consumers from around the world to purchase online in their own currency by using a variety of global payment methods, providing them with a world-class secure online experience.</p>
+            </div>
+            <div class="col-md-4 col-sm-4">
+                <p class="title">CUSTOMER SERVICE</p>
+                <div class="col-md-6 col-sm-6 customer-service">
+                    <p>Help</p>
+                    <p>Warranty</p>
+                    <p>Terms</p>
+                </div>
+                <div class="col-md-6 col-sm-6 customer-service">
+                    <p>My Account</p>
+                    <p>Returns</p>
+                    <p>Gift voucher</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-4">
+                <p class="title">CONTACT</p>
+                <p>
+                    <span class="gold contact bold">T:</span>
+                    <a href="tel:1-866-826-8003" class="contact gray">1-866-826-8003</a>
+                </p>
+                <p>
+                    <span class="gold bold contact">E:</span>
+                    <a href="mailto:test@atlas.com" class="bold contact gray">test@atlas.com</a>
+                </p>
+            </div>
+        </div>
+    </div>
+    <div id="myModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeEditOptions()">&times;</span>
+            <div id="model-container">
+                <div id="apiKey">
+                </div>
+                <div id="miscOptions">
+                </div>
+                <div id="token">
+                </div>
+                <b>Billing Address</b>
+                <div id="billing-address">
+                </div>
+                <div id="payment-methods">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="line" style="margin-top: 83px;"/>
+        <div class="container" style="padding: 20px 0 20px 0">
+            <div class="pull-left" style="font-size: 16px; line-height: 1.75; text-align: left; color: #919292;">&copy;PAYS store 2017</div>
+            <div class="pull-right social">
+                <img src="images/facebook.png"/>
+                <a href="https://twitter.com/atlas">
+                    <img src="images/twitter.png"></img>
+                </a>
+                <img src="images/instagram.png"/>
+            </div>
+        </div>
+    </footer>
+    <script type="text/javascript" src="index.js"></script>
+  </body>
+</html>

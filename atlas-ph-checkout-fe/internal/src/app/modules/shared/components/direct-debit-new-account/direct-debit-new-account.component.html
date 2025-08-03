@@ -1,0 +1,327 @@
+<div class="app-direct-debit-new-account" [class.mobile]="isMobileLayout">
+	<form novalidate [formGroup]="accountForm">
+		<div class="card-details">
+            <div class="row">
+                <div class="col-sm-12">
+                    <div class="form-group">
+                        <input
+                            formControlName="accountHolderName"
+                            type="text"
+                            class="form-control"
+                            id="accountHolderName"
+                            [class.empty]="accountHolderName && !accountHolderName.value.length"
+                            name="accountHolderName"
+                            onPaste="return false"
+                            #accountHolderName
+                            maxlength="{{paymentMethod=== 'ACH' ? '22' : '30' }}"
+                        />
+                        <label class="form-label" for="accountHolderName">Account Holder Name</label>
+                        <div class="field-error-msg" *ngIf="accountForm.controls.accountHolderName.invalid && accountForm.controls.accountHolderName.touched">
+                            Please enter a valid Name
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col" *ngIf="!isEditFlow">
+                    <div class="form-group">
+                        <input
+                            formControlName="accountNumber"
+                            type="text"
+                            class="form-control pr-4"
+                            id="accountNumber"
+                            [class.empty]="accountNumber && !accountNumber.value.length"
+                            name="accountNumber"
+                            onPaste="return false"
+                            #accountNumber
+                            inputmode="numeric" 
+                            maxlength="{{paymentMethod=== 'ACH' ? '17' : '12' }}"
+                        />
+                        <label class="form-label" for="accountNumber">Account Number</label>
+                        <!-- <img
+                        src="{{ selectedCard.name !== 'default' ? selectedCard.src : 'assets/images/card-types/default-card.svg'}}"
+                        height="28px"
+                        width="30px"
+                        class="card-icon"/> -->
+                        <div class="field-error-msg"
+                            *ngIf="accountForm.controls.accountNumber.invalid && accountForm.controls.accountNumber.touched"
+                        >
+                            Please enter a valid account number
+                        </div>
+                    </div>
+                </div>
+                <div class="col" *ngIf="directDebitFields.indexOf('routingNumber') !== -1">
+                    <div class="form-group adjust">
+                        <input
+                            formControlName="routingNumber"
+                            id="routingNumber"
+                            name="routingNumber"
+                            class="form-control"
+                            [class.empty]="routingNumber && !routingNumber.value.length"
+                            autocomplete="off"
+                            #routingNumber
+                            inputmode="numeric"
+                            maxlength="9"
+                        />
+                        <label class="form-label" for="routingNumber">Routing Number</label>
+                        <!-- <i (click)="toggleShow()" class="text-mask psi psi-active"></i> -->
+                        <i class="psi psi-question-circle info-icon" (mouseover)="showRoutingNoHelp = true" (mouseout)="showRoutingNoHelp = false"></i>
+                        <div class="info-tooltip bottom-left" [ngClass]="{ 'show-help': showRoutingNoHelp, 'hide-help': !showRoutingNoHelp, 'dark': theme === 'dark' }">
+                            <div class="tooltip-inner routing"></div>
+                        </div>
+                        <div class="form-field-error" *ngIf="accountForm.controls.routingNumber.invalid && accountForm.controls.routingNumber.touched">
+                            Please enter Routing Number
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col" *ngIf="directDebitFields.indexOf('accountType') !== -1">
+                    <div class="form-group adjust">
+                        <select
+                            formControlName="accountType"
+                            id="accountType"
+                            name="accountType"
+                            class="form-control"
+                            [class.empty]="accountType && !accountType.value.length"
+                            autocomplete="off"
+                            #accountType
+                        >
+                            <option value="" disabled></option>
+                            <option value="SAVINGS">SAVINGS</option>
+                            <option value="CHECKING">CHECKING</option>
+                            <option value="LOAN">LOAN</option>
+                        </select>
+                        <label class="form-label" for="accountType">Account Type</label>
+                        <div class="form-field-error" *ngIf="accountForm.controls.accountType.invalid && accountForm.controls.accountType.touched">
+                            Please select any Account Type
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- End of ACH Payment Method (US) -->
+            <!-- Start of EFT Payment Method (Canada) -->
+			<div class="row">
+				<div class="col" *ngIf="directDebitFields.indexOf('transitNumber') !== -1">
+					<div class="form-group adjust">
+                        <input
+                            formControlName="transitNumber"
+                            id="transitNumber"
+                            name="transitNumber"
+                            class="form-control"
+                            [class.empty]="transitNumber && !transitNumber.value.length"
+                            autocomplete="off"
+                            #transitNumber
+                            inputmode="numeric" 
+                            pattern="[0-9]*"
+                            maxlength="5"
+                        />
+                        <label class="form-label" for="transitNumber">Transit Number</label>
+                        <i class="psi psi-question-circle info-icon" (mouseover)="showtransitNumberHelp = true" (mouseout)="showtransitNumberHelp = false"></i>
+                        <div class="info-tooltip bottom-right" [ngClass]="{ 'show-help': showtransitNumberHelp, 'hide-help': !showtransitNumberHelp, 'dark': theme === 'dark' }">
+                            <div class="tooltip-inner transit"></div>
+                        </div>
+                        <div class="form-field-error" *ngIf="accountForm.controls.transitNumber.invalid && accountForm.controls.transitNumber.touched">
+                                Please enter Transit Number
+                            </div>
+					</div>
+                </div>
+                <div class="col" *ngIf="directDebitFields.indexOf('institutionId') !== -1">
+                    <div class="form-group adjust">
+                        <input
+                            formControlName="institutionId"
+                            id="institutionId"
+                            name="institutionId"
+                            class="form-control"
+                            [class.empty]="institutionId && !institutionId.value.length"
+                            autocomplete="off"
+                            #institutionId
+                            inputmode="numeric" 
+                            pattern="[0-9]*"
+                            maxlength="3"
+                        />
+                        <label class="form-label" for="institutionId">Institution ID</label>
+                        <i class="psi psi-question-circle info-icon" (mouseover)="showinstitutionHelp = true" (mouseout)="showinstitutionHelp = false"></i>
+                        <div class="info-tooltip bottom-left" [ngClass]="{ 'show-help': showinstitutionHelp, 'hide-help': !showinstitutionHelp, 'dark': theme === 'dark' }">
+                            <div class="tooltip-inner institution"></div>
+                        </div>
+                        <div class="form-field-error" *ngIf="accountForm.controls.institutionId.invalid && accountForm.controls.institutionId.touched">
+                           Please enter Institution ID
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- End of EFT Payment Method (Canada) -->
+            <!-- Start of BACS Payment Method (UK) -->
+			<!-- <div class="row">
+				<div class="col">
+					<div class="form-group">
+						<input
+                            id="sortCode"
+                            type="number"
+                            name="sortCode"
+                            class="form-control"
+                            [class.empty]="sortCode && !sortCode.value.length"
+                            autocomplete="off"
+                            maxlength="9"
+                            minlength="9"
+                            #sortCode
+                        />
+                        <label class="form-label" for="sortCode">Sort Code</label>
+						<div class="form-field-error" *ngIf="false">
+                            Please enter Sort Code
+                        </div>
+					</div>
+                </div>
+                <div class="col">
+                    <div class="form-group">
+                        <input
+                            id="bankName"
+                            type="text"
+                            name="bankName"
+                            class="form-control"
+                            [class.empty]="bankName && !bankName.value.length"
+                            autocomplete="off"
+                            #bankName
+                        />
+                        <label class="form-label" for="bankName">Bank Name</label>
+                        <div class="form-field-error" *ngIf="false">
+                           Please enter Bank Name
+                        </div>
+                    </div>
+                </div>
+            </div> -->
+            <!-- End of BACS Payment Method (UK) -->
+            <!-- Start of SEPA Payment Method (Europe) -->
+			<!-- <div class="row">
+                <div class="col">
+                    <div class="form-group">
+                        <input
+                            id="bankNameEurope"
+                            type="text"
+                            name="bankNameEurope"
+                            class="form-control"
+                            [class.empty]="bankNameEurope && !bankNameEurope.value.length"
+                            autocomplete="off"
+                            #bankNameEurope
+                        />
+                        <label class="form-label" for="bankNameEurope">Bank Name</label>
+                        <div class="form-field-error" *ngIf="false">
+                           Please enter Bank Name
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col">
+					<div class="form-group">
+						<select
+                            id="countryEurope"
+                            name="countryEurope"
+                            class="form-control"
+                            [class.empty]="countryEurope && !countryEurope.value.length"
+                            autocomplete="off"
+                            #countryEurope
+                        >
+                            <option value="">DE - Germany</option>
+                            <option value="">ES - Espain</option>
+						</select>
+						<label class="form-label" for="countryEurope">Country</label>
+						<div class="form-field-error" *ngIf="false">
+                            Please select the Country
+                        </div>
+					</div>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col">
+                    <div class="form-group">
+                        <input
+                            id="bic"
+                            type="number"
+                            name="bic"
+                            class="form-control"
+                            [class.empty]="bic && !bic.value.length"
+                            autocomplete="off"
+                            maxlength="9"
+                            minlength="9"
+                            #bic
+                        />
+                        <label class="form-label" for="bic">BIC</label>
+                        <div class="form-field-error" *ngIf="false">
+                           Please enter BIC
+                        </div>
+                    </div>
+                </div>
+                <div class="col">
+					<div class="form-group">
+						<input
+                            id="iBan"
+                            type="number"
+                            name="iBan"
+                            class="form-control"
+                            [class.empty]="iBan && !iBan.value.length"
+                            autocomplete="off"
+                            maxlength="9"
+                            minlength="9"
+                            #iBan
+                        />
+                        <label class="form-label" for="iBan">IBAN</label>
+						<div class="form-field-error" *ngIf="false">
+                            Please enter IBAN
+                        </div>
+					</div>
+                </div>
+            </div> -->
+            <!-- End of SEPA Payment Method (Europe) -->
+			<div class="row" *ngIf="!setupConfigProvider.payout && !isEditFlow">
+				<div class="col-sm-12">
+					<div class="form-group mb-0">
+						<div class="checkbox">
+							<input
+                                type="checkbox"
+                                id="checkbox1"
+                                formControlName="saveAccountDetails"
+                            />
+							<label for="checkbox1">Save the bank details for future transactions</label>
+                            <div class="field-error-msg"
+                            *ngIf="accountForm.controls.saveAccountDetails.invalid && accountForm.controls.saveAccountDetails.dirty">
+                                Please select 'Save the bank details for future transactions'
+                                as we allow only saved accounts for Withdraw
+                            </div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</form>
+	<hr *ngIf="!setupConfigProvider.payout"/>
+	<div class="row">
+		<div class="col-sm-12">
+			<app-address-container [considerMerchantConfig]="false" (select)="onNewAddressSelected($event)"></app-address-container>
+		</div>
+	</div>
+	<div class="row" *ngIf="errorMsg && errorMsg.length">
+		<div class="col-sm-12">
+			<div class="form-field-error">{{ errorMsg }}</div>
+		</div>
+	</div>
+	<div class="row" *ngIf="!isEditFlow">
+		<div class="col-sm-12 text-right mt-15 mobile-btn">
+            <button
+                (click)="pay()"
+                [disabled]="!paymentHandleService.isValidAmount || accountForm.invalid"
+                class="btn btn-primary"
+                tabindex="0"
+            >
+                <i
+                    class="lock-icon mr-1 vertical-baseline psi psi-lock-v1"
+                    *ngIf="!setupConfigProvider.payout"
+                ></i>
+            <span class="pr-1" *ngIf="setupConfigProvider.payout; else checkoutText">Withdraw</span>
+            <ng-template #checkoutText>Pay</ng-template>
+            {{ setupConfigProvider.displayButtonAmount }}
+            </button>
+		</div>
+	</div>
+</div>

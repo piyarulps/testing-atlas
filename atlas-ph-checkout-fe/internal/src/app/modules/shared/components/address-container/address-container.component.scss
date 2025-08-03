@@ -1,0 +1,101 @@
+@import '../../../../../styles/app/desktop/helpers/variables';
+
+.checkout-app-address-container {
+  background-color: color('grey', 'lighten-5');
+  padding: 10px 0;
+  hr {
+    margin: 15px 0;
+  }
+  h4.side-heading {
+    font-size: 0.875rem;
+    color: var(--colorPrimary);
+    line-height: 1;
+    margin: 0;
+  }
+  .vertical-line {
+    height: 0.75rem;
+    width: 1px;
+    background-color: color('grey', 'other-3');
+    margin: 0 0.5rem;
+    display: inline-block;
+    vertical-align: top;
+  }
+  .add-address {
+    // background: url('../../../assets/images/add-new.svg') no-repeat;
+    display: inline-block;
+    // height: 10px;
+    object-fit: contain;
+    // padding-left: 16px;
+    color: $image-link-color;
+    cursor: pointer;
+    line-height: 1;
+  }
+  h6.name {
+    font-size: 0.75rem;
+    color: var(--cardTextColor);
+    margin: 0;
+    line-height: 1;
+  }
+  .address {
+    margin: 5px 0 0 0;
+    color: var(--cardDetailsTextColor); // color('grey', 'other-7');
+    font-size: 0.75rem;
+    // padding-right: 20px;
+  }
+  input,
+  select {
+    background-color: color('shades', 'transparent');
+  }
+  a {
+    vertical-align: top;
+  }
+  .mt-n {
+    margin-top: -1rem;
+  }
+}
+
+.transparent {
+  background: transparent;
+}
+
+.inline-block {
+  display: inline-block;
+}
+
+.text-truncate {
+  a {
+    position: absolute;
+    right: 15px;
+    top: 0px;
+  }
+}
+
+.checkout-app-address-container {
+  &.mobile {
+    background-color: color('shades', 'transparent');
+    .add-address {
+      img {
+        display: inline-block;
+        padding-right: 10px;
+      }
+    }
+    .address {
+      margin-top: 0 !important;
+    }
+  }
+}
+
+//IE - 10 & 11 Specific Styles
+@media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
+  .checkout-app-address-container {
+    h4.side-heading {
+      color: #7887e6;
+    }
+    h6.name {
+      color: #2d2341;
+    }
+    .address {
+      color: #727272;
+    }
+  }
+}

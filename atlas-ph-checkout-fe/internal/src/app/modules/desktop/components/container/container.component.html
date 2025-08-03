@@ -1,0 +1,222 @@
+<div class="app-container" [class.overflow-hidden]="true">
+  <app-alert
+    (close)="showAlert = false"
+    *ngIf="showAlert"
+    [type]="alert.type"
+    [message]="alert.text"
+  ></app-alert>
+  <app-network-checker
+    *ngIf="enableNetworkChecker"
+    #networkchecker
+    (isOffline)="handleNetworkFailure($event)"
+  ></app-network-checker>
+  <app-window-idle-checker
+    class="effect"
+    [ngClass]="{ 'slide-in': enableIdleTimer, 'slide-out': !enableIdleTimer }"
+    (windowIdleTimeExpired)="handleWindowIdleExpiry($event)"
+  ></app-window-idle-checker>
+  <div
+    *ngIf="enableSavedInstrumentsTimer"
+    [hidden]="!timerVisibility"
+    class="alert-message"
+  >
+    <p>
+      Please complete your payment in
+      <b>
+        <app-timer-component
+          [count]="SAVED_INSTRUMENT_EXPIRY_TIME"
+          [visibilityThreshold]="SAVED_INSTRUMENT_EXPIRY_VISIBILITY_THRESHOLD"
+          (countdownExpired)="handleSavedInstrumentExpiry($event)"
+          (thresholdReached)="timerVisibility = true"
+        ></app-timer-component></b
+      >minutes
+    </p>
+  </div>
+  <div class="checkout">
+    <div class="checkout-header">
+      <div class="img-wrapper" *ngIf="setupConfig.imageBank.brandLogo.isToShow">
+        <img [src]="setupConfig.imageBank.brandLogo.url" alt="brand-logo">
+      </div>
+      <h1 class="heading">
+        {{setupConfig.payout ? setupConfig.payoutHeading : setupConfig.paymentHeading}}
+      </h1>
+      <i class="close-button psi psi-times-v1 psi-hover" (click)="handleCloseClick()" alt="X"></i>
+    </div>
+    <div class="checkout-body" *ngIf="!isCheckoutClosed">
+      <div class="w-100" [class.hidden]="showProgressMessage" >
+        <app-amount *ngIf="showAmount"></app-amount>
+        <router-outlet></router-outlet>
+      </div>
+      <div class="checkout-progress" [class.hidden]="!showProgressMessage">
+        <app-payment-progress [data]="progressData"></app-payment-progress>
+      </div>
+    </div>
+    <div class="checkout-footer">
+      <app-footer></app-footer>
+    </div>
+  </div>
+  <div class="paysafe-logo" alt="Paysafe-checkout"></div>
+</div>
+<div class="overlay"></div>
+
+<div class="loader-container" *ngIf="showLoader">
+  <app-loader></app-loader>
+</div>
+
+<div id="paypal-backdrop" *ngIf="!setupConfig.payout && showBackdrop" (click)="focusPaypalWindow()">
+    <div id="paypal-backdrop-text">
+      <!--
+        <app-loader></app-loader>
+      -->
+      <div class="paypal-backdrop-content">
+          <img src="assets/images/pay-with/dark-theme/paypal.svg" alt="paypal" class="paypal-white">
+          <div id="paypal-info">Don’t see the secure PayPal browser? We’ll help<br> you re-launch the window to complete your<br> purchase.</div>
+          <p><u>Click to Continue</u></p>
+      </div>
+    </div>
+</div>
+
+<div class="popup-confirmation-container" *ngIf="showPopUpConfirmation">
+  <div class="content p-4">
+    <div class="row mt-2 mb-3">
+      <div class="col-sm-12  text-center">
+        <img
+          src="assets/images/declined.svg"
+          alt="warning"
+          width="48"
+          height="48"
+        />
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-sm-12 text-center">
+        <p>{{ 'WARNINGS.POPUP_BLOCKER_ENABLED' | translate}}</p>
+        <p>
+          {{ 'WARNINGS.PLEASE_CLICK_CONFIRM_TO_ALLOW_POPUPS_FROM_THIS_SITE' | translate }}
+        </p>
+      </div>
+    </div>
+    <div class="row mt-4 mb-2">
+      <div class="col-sm-12 text-center">
+        <button class="btn btn-primary" (click)="showPopUp()">Confirm</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="popup-confirmation-container" *ngIf="showNoNetworkPopup">
+  <div class="content p-4">
+    <div class="row mt-2 mb-3">
+      <div class="col-sm-12  text-center">
+        <app-loader></app-loader>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-sm-12 text-center">
+        <p>{{ 'MESSAGES.PLEASE_CHECK_YOUR_INTERNET' | translate }}.</p>
+      </div>
+    </div>
+    <div class="row mt-4 mb-2"></div>
+  </div>
+</div>
+
+<div *ngIf="showOverlay" class=" popup-confirmation-container overlay-container">
+  <div class="content shadow p-4" style="width:90%;height: 600px">
+    <!-- <div class="row absolute-controls top-back"  style="top: 10px;">
+      <div class="col-6 popup-buttons">
+        <button class="btn btn-secondary" (click)="showOverlay=false">Back</button>
+      </div>
+    </div> -->
+    <iframe class="popupIframe" [src]="overlayContentUrl"></iframe>
+    <i class="close-button psi psi-times-v1 container-close-btn" (click)="showOverlay=false;showProgressMessage=false" alt="close button"></i>
+    <div class="row absolute-controls">
+      <!--<div class="col-6 popup-buttons">
+        <button class="btn btn-secondary" (click)="showOverlay=false">Back</button>
+      </div>-->
+    </div>
+  </div>
+</div>
+
+<div
+  class="panel-selection bg-transparent"
+  [ngClass]="{ 'slide-in': showSalvageAlert, 'slide-out': !showSalvageAlert }"
+>
+  <app-salvage-alert
+    [salvageFlowType]="salvageFlowType"
+    (cancel)="ignoreSalvageFlow()"
+    (ok)="proceedWithSalvageFlow()"
+    *ngIf="showSalvageAlert"
+  >
+  </app-salvage-alert>
+</div>
+
+<!-- Transaction Progress Popup -->
+<div class="popup-confirmation-container transaction-progress" *ngIf="showClosePopup">
+  <div class="content p-4">
+    <div class="wrapper">
+      <div class="row mt-2 mb-3">
+        <div class="col-sm-12  text-center">
+          <img
+            src="assets/images/declined.svg"
+            alt="warning"
+            width="48"
+            height="48"
+          />
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-sm-12 text-center">
+          <h2>
+            {{ 'Are you sure, you want to cancel?' | translate }}
+          </h2>
+          <p>
+            {{ 'Your transaction is in progress, do you want to close the checkout?' | translate }}
+          </p>
+        </div>
+      </div>
+      <div class="row mt-4 mb-2">
+        <div class="col-sm-12 text-center">
+          <button class="btn btn-secondary mr-3" (click)="showClosePopup = false">No</button>
+          <button class="btn btn-primary" [disabled]="disabeClosePopupButtons" (click)="closeConfirm()">Yes</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- End Of Transaction Progress Popup -->
+
+
+<!-- Transaction Progress Popup -->
+<div class="popup-confirmation-container transaction-progress" *ngIf="showTransactionMessagePopup">
+  <div class="content p-4">
+    <div class="wrapper">
+      <div class="row mt-2 mb-3">
+        <div class="col-sm-12  text-center">
+          <img
+            src="assets/images/declined.svg"
+            alt="warning"
+            width="48"
+            height="48"
+          />
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-sm-12 text-center">
+          <!-- <h2>
+            {{ 'Are you sure, you want to cancel?' | translate }}
+          </h2> -->
+          <p>
+            {{ statusOfPH | translate }}
+          </p>
+        </div>
+      </div>
+      <div class="row mt-4 mb-2">
+        <div class="col-sm-12 text-center">
+          <button class="btn btn-secondary mr-3" (click)="showTransactionMessagePopup=false;onCloseCheckoutClick()">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- End Of Transaction Progress Popup -->

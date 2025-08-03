@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="../../../1.0.0/paysafe.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="./styles.css">
+  </head>
+  <body>
+    <div id="container">
+      <div id="payByCard" class="formRow">Pay by Card</div>
+      <div class="formRow inline">Separator</div>
+      <div class="formRow inline">Expiry date</div>
+      <br/>
+      <select id="separatorChoice">
+        <option value=" ">space</option>
+        <option value="">none</option>
+        <option value="-">dash</option>
+      </select>
+      <select id="expiryDateChoice">
+        <option value="date">expiry date</option>
+        <option value="month+year">expiry month + year</option>
+      </select>
+      <div id="cardNumber" class="formRow inputField" x-paysafe="card-number"></div>
+      <div id="expiryDateAndCvvContainer" class="formRow">
+        <div id="expiryMonth" class="inputField" x-paysafe="expiry-month"></div>
+        <div id="expiryYear" class="inputField" x-paysafe="expiry-year"></div>
+        <div id="expiryDate" class="inputField" x-paysafe="expiry-date"></div>
+        <div id="cvv" class="inputField" x-paysafe="cvv"></div>
+      </div>
+      <div id="nameOnCard" class="formRow inputField">
+        <input placeholder="Name on card"/>
+      </div>
+      <div id="email" class="formRow inputField">
+        <input placeholder="Email"/>
+      </div>
+      <div id="rememberMe" class="formRow">
+        <div id="rememberMeHeader">Remember me</div>
+        <div id="rememberMeHint">Remember my details on this device to enable me to pay faster next time.</div>
+      </div>
+      <div id="payNow">PAY NOW</div>
+    </div>
+    <div id="console"></div>
+    <script type="text/javascript" src="./demo.js"></script>
+  </body>
+</html>

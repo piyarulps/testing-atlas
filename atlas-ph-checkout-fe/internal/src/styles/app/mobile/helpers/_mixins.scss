@@ -1,0 +1,37 @@
+@import './variables';
+
+@mixin text-style(
+  $color: color('grey', 'base'),
+  $size: $primary-font-size,
+  $weight: normal
+) {
+  font-family: 'Source Sans Pro', sans-serif;
+  font-weight: $weight;
+  color: $color;
+  font-size: $size;
+}
+
+@mixin text-overflow($max-width: 0) {
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+  @if $max-width > 0 {
+    max-width: $max-width;
+  }
+}
+
+@mixin transition($var...) {
+  -webkit-transition: $var;
+  -moz-transition: $var;
+  -ms-transition: $var;
+  -o-transition: $var;
+  transition: $var;
+}
+
+@mixin transform($transforms) {
+  -webkit-transform: $transforms;
+  -moz-transform: $transforms;
+  -ms-transform: $transforms;
+  -o-transform: $transforms;
+  transform: $transforms;
+}

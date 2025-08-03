@@ -1,0 +1,87 @@
+@import '../../../../../styles/app/desktop/helpers/variables';
+
+.app-payment-declined {
+  background-color: var(--msgContainerBackgroundColor);
+  border: 1px solid var(--borderColor);
+  text-align: center;
+  margin: 20px;
+  .msg-type {
+    font-size: 1.5rem;
+    color: var(--titleColor);
+  }
+  p {
+    color: var(--cardDetailsTextColor);
+    margin: 0;
+    font-size: 0.75rem;
+  }
+  .id-container {
+    color: var(--cardTextColor);
+    background: var(--msgContainerBackgroundColor);
+    border: 1px solid var(--borderColor);
+    padding: 10px 15px;
+    border-radius: 20px;
+    display: inline-block;
+  }
+  .success {
+    color: var(--cardTextColor) !important;
+  }
+  .psi-file-copy-v1 {
+    font-size: 1rem;
+  }
+  .error-icon {
+    font-size: 2rem;
+    color: #f37a89;
+  }
+}
+
+.mobile {
+  background-color: var(--cardSelectedBackgroundColor) !important;
+  border: none !important;
+  padding: 30px;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin: 0;
+
+  .close-button {
+    display: inline-block;
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    font-size: 14px;
+    z-index: 2;
+  }
+}
+
+.close-button {
+  display: none;
+}
+
+.fixed-footer {
+  position: fixed;
+  bottom: 0;
+}
+
+//IE - 10 & 11 Specific Styles
+@media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
+  .app-payment-declined {
+    background-color: #fafafa;
+    border: 1px solid #d8d8d8;
+    .msg-type {
+      color: #2d2341;
+    }
+    p {
+      color: #727272;
+    }
+    .id-container {
+      color: #2d2341;
+      background: #fafafa;
+      border: 1px solid #d8d8d8;
+    }
+    .success {
+      color: #2d2341 !important;
+    }
+  }
+}

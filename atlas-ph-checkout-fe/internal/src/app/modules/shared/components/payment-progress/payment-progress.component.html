@@ -1,0 +1,24 @@
+<div class="app-payment-progress" [class.mobile]="isMobileLayout">
+  <div class="msg-container">
+    <div class="row">
+      <div class="col text-center pt-4">
+        <div class="">
+          <app-loader></app-loader>
+        </div>
+        <div class="msg mt-3">{{ 'WARNINGS.PLEASE_WAIT' | translate }}</div>
+      </div>
+    </div>
+    <div class="row mt-4">
+      <div class="col text-center">
+        <p>{{ data.details }}</p>
+        <p>{{ data.message | translate }}</p>
+      </div>
+    </div>
+    <div class="col-xs-12 text-center" *ngIf="!data?.message">
+      <p>{{ 'WARNINGS.PLEASE_DO_NOT_CLOSE' | translate }}</p>
+    </div>
+  </div>
+</div>
+<div class="fixed-footer w-100" [class.mobile]="isMobileLayout" *ngIf="isMobileLayout">
+  <app-footer></app-footer>
+</div>

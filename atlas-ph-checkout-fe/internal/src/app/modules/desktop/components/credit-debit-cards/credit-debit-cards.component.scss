@@ -1,0 +1,173 @@
+@import '../../../../../styles/app/desktop/helpers/variables';
+
+.app-credit-debit-cards {
+  position: relative;
+  .payment-type-heading {
+    margin-bottom: 0;
+    display: flex;
+  }
+  .card {
+    margin-bottom: 12px;
+    border-radius: 2px;
+    box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.1);
+    // border: solid 1px #d8d8d8;
+    border-color: var(--borderColor);
+    background-color: transparent;
+    &:last-child {
+      margin-bottom: 0;
+    }
+    .card-header {
+      background-color: var(--cardBackgroundColor) !important;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      height: 40px;
+      padding-left: 15px;
+      padding-right: 15px;
+      justify-content: space-between;
+      border-bottom: none;
+      &.selected {
+        background-color: var(--cardSelectedBackgroundColor) !important;
+      }
+      h4.section-heading {
+        margin: 0;
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: var(--cardTextColor);
+        &.active {
+          color: var(--colorPrimary);
+        }
+      }
+    }
+    .card-body {
+      // border-top: 1px solid #d8d8d8;
+      background-color: var(--cardSelectedBackgroundColor);
+    }
+    .border-top {
+      border-top: 0 solid var(--borderColor) !important;
+    }
+    .collapse {
+      overflow: hidden;
+      max-height: 0;
+      transition: max-height 0.6s ease;
+      &.show-details {
+        max-height: 500px;
+        transition: max-height 0.6s ease-in;
+      }
+    }
+  }
+  .wrapper {
+    display: flex;
+    align-items: center;
+    // justify-content: space-between;
+    justify-content: flex-end;
+    margin: 0 0 0.625rem;
+  }
+  .supported-cards {
+    display: flex;
+    align-items: center;
+    label {
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: var(--cardTextColor);
+      margin: 0;
+    }
+    ul {
+      margin: 0;
+      padding: 0;
+      display: flex;
+      li {
+        list-style-type: none;
+        width: 24px;
+        height: 17px;
+        margin: 0 0 0 4px;
+        border: 0.5px solid var(--borderColor);
+        text-align: center;
+        border-radius: 2px;
+        img {
+          max-width: 100%;
+          vertical-align: top;
+          border-radius: 2px;
+        }
+      }
+    }
+  }
+}
+
+.message-container {
+  color: color('navy', 'base');
+  font-size: 0.875rem;
+  background-color: #fff8e5;
+  border: 1px solid #febd00;
+  border-radius: 2px;
+  padding: 10px 10px 10px 57px;
+  margin-bottom: 15px;
+  line-height: 1.25;
+  position: relative;
+  p {
+    margin: 0;
+  }
+  &:before {
+    content: '\e012';
+    font-family: 'paysafe-icons';
+    font-size: 1.5rem;
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    transform: translateY(-50%);
+    color: #febd00;
+  }
+}
+
+app-section-loader {
+  position: absolute;
+  z-index: 100;
+  top: 60px;
+  left: 200px;
+}
+
+.cards-fetch-fail-msg {
+  margin: 1rem 0 0 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.capitalize {
+  text-transform: capitalize;
+}
+
+//IE - 10 & 11 Specific Styles
+@media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
+  .app-credit-debit-cards {
+    .payment-type-heading {
+      color: #7887e6;
+    }
+    .card {
+      border: solid 1px #d8d8d8;
+      .card-header {
+        background-color: #fafafa !important;
+        &.selected {
+          background-color: #fff !important;
+        }
+        h4.section-heading {
+          color: var(--cardTextColor);
+          &.active {
+            color: #7887e6;
+          }
+        }
+        &.border-top {
+          border-top: 0 solid #d8d8d8 !important;
+        }
+      }
+      .card-body {
+        border-top: 1px solid #d8d8d8;
+        background-color: #fff;
+      }
+      &:nth-of-type(1) {
+        .card-body {
+          border-top: 0;
+        }
+      }
+    }
+  }
+}

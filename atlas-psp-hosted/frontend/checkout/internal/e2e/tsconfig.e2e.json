@@ -1,0 +1,11 @@
+{
+  "extends": "../../tsconfig-angular.json",
+  "compilerOptions": {
+    "outDir": "../out-tsc/e2e",
+    "module": "commonjs",
+    "types": [
+      "jasmine",
+      "node"
+    ]
+  }
+}

@@ -1,0 +1,235 @@
+@import '../../../../../styles/app/desktop/helpers/variables';
+
+.app-amount {
+  background-color: var(--amountBackgroundColor);
+  height: 52px;
+  min-height: 52px;
+  padding: 0 15px;
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  label {
+    color: var(--amountTextColor);
+    font-size: 0.875rem;
+    font-weight: $font-weight-lighter;
+    margin-bottom: 0 !important;
+    min-width: 300px;
+    span.amount {
+      // font-weight: $font-weight-bold;
+      display: inline-block;
+      width: 150px;
+      height: 30px;
+      padding: 8px 20px 8px 12px;
+      color: #2d2341;
+      background-color: color('shades', 'white');
+      border: none;
+      border-radius: 4px;
+      line-height: 14px;
+      font-size: 1rem;
+      font-weight: 600;
+    }
+    position: relative;
+    .psi-pen-v1 {
+      color: #727272;
+    }
+  }
+
+  span.currency {
+    margin: 0 4px;
+    font-weight: 600;
+    color: var(--amountCurrencyTextColor);
+  }
+
+  span.grey-text {
+    color: var(--amountTextColor);
+  }
+
+  input {
+    display: inline-block;
+    width: 150px;
+    height: 30px;
+    padding: 8px 35px 8px 12px;
+    font-weight: $font-weight-bold;
+    background-color: color('shades', 'white');
+    border: 1px solid color('lavender', 'base');
+    line-height: 14px;
+    border-radius: 4px;
+  }
+
+  input::-webkit-outer-spin-button,
+  input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  /* For Mozilla Firefox*/
+  input[type='number'] {
+    -moz-appearance: textfield;
+  }
+
+  .active-placeholder {
+    // font-size: 12px;
+  }
+}
+
+.error-message {
+  display: flex;
+  align-items: center;
+  color: color('shades', 'error');
+  background-color: var(--cardBackgroundColor); // color('shades', 'white');
+  border: 1px solid var(--borderColor); // color('grey', 'other-1');
+  border-radius: 0;
+  position: absolute;
+  width: 100%;
+  z-index: 1;
+  font-size: 0.75rem;
+  &.hide {
+    visibility: hidden;
+    -webkit-animation: fadeout 0.5s;
+    animation: fadeout 0.5s;
+  }
+  &.show {
+    visibility: visible;
+    -webkit-animation: fadein 0.5s;
+    animation: fadein 0.5s;
+  }
+  i {
+    color: color('shades', 'error');
+    margin-right: 10px;
+  }
+}
+
+@-webkit-keyframes fadein {
+  from {
+    top: 0;
+    opacity: 0;
+  }
+  to {
+    top: 70px;
+    opacity: 1;
+  }
+}
+
+@keyframes fadein {
+  from {
+    top: 0;
+    opacity: 0;
+  }
+  to {
+    top: 70px;
+    opacity: 1;
+  }
+}
+
+@-webkit-keyframes fadeout {
+  from {
+    top: 70px;
+    opacity: 1;
+  }
+  to {
+    top: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes fadeout {
+  from {
+    top: 70px;
+    opacity: 1;
+  }
+  to {
+    top: 0;
+    opacity: 0;
+  }
+}
+
+.ok-margin {
+  top: 2px;
+  left: -26px;
+  position: relative;
+  font-size: 15px;
+}
+
+.text-right-v-middle {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.mobile {
+  .app-amount {
+    justify-content: center;
+    label {
+      text-align: left;
+    }
+  }
+  .error-message {
+    text-align: left;
+    font: 0.875rem;
+    img {
+      margin-right: 0.5rem !important;
+    }
+  }
+}
+
+.available-balance {
+  font-weight: 600;
+  font-size: 14px;
+  display: block;
+}
+
+.reset-text-align {
+  text-align: initial !important;
+}
+
+@media screen and (max-width: 599px) {
+  .withdrawl {
+    &.mobile {
+      .app-amount {
+        height: 78px;
+        padding: 12px 15px 15px 15px;
+        justify-content: center;
+        label {
+          min-width: 255px;
+        }
+        .available-balance {
+          font-weight: 600;
+          font-size: 14px;
+          display: block;
+          position: relative;
+          top: 0;
+          transform: translateY(0px);
+          width: 100%;
+          text-align: center;
+          margin-right: 0 !important;
+          margin-top: 5px;
+        }
+      }
+    }
+  }
+}
+
+//IE - 10 & 11 Specific Styles
+@media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
+  .app-amount {
+    background-color: #e4e7fa;
+    label {
+      color: #727272;
+    }
+    span.currency {
+      color: #2d2341;
+    }
+    span.grey-text {
+      color: #727272;
+    }
+  }
+  .error-message {
+    background-color: color('shades', 'white');
+    border: 1px solid color('grey', 'other-1');
+    i {
+      color: color('shades', 'error');
+    }
+  }
+}

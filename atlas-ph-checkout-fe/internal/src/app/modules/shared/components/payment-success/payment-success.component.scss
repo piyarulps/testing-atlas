@@ -1,0 +1,73 @@
+@import '../../../../../styles/app/desktop/helpers/variables';
+
+.app-payment-success {
+  text-align: center;
+  margin: 20px;
+  .msg-type {
+    font-size: 1.5rem;
+    color: var(--titleColor);
+  }
+  p {
+    color: var(--descTextColor);
+    margin: 0;
+  }
+  .details {
+    display: inline-block;
+    padding: 1rem 2rem;
+    color: var(--titleColor);
+  }
+}
+
+.icon {
+  font-size: 60px;
+  color: #30ca9a;
+}
+
+.close-button {
+  display: none;
+}
+
+.mobile {
+  background-color: var(--cardSelectedBackgroundColor) !important;
+  border: none !important;
+  padding: 30px;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin: 0;
+  transform: translateZ(0);
+  transform: translate3d(0, 0, 0);
+  .close-button {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    display: inline-block;
+    font-size: 14px;
+  }
+}
+
+.border-bottom {
+  border-bottom: 1px solid var(--borderColor);
+}
+
+.fixed-footer {
+  position: fixed;
+  bottom: 0;
+}
+
+//IE - 10 & 11 Specific Styles
+@media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
+  .app-payment-success {
+    .msg-type {
+      color: #2d2341;
+    }
+    p {
+      color: #999;
+    }
+    .details {
+      color: #2d2341;
+    }
+  }
+}

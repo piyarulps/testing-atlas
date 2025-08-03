@@ -1,0 +1,86 @@
+<div class="usgg-address-listing" [class.mobile]="isMobileLayout">
+  <div class="existing-address-container">
+    <div class="header-section">
+      <div class="row" [class.mb-1]="!isMobileLayout">
+        <div class="col-12">
+          <h4 class="page-heading">Choose An Existing Address</h4>
+        </div>
+      </div>
+    </div>
+    <div class="body-section">
+      <div class="row">
+        <div class="col-sm-12">
+          <div class="custom-bg">
+            <ul class="menu-list">
+              <li
+                [class.selected]="
+                  address === selectedAddress
+                "
+                *ngFor="let address of filteredAddresses; let i = index"
+                (click)="selectAddress(address)"
+              >
+                <div class="row" *ngIf="address.nickName">
+                  <div class="col-sm-12 col-md-8">
+                    <h6 class="name">{{ address.nickName }}</h6>
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="col-sm-12">
+                    <div class="address">
+                      <span [ngClass]="{'text-truncate': !isMobileLayout, 'wrap-text': isMobileLayout}" tooltip="{{ getAddressString(address) }}" tooltipPositon="top">{{ getAddressString(address) }}</span>
+                      <a class="float-right" *ngIf="address === selectedAddress" (click)="editAddress(address, i)">Edit</a>
+                    </div>
+                  </div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="row mt-2" *ngIf="errorEnabled">
+        <div class="col">
+          <div class="error-msg">
+            ** Please select any of the above to proceed
+          </div>
+        </div>
+      </div>
+      <div class="row" *ngIf="canShowPrevPageLink() || canShowNextPageLink()">
+        <div class="col">
+          <div class="pagination" [class.text-right]="!canShowPrevPageLink()">
+            <a
+              *ngIf="canShowPrevPageLink()"
+              (click)="prevPage()"
+            >
+              <i class="psi psi-chevron-left-v1"></i>
+              Prev
+            </a>
+            <a
+              *ngIf="canShowNextPageLink()"
+              (click)="nextPage()"
+            >
+            Next
+            <i class="psi psi-chevron-right-v1"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+      <div class="row mt-3">
+        <div class="col">
+          <a class="align-top" (click)="addNewAddress()">Add New</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row mt-3">
+    <div class="col-6">
+      <button class="btn btn-secondary" type="button" (click)="close()">
+        Back
+      </button>
+    </div>
+    <div class="col-6 text-right">
+      <button class="btn btn-primary" type="button" (click)="useAddress()">
+        Select
+      </button>
+    </div>
+  </div>
+</div>

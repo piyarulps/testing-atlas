@@ -1,0 +1,53 @@
+{
+  "name": "hosted-utils",
+  "version": "0.0.160",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "description": "Holds utilities for atlas hosted solutions",
+  "scripts": {
+    "postinstall": "npm install eslint-plugin-atlas",
+    "publishToArtifactory": "npm install && npm run package && npm publish",
+    "package": "npm run eslint && tsc",
+    "test": "npm run package && karma start",
+    "test.bamboo": "npm run test -- --bamboo",
+    "eslint": "eslint --ext .ts ./",
+    "eslint-fix": "npm run eslint -- --fix"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://bitbucket.repo.atlas.com/scm/psp/atlas-psp-hosted.git"
+  },
+  "author": "atlas Ltd.",
+  "license": "UNLICENSED",
+  "publishConfig": {
+    "registry": "https://artifactory.repo.atlas.com/artifactory/api/npm/atlas-npm-local/"
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "component-lib/**/*.js",
+    "component-lib/**/*.pug"
+  ],
+  "devDependencies": {
+    "@types/jasmine": "3.4.0",
+    "core-js": "3.3.5",
+    "eslint-plugin-atlas": "http://artifactory.repo.atlas.com/artifactory/api/npm/atlas-npm-local/atlas-gpf-eslint-plugin-fe/-/atlas-gpf-eslint-plugin-fe-1.0.6.tgz",
+    "jasmine-core": "3.4.0",
+    "karma": "4.4.1",
+    "karma-browserstack-launcher": "1.4.0",
+    "karma-chrome-launcher": "3.1.0",
+    "karma-cli": "2.0.0",
+    "karma-coverage": "2.0.1",
+    "karma-firefox-launcher": "1.2.0",
+    "karma-htmlfile-reporter": "0.3.8",
+    "karma-ie-launcher": "1.0.0",
+    "karma-jasmine": "2.0.1",
+    "karma-remap-coverage": "0.1.5",
+    "karma-remap-istanbul": "0.6.0",
+    "karma-requirejs": "1.1.0",
+    "karma-safari-launcher": "1.0.0",
+    "karma-typescript": "4.1.1",
+    "requirejs": "2.3.6",
+    "typescript": "3.5.3"
+  }
+}

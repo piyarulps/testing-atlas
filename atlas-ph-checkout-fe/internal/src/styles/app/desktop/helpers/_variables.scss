@@ -1,0 +1,137 @@
+@import './colors';
+
+// fonts
+// defines the primary-font and secondary font
+$primary-font: 'Source Sans Pro', Arial, Helvetica, sans-serif;
+$secondary-font: 'Berlingske Sans', Arial, Helvetica, sans-serif;
+
+// font styles
+// $primary-font-size: 14px;
+
+// Fonts
+$font-family-base: 'Source Sans Pro';
+$font-size-base: 1rem;
+$line-height-base: 1.5;
+$nav-link-padding-y: 0.5rem;
+$nav-link-padding-x: 1rem;
+
+$font-weight-light: 300;
+$font-weight-lighter: 400;
+$font-weight-normal: 500;
+$font-weight-bold: 600;
+$font-weight-bolder: 700;
+
+// Colours
+// defines the primary and secondary colours
+$primary-color: color('lavender', 'base');
+$secondary-color: color('navy', 'base');
+
+$border-color: color('grey', 'other-2');
+
+// Body
+//
+// Settings for the `<body>` element.
+
+$body-bg: color('shades', 'white');
+$body-color: color('navy', 'base');
+
+$checkout-container-width-lg: 660px;
+$checkout-container-height-lg: 600px;
+
+// Links
+//
+// Style anchor elements.
+
+$link-color: $primary-color;
+$link-hover-color: $primary-color;
+
+// Grid
+$grid-columns: 12;
+$grid-gutter-width: 30px;
+
+$border-width: 1px;
+$border-color: color('grey', 'lighten-4');
+
+$border-radius: 2px;
+$border-radius-lg: 2px;
+$border-radius-sm: 2px;
+
+$caret-width: 0.3em;
+
+$transition-base: all 0.2s ease-in-out;
+$transition-fade: opacity 0.15s linear;
+$transition-collapse: height 0.35s ease;
+
+$spacer: 20px;
+
+$main-container-bg-color: color(
+  'shades',
+  'white'
+); // background-color for main checkout container
+
+// main-heading
+$main-heading-size: 1rem;
+$main-heading-font-family: $primary-font;
+$main-heading-weight: $font-weight-lighter;
+
+// Payment-options-menu
+$paywith-option-color: color('navy', 'base'); // color('grey', 'other-4');
+$paywith-option-selected-color: color('navy', 'base');
+
+// component side-heading
+$section-heading-color: color('navy', 'base');
+$section-heading-font-size: 0.75rem;
+
+//form-label
+$form-control-label-color: $primary-color;
+$form-control-label-font-size: 0.75rem;
+
+//link
+$link-color: $primary-color;
+$link-font-size: 0.75rem;
+
+//image-link
+$image-link-color: $primary-color;
+
+// Buttons
+$btn-box-shadow: none;
+$btn-focus-box-shadow: none;
+$btn-active-box-shadow: none;
+$btn-focus-width: 0;
+$input-btn-focus-width: 0;
+$input-btn-focus-box-shadow: none;
+$btn-border-radius: 1.5rem;
+$btn-border-radius-lg: 1.5rem;
+$btn-border-radius-sm: 1.5rem;
+$input-btn-padding-y: 0.5rem;
+$input-btn-padding-x: 1.5rem;
+$btn-padding-y: $input-btn-padding-y;
+$btn-padding-x: $input-btn-padding-x;
+
+// Inputs
+$input-bg: color('shades', 'transparent');
+$input-color: $secondary-color;
+$input-focus-bg: $input-bg;
+$input-padding-y: 0.625rem;
+$input-padding-x: 12px;
+$input-focus-box-shadow: none;
+$input-border-color: color('grey', 'lighten-2');
+$input-focus-border-color: $primary-color;
+$input-line-height: 0.64;
+$input-height: 0.875rem + 2 * 0.625rem + 0.0625rem; // fontsize  + paddingy + padding x + border height
+$input-height-sm: $input-height;
+$input-height-lg: $input-height;
+
+// Cards
+
+$card-spacer-y: 0.875rem;
+$card-spacer-x: 0;
+$card-border-color: color('grey', 'other-2');
+$card-cap-bg: color('shades', 'white');
+
+// Buttons
+//
+// For each of Bootstrap's buttons, define text, background, and border color.
+
+$btn-padding-y: 8px;
+$btn-padding-x: 1.5rem;

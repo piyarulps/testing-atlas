@@ -1,0 +1,63 @@
+<div class="payment-cards-wrapper">
+  <div *ngIf="setupConfigProvider?.directDebitType">
+    <div class="row cards" id="savedCards" *ngIf="savedAccountsCount > 0">
+    <div class="col card border-bottom" [class.selected]="views.savedAccounts">
+            <div class="card-header border-0" (click)="toggleView('savedAccounts')">
+                <div>
+                    <!-- <img *ngIf="false" src="" srcset="" class="pay-with-icon img-fluid"
+                    alt="" [style.height]="" > -->
+                    <h6 class="m-0 card-heading">Saved Accounts</h6>
+                    <span class="option-name" *ngIf="false"></span>
+                    <p class="offers text-truncate" *ngIf="false"></p>
+                    <i class="psi arrow psi-chevron-down" [class.rotate]= "views.savedAccounts" style="float: right;"></i>
+                </div>
+            </div>
+            <div class="card-body"
+                [ngClass]="{'card-expand': views.savedAccounts, 'card-collapse': !views.savedAccounts}"
+            >
+                <div class="row">
+                    <div class="col py-15 grey-bg" *ngIf="views.savedAccounts">
+                        <app-direct-debit-saved-account
+                            *ngIf="views.savedAccounts"
+                            [savedAccounts]="savedAccounts"
+                        ></app-direct-debit-saved-account>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row cards" id="add-new-card">
+        <div class="col card border-bottom" [class.selected]="views.newAccount">
+            <div class="card-header border-0" (click)="toggleView('newAccount')">
+                <div>
+                    <!-- <img *ngIf="false" src="" class="pay-with-icon img-fluid"
+                    alt="" [style.height]="" > -->
+                    <h6 class="m-0 card-heading">Add New Account</h6>
+                    <span class="option-name" *ngIf="false"></span>
+                    <p class="offers text-truncate" *ngIf="false"></p>
+                    <i class="psi arrow psi-chevron-down" [class.rotate]= "views.newAccount" style="float: right;"></i>
+                </div>
+            </div>
+            <div class="card-body"
+                [ngClass]="{'card-expand': views.newAccount, 'card-collapse': !views.newAccount}"
+            >
+                <div class="row">
+                    <div class="col" [ngClass]="{'grey-bg': !views.newAccount}" *ngIf="views.newAccount">
+                        <app-direct-debit-new-account
+                            *ngIf="views.newAccount"
+                            [account]="undefined"
+                        ></app-direct-debit-new-account>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+  </div>
+  <div class="row message-container" *ngIf="!setupConfigProvider?.directDebitType">
+      <div class="col p-0">
+        <p>Sorry, This Payment option is not available at the moment.</p>
+        <p><span>Reason:</span> Incorrect setup. Please contact merchant for further assistance</p>
+      </div>
+  </div>
+</div>
+<app-section-loader *ngIf="loaderEnabled"></app-section-loader>

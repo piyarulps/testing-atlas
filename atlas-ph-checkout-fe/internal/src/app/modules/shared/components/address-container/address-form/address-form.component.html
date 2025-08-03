@@ -1,0 +1,248 @@
+<div class="checkout-app-address-form" [class.mobile]="isMobileLayout">
+  <div class="row header-section">
+    <div class="col-12">
+      <h4 class="page-heading" *ngIf="mode == 'create'">Add Address</h4>
+      <h4 class="page-heading" *ngIf="mode == 'edit'">Edit Address</h4>
+    </div>
+  </div>
+  <div class="bg-container">
+    <div class="row">
+      <div class="col-12" >
+        <h6 class="side-heading">Billing Address</h6>
+      </div>
+    </div>
+    <div
+    *ngIf="addressForm"
+    class="address-container"
+    [formGroup]="addressForm"
+    >
+    <div class="row">
+      <div class="col-sm-12">
+        <div class="form-group">
+          <input
+          id="nickName"
+          type="text"
+          name="nickName"
+          class="form-control"
+          formControlName="nickName"
+          [class.empty]="nickName && !nickName.value.length"
+          autocomplete="off"
+          maxlength="50"
+          tabindex="0"
+          />
+          <label class="form-label" for="nickName">Nickname</label>
+          <div
+          class="form-field-error"
+          *ngIf="
+          addressForm.controls.nickName.dirty &&
+          addressForm.controls.nickName.invalid
+          "
+          >
+          {{ 'ERRORS.PLEASE_ENTER_A_VALID_NAME' | translate }}
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-sm-12">
+      <div class="form-group">
+        <input
+        id="street"
+        type="text"
+        name="street"
+        class="form-control"
+        formControlName="street"
+        [class.empty]="street && !street.value.length"
+        autocomplete="off"
+        maxlength="50"
+        tabindex="0"
+        />
+        <label class="form-label" for="street">Address Line 1</label>
+        <div
+        class="form-field-error"
+        *ngIf="
+        addressForm.controls.street.dirty &&
+        addressForm.controls.street.invalid
+        "
+        >
+        {{ 'ERRORS.PLEASE_ENTER_VALID_ADDRESS' | translate }}
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-sm-12">
+          <div class="form-group">
+            <input
+              id="street2"
+              type="text"
+              name="street2"
+              class="form-control"
+              formControlName="street2"
+              [class.empty]="street2 && !street2.value.length"
+              autocomplete="off"
+              maxlength="50"
+              tabindex="0"
+            />
+            <label class="form-label" for="street2">Address Line 2 <span class="optional"> (Optional) </span></label>
+            <div
+              class="form-field-error"
+              *ngIf="
+                addressForm.controls.street2.dirty &&
+                addressForm.controls.street2.invalid
+              "
+            >
+              {{ 'ERRORS.PLEASE_ENTER_VALID_ADDRESS' | translate}}
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-sm-12 col-lg-6">
+          <div class="form-group">
+            <input
+              id="zip"
+              type="text"
+              name="zip"
+              class="form-control"
+              formControlName="zip"
+              [class.empty]="zip && !zip.value.length"
+              autocomplete="off"
+              maxlength="10"
+              minlength="1"
+              tabindex="0"
+            />
+            <label class="form-label" for="zip">ZIP Code</label>
+            <div
+              class="form-field-error"
+              *ngIf="
+                addressForm.controls.zip.dirty &&
+                addressForm.controls.zip.invalid
+              "
+            >
+            {{ 'ERRORS.PLEASE_ENTER_A_VALID_ZIP_CODE' | translate }}
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-12 col-lg-6">
+          <div class="form-group">
+            <input
+              id="city"
+              type="text"
+              name="city"
+              class="form-control"
+              formControlName="city"
+              [class.empty]="city && !city.value.length"
+              autocomplete="off"
+              maxlength="40"
+              tabindex="0"
+            />
+            <label class="form-label" for="city">City</label>
+            <div
+              class="form-field-error"
+              *ngIf="
+                addressForm.controls.city.dirty &&
+                addressForm.controls.city.invalid
+              "
+            >
+            {{ 'ERRORS.PLEASE_ENTER_A_VALID_CITY_NAME' | translate }}
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-sm-12 col-lg-6">
+          <div class="form-group" [class.adjust]="!isMobileLayout">
+            <select
+              id="state"
+              name="state"
+              class="form-control"
+              name="state"
+              formControlName="state"
+              [class.empty]="state && !state.value.length"
+              autocomplete="off"
+              tabindex="0"
+            >
+              <option value=""></option>
+              <option [value]="state.code" *ngFor="let state of states">{{
+                state.name
+              }}</option>
+            </select>
+            <label class="form-label" for="state">State</label>
+            <div
+              class="form-field-error"
+              *ngIf="
+                addressForm.controls.state.dirty &&
+                addressForm.controls.state.invalid
+              "
+            >
+            {{ 'ERRORS.PLEASE_ENTER_A_VALID_STATE_NAME' | translate }}
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-12 col-lg-6">
+          <div class="form-group adjust">
+            <select
+              id="country"
+              name="country"
+              class="form-control"
+              name="country"
+              formControlName="country"
+              [class.empty]="country && !country.value.length"
+              autocomplete="off"
+              tabindex="0"
+            >
+              <option disabled value=""></option>
+              <option
+                [value]="country.code"
+                *ngFor="let country of countries"
+                >{{ country.name }}</option
+              >
+            </select>
+            <label class="form-label" for="country">Country</label>
+            <div
+              class="form-field-error"
+              *ngIf="
+                addressForm.controls.country.dirty &&
+                addressForm.controls.country.invalid
+              "
+            >
+            {{ 'ERRORS.PLEASE_ENTER_A_VALID_COUNTRY_NAME' | translate }}
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="row" *ngIf="addresses?.length">
+    <div class="col-12">
+        <a class="align-top" (click)="showAddressListing()">
+          Choose An Existing Address</a>
+    </div>
+  </div>
+  <div
+    class="row"
+    [ngClass]="{ 'mt-4': !isMobileLayout, 'mt-2 mb-3': isMobileLayout }"
+  >
+    <div class="col-6">
+      <button
+        tabindex="1"
+        class="btn btn-secondary"
+        type="button"
+        (click)="close()"
+      >
+        Close
+      </button>
+    </div>
+    <div class="col-6 text-right">
+      <button
+        class="btn btn-primary"
+        tabindex="0"
+        type="button"
+        (click)="useAddress()"
+      >
+        Add
+      </button>
+    </div>
+  </div>
+</div>

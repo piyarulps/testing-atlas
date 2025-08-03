@@ -1,0 +1,74 @@
+@import "variables.scss";
+@import "layout.scss";
+@import "card-brand-logos.scss";
+
+* {
+  outline: none;
+  font-family: 'Source Sans Pro', sans-serif;
+}
+html {
+  width: 100%;
+  height: 100%;
+  font-family: 'Source Sans Pro', sans-serif;
+}
+
+body {
+  display: block;
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+}
+
+p, input, select, option, label {
+  outline: none !important;
+}
+
+button::-moz-focus-inner {
+  border: 0;
+}
+
+input::-ms-clear {
+  display: none;
+}
+
+payment-result {
+  .detail-info {
+    font-weight: 600;
+  }
+
+  .instrument {
+    font-size: 15px;
+    letter-spacing: -0.4px;
+    color: #333333;
+    margin: 0;
+  }
+}
+
+_:-ms-lang(x), #modal-content > *:not([style^=left]):nth-last-child(2) {
+  opacity: 0;
+}
+
+.dropdown::-moz-selection { /* Code for Firefox */
+  color: #333333;
+  background: transparent;
+}
+
+.dropdown::selection {
+  background: transparent;
+}
+
+@supports (-moz-osx-font-smoothing:auto) {
+  #modal-container {
+    filter: grayscale(1%);
+  }
+}
+
+@media not all and (min-resolution: .001dpcm) {
+  @supports (-webkit-appearance:none) {
+    #modal-content > *:not([style^=left]):nth-last-child(2) {
+      opacity: 0;
+    }
+  }
+}

@@ -1,0 +1,124 @@
+// Google Color Palette defined: http://www.google.com/design/spec/style/color.html
+
+$navy: (
+  'base': #2d2341,
+  'lighten-1': #423954,
+  'ligthen-2': #574f67,
+  'ligthen-3': #6c657a,
+  'ligthen-4': #817b8d,
+  'ligthen-5': #9691a0,
+  'ligthen-6': #aba7b3,
+  'ligthen-7': #c0bdc6,
+  'ligthen-8': #d5d3d9,
+  'ligthen-9': #eae9ec
+);
+
+$lavender: (
+  'base': #7887e6,
+  'lighten-1': #8593e8,
+  'ligthen-2': #939feb,
+  'ligthen-3': #a0abed,
+  'ligthen-4': #aeb7f0,
+  'ligthen-5': #bbc3f2,
+  'ligthen-6': #aba7b3,
+  'ligthen-7': #d6dbf7,
+  'ligthen-8': #e4e7fa,
+  'ligthen-9': #f1f3fc,
+  'other-1': #4d61de
+);
+
+$coral: (
+  'base': #ff5073,
+  'lighten-1': #ff6181,
+  'ligthen-2': #ff738f,
+  'ligthen-3': #ff849d,
+  'ligthen-4': #ff96ab,
+  'ligthen-5': #ffa7b9,
+  'ligthen-6': #ffb9c7,
+  'ligthen-7': #ffcad5,
+  'ligthen-8': #ffdce3,
+  'ligthen-9': #ffedf1
+);
+
+$teal: (
+  'base': #00c8d3,
+  'lighten-1': #19cdd6,
+  'ligthen-2': #33d3db,
+  'ligthen-3': #4cd8df,
+  'ligthen-4': #66dee4,
+  'ligthen-5': #7fe3e8,
+  'ligthen-6': #99e9ed,
+  'ligthen-7': #b2eef1,
+  'ligthen-8': #ccf4f6,
+  'ligthen-9': #e5f9fa
+);
+
+$tan: (
+  'base': #d7c3b9,
+  'lighten-1': #dbc9c0,
+  'ligthen-2': #dfcfc7,
+  'ligthen-3': #e3d5ce,
+  'ligthen-4': #e7dbd5,
+  'ligthen-5': #ebe1dc,
+  'ligthen-6': #efe7e3,
+  'ligthen-7': #f3edea,
+  'ligthen-8': #f7f3f1,
+  'ligthen-9': #fbf9f8
+);
+
+$grey: (
+  'base': #333333,
+  'lighten-1': #5b5b5b,
+  'lighten-2': #999999,
+  'lighten-3': #adadad,
+  'lighten-4': #d6d6d6,
+  'lighten-5': #fafafa,
+  'ligthen-6': #f5f5f5,
+  'other-1': #efefef,
+  'other-2': #ebebeb,
+  'other-3': #cccccc,
+  'other-4': #7e7c8a,
+  'other-5': #cbcbcb,
+  'other-6': #dddddd,
+  'other-7': #808080,
+  'other-8': #323746,
+  'other-9': #e6e6e6,
+  'other-10': #efeff4,
+  'other-11': #434e5d
+);
+
+$shades: (
+  'black': #000000,
+  'white': #ffffff,
+  'transparent': transparent,
+  'error': #cc3333,
+  'success': #84c57c
+);
+
+$colors: (
+  'navy': $navy,
+  'lavender': $lavender,
+  'coral': $coral,
+  'teal': $teal,
+  'tan': $tan,
+  'grey': $grey,
+  'shades': $shades
+) !default;
+
+$primary-color: #6c9;
+$black-var-1: #292e36;
+$green-var-1: #00be83;
+
+// usage: color("name_of_color", "type_of_color") -- color('grey', 'lighten-2')
+// to avoid to repeating map-get($colors, ...)
+
+@function color($color, $type) {
+  @if map-has-key($colors, $color) {
+    $curr_color: map-get($colors, $color);
+    @if map-has-key($curr_color, $type) {
+      @return map-get($curr_color, $type);
+    }
+  }
+  @warn "Unknown `#{$color}` - `#{$type}` in $colors.";
+  @return null;
+}

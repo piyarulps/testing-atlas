@@ -1,0 +1,6 @@
+{
+    "select_method": "Select Payment Method",
+    "enter_details": "Enter Payment Details",
+    "confirm_payment": "Confirm Payment",
+    "pay_now": "Pay Now"
+}

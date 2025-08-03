@@ -1,0 +1,122 @@
+:root {
+  --wkscrollTouch: touch;
+  --wkscrollAuto: auto;
+  --wkscroll: var(--wkscrollTouch);
+}
+
+html {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  display: block;
+  position: absolute;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+}
+
+p,
+input,
+select,
+option,
+label {
+  font-family: 'Source Sans Pro', sans-serif;
+  outline: none !important;
+}
+
+button::-moz-focus-inner {
+  border: 0;
+}
+
+input::-ms-clear {
+  display: none;
+}
+
+payment-result {
+  .detail-info {
+    font-weight: 600;
+  }
+
+  .instrument {
+    font-size: 15px;
+    letter-spacing: -0.4px;
+    color: #333333;
+    margin: 0;
+  }
+}
+
+_:-ms-lang(x),
+#modal-content > *:not([style^='left']):nth-last-child(2) {
+  opacity: 0;
+}
+
+.dropdown::-moz-selection {
+  /* Code for Firefox */
+  color: #333333;
+  background: transparent;
+}
+
+.dropdown::selection {
+  background: transparent;
+}
+
+@supports (-moz-osx-font-smoothing: auto) {
+  #modal-container {
+    filter: grayscale(1%);
+  }
+}
+
+@media not all and (min-resolution: 0.001dpcm) {
+  @supports (-webkit-appearance: none) {
+    #modal-content > *:not([style^='left']):nth-last-child(2) {
+      opacity: 0;
+    }
+  }
+}
+
+.error-msg {
+  color: red;
+  font-size: 10px;
+}
+
+.non-empty-label {
+  top: -10px !important;
+  font-size: 0.75rem !important;
+  margin: 0 !important;
+}
+
+.backdrop {
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 9;
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.cvv-number {
+  -webkit-text-security: none;
+}
+.cvv-number {
+  -webkit-text-security: circle;
+}
+.cvv-number {
+  -webkit-text-security: square;
+}
+.cvv-number {
+  -webkit-text-security: disc;
+}
+
+input[type='number']::-webkit-inner-spin-button,
+input[type='number']::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  margin: 0;
+}

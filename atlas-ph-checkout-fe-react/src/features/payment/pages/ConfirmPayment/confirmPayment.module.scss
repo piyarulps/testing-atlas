@@ -1,0 +1,57 @@
+.confirmPayment {
+    max-width: 400px;
+    margin: 3rem auto;
+    padding: 2rem;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+
+    &_title {
+        text-align: center;
+        font-size: 1.5rem;
+        margin-bottom: 2rem;
+    }
+
+    &_summary {
+        font-size: 1.1rem;
+        margin-bottom: 2rem;
+        p {
+            margin: 0.5rem 0;
+        }
+    }
+
+    &_buttons {
+        display: flex;
+        gap: 1rem;
+        justify-content: space-between;
+    }
+
+    &_buttonPrimary {
+        flex: 1;
+        padding: 0.75rem;
+        background-color: #0077ff;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+
+        &:hover {
+            background-color: #005fcc;
+        }
+    }
+
+    &_buttonSecondary {
+        flex: 1;
+        padding: 0.75rem;
+        background-color: #eee;
+        color: #333;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+
+        &:hover {
+            background-color: #ddd;
+        }
+    }
+}

@@ -1,0 +1,50 @@
+.result-card-icon-container {
+  text-align: center;
+}
+
+.result-card-icon-item {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.cards-brand-logo {
+  background-repeat: no-repeat;
+  background-position-y: 50%;
+  background-position-x: 100%;
+  background-size: contain;
+  width: 32px;
+  height: 22px;
+}
+
+.mastercard {
+  background-image: url("../assets/images/card-master.svg");
+}
+
+.maestro {
+  background-image: url("../assets/images/card-maestro.svg");
+}
+
+.visa {
+  background-image: url("../assets/images/card-visa.svg");
+}
+
+.diners_club {
+  background-image: url("../assets/images/card-diners-club.svg");
+}
+
+.american_express {
+  background-image: url("../assets/images/card-amex.svg");
+  height: 32px !important;
+}
+
+.discover {
+  background-image: url("../assets/images/card-discover.svg");
+}
+
+.jcb {
+  background-image: url("../assets/images/card-jcb.svg");
+}
+
+.unionpay {
+  background-image: url("../assets/images/card-unionpay.svg");
+}

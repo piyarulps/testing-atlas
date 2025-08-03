@@ -1,0 +1,44 @@
+@import '../../../../../styles/app/desktop/helpers/variables';
+
+.app-paypal {
+  .message-container {
+    color: var(--colorSecondary);
+    font-size: 0.875rem;
+    background-color: var(--cardSelectedBackgroundColor);
+    border: 1px solid var(--borderColor);
+    border-radius: 2px;
+    padding: 15px;
+    line-height: 1.5;
+
+    p {
+      margin: 0;
+      color: var(--colorSecondary);
+    }
+  }
+  app-loader {
+    display: inline-block;
+    margin: 40%;
+  }
+  .cmb {
+    margin-bottom: 20px;
+  }
+  &.mobile {
+    .cmb {
+      margin-bottom: 15px;
+    }
+  }
+}
+
+//IE - 10 & 11 Specific Styles
+@media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
+  .app-paypal {
+    .message-container {
+      color: #2d2341;
+      background-color: #fff;
+      border: 1px solid #d8d8d8;
+      p {
+        color: #2d2341;
+      }
+    }
+  }
+}

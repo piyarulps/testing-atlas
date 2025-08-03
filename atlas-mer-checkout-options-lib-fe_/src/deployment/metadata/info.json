@@ -1,0 +1,10 @@
+{
+  "app": {
+    "name": "atlas-mer-checkout-options-lib-fe",
+    "description": "Angular library for rendering payment options and processing payments",
+    "baseHref": "checkoutoptions",
+    "group": "com.atlas.mer",
+    "restApi": false,
+    "usingDatabase": false
+  }
+}

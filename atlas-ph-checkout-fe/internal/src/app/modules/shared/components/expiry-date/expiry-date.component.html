@@ -1,0 +1,57 @@
+<div class="expiry-date">
+  <div class="row">
+    <div class="col">
+      <div class="month-field">
+        <input
+          type="tel"
+          id="cardExpiryMonth"
+          class="form-control"
+          [(ngModel)]="data.month"
+          (ngModelChange)="onValueChanged($event, 'month')"
+          (keydown)="onKeyDown($event, 'month')"
+          (keyup)= "navigateToNextElement()"
+          [ngModelOptions]="{ standalone: true }"
+          (click)="showSuggestions('month')"
+          [maxlength]="monthMaxLength()"
+          autocomplete="off"
+          placeholder="MM"
+          [mask]="monthMask"
+        />
+        <div
+          class="suggestion-list show"
+          *ngIf="showMonthSuggestions && filteredMonths.length > 1 && enbaleDropdowns"
+        >
+          <div
+            class="suggestion"
+            *ngFor="let month of filteredMonths"
+            (click)="selectItem(month, 'month')"
+          >
+            {{ month }}
+          </div>
+        </div>
+      </div>
+      <div class="year-field">
+        <input
+          type="tel"
+          id="cardExpiryYear"
+          class="form-control"
+          [(ngModel)]="data.year"
+          (ngModelChange)="onValueChanged($event, 'year')"
+          (keydown)="onKeyDown($event, 'year')"
+          [ngModelOptions]="{ standalone: true }"
+          (click)="showSuggestions('year')"
+          maxlength="4"
+          autocomplete="off"
+          #year 
+          placeholder="YYYY"
+          [mask]="yearMask"
+        />
+        <div class="suggestion-list show" *ngIf="showYearSuggestions && filteredYears.length > 1 && enbaleDropdowns">
+          <div class="suggestion" *ngFor="let year of filteredYears" (click)="selectItem(year, 'year')">
+            {{ year }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

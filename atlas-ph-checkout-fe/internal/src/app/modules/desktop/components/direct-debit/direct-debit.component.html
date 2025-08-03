@@ -1,0 +1,87 @@
+<div class="app-credit-debit-cards">
+    <div id="accordion">
+      <div class="row" *ngIf="!isMobileLayout">
+        <div class="col">
+          <!-- <h3 class="payment-type-heading" *ngIf="setupConfigProvider?.directDebitType == 'ACH'">ACH</h3>
+          <h3 class="payment-type-heading" *ngIf="setupConfigProvider?.directDebitType == 'EFT'">EFT</h3> -->
+        </div>
+      </div>
+      <div *ngIf="setupConfigProvider?.directDebitType">
+        <div class="row">
+          <div class="col">
+            <div class="message-container" *ngIf="savedAccountsLoadingFailed">
+              <p>Sorry, we are not able to retrieve any saved accounts for <span *ngIf="isPayOut">withdrawal</span>
+                <span *ngIf="!isPayOut">deposit</span> </p>
+            </div>
+          </div>
+        </div>
+        <div class="card" *ngIf="savedAccountsCount > 0">
+          <div
+            class="card-header"
+            (click)="toggleView('savedAccounts')"
+            [ngClass]="{ 'selected': views.savedAccounts}"
+          >
+            <h4 class="section-heading">Saved Accounts ({{ savedAccountsCount }})</h4>
+            <i
+              class="toggle-icon psi psi-active psi-hover"
+              [ngClass]="{
+                'psi-minus-square-v1': views.savedAccounts,
+                'psi-plus-square-v1': !views.savedAccounts
+              }"
+            ></i>
+          </div>
+          <div
+            id="collapseOne"
+            class="collapse show"
+            [class.show-details]="views.savedAccounts"
+          >
+            <div class="card-body">
+              <app-direct-debit-saved-account
+                *ngIf="views.savedAccounts"
+                [savedAccounts]="savedAccounts"
+              ></app-direct-debit-saved-account>
+            </div>
+          </div>
+        </div>
+        <div class="card" id="add-new-card">
+          <div
+            class="card-header"
+            (click)="toggleView('newAccount')"
+            [class.border-top]="!views.newAccount"
+            [ngClass]="{ 'selected': !views.savedAccounts}"
+          >
+            <h4 class="section-heading">
+              {{savedAccountsCount > 0 ? 'Use Another Account' : 'Add New Account'}}
+            </h4>
+            <i *ngIf="savedAccountsCount"
+              class="toggle-icon psi psi-hover psi-active"
+              [ngClass]="{
+                'psi-minus-square-v1': views.newAccount,
+                'psi-plus-square-v1': !views.newAccount
+              }"
+            ></i>
+          </div>
+          <div
+            id="collapseTwo"
+            class="collapse show"
+            [class.show-details]="views.newAccount"
+          >
+            <div class="card-body">
+              <app-direct-debit-new-account
+                *ngIf="views.newAccount"
+                [account]="undefined"
+              ></app-direct-debit-new-account>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="message-container" *ngIf="!setupConfigProvider?.directDebitType">
+        <p>Sorry, This Payment option is not available at the moment.</p>
+        <p><span>Reason:</span> Incorrect setup. Please contact merchant for further assistance</p>
+      </div>
+    </div>
+</div>
+<!-- <app-section-loader *ngIf="loaderEnabled"></app-section-loader> -->
+<div class="loader-container" *ngIf="loaderEnabled">
+    <app-loader></app-loader>
+</div>

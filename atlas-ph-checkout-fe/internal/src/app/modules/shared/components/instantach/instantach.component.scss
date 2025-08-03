@@ -1,0 +1,102 @@
+@import '../../../../../styles/app/desktop/helpers/variables';
+
+.app-instantach {
+  border: 1px solid var(--borderColor);
+  border-radius: 2px;
+  margin: 0 1px;
+  min-height: 418px;
+  padding: 72px 32px 0 32px;
+
+  &.payoutFlow {
+    padding-top: 16px;
+
+    .message-container {
+      color: var(--colorSecondary);
+      font-size: 0.75rem;
+      background-color: var(--skrillMsgContainerColor);
+      border-radius: 0.5rem;
+      border: 1px solid var(--contentBorder);
+      padding: 1rem;
+      line-height: 1.33;
+
+      .desc-text {
+        margin-bottom: 0px;
+        text-align: left;
+      }
+    }
+  }
+
+  h3.promotion-text {
+    color: var(--colorSecondary);
+    font-size: 1.5rem;
+    line-height: 1.33;
+    font-weight: 300;
+    margin-bottom: 0;
+  }
+
+  div.ach-icon {
+    background-image: var(
+      --achIcon
+    ); // url('../../../../../assets/images/illustration-icons/ach-icon.svg');
+    background-repeat: no-repeat;
+    background-size: 76px 70px;
+    background-position: 50% 50%;
+    height: 70px;
+    margin: 1.5rem 0 0 0;
+  }
+
+  .btn-primary {
+    background-color: var(--achPrimaryColor);
+
+    &:hover,
+    &:active,
+    &:focus {
+      background-color: var(--achPrimaryColor) !important;
+      border-color: var(--achPrimaryColor) !important;
+    }
+  }
+
+  .grey-text {
+    color: var(--grayText);
+    padding: 0;
+    margin: 24px 18px 20px 18px;
+    font-size: 0.75rem;
+    line-height: 1.33;
+  }
+
+  &.mobile {
+    padding: 20px;
+    min-height: auto;
+
+    .grey-text {
+      padding-left: 0;
+      padding-right: 0;
+    }
+  }
+}
+
+//IE - 10 & 11 Specific Styles
+@media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
+  .app-instantach {
+    border: 1px solid #d8d8d8;
+
+    .btn-primary {
+      background-color: #912f62;
+
+      &:hover,
+      &:active,
+      &:focus {
+        background-color: #912f62 !important;
+        border-color: #912f62 !important;
+      }
+    }
+
+    .grey-text {
+      color: #727272;
+    }
+
+    h3.promotion-text {
+      color: #2d2341;
+    }
+  }
+}

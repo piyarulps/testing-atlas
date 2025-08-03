@@ -1,0 +1,15 @@
+{
+  "plugins": ["atlas"],
+  "extends": [
+    "plugin:atlas/recommended"
+  ],
+  "overrides": [
+    {
+      "files": ["*"],
+      "rules": {
+        "no-throw-literal": "off",
+        "no-shadow": "off"
+      }
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+<div class="button-container"
+     [ngClass]="{'custom-button-container': customButton}">
+    <div class="order-total">
+      <span *ngIf="isAmountVisible && !setupConfigProvider.hideAmount" 
+            [attr.aria-label]="translation.orderTotal + ':' + setupConfigProvider.displayCurrency + setupConfigProvider.displayAmount" 
+            tabindex="32766">{{translation.orderTotal}}:
+          <span
+            *ngIf="setupConfigProvider.displayCurrency"
+            id="payment-button-currency"
+            class="currency">{{setupConfigProvider.displayCurrency}}
+          </span>
+          <span id="payment-button-amount" [innerText]="setupConfigProvider.displayAmount"></span>
+      </span>
+    </div>
+    <button [id]="buttonId" *ngIf="!customButton"
+            (click)="processClick($event);"
+            [tabindex]="32767"
+            [attr.aria-label]="paymentButtonLabel"
+            type="submit"
+            class="primary-button wide-button"
+            [disabled]="modalStateService.isDisabled() || modalStateService.isPending() || modalStateService.isRouterAnimationActive"
+            button-style>
+            <span id="payment-button-label" [innerText]="paymentButtonLabel"></span>
+    </button>
+    <div
+        [ngClass]="{'disabled': modalStateService.isDisabled() || modalStateService.isPending() || modalStateService.isRouterAnimationActive}">
+      <ng-content>
+      </ng-content>
+    </div>
+</div>

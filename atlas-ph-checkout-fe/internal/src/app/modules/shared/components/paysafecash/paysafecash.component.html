@@ -1,0 +1,57 @@
+<div class="row" *ngIf="!isMobileLayout">
+  <div class="col">
+    <!-- <h3 class="payment-type-heading">Paysafecash</h3> -->
+  </div>
+</div>
+<div class="app-paysafecash" [class.mobile]="isMobileLayout">
+  <div class="row text-center">
+    <div class="col">
+      <h3 class="promotion-text">
+          Buy online – Pay offline!
+      </h3>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col">
+      <ul class="payment-steps">
+        <li>1. Get the barcode</li>
+        <li>2. Find payment point</li>
+        <li>3. Scan &amp; Pay</li>
+      </ul>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col">
+      <div class="message-container">
+        <p *ngIf="!payout">
+            Top up your account with cash. Simply scan the barcode at your nearest payment location, which can be found
+            <a target="_blank" rel="noopener noreferrer" href="https://www.paysafecash.com/en-us/">here.</a>
+        </p>
+        <p *ngIf="payout">
+          By clicking ‘Proceed to Withdraw button, you will be redirected to
+          paysafecash website to make the payment.
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="row text-center mt20">
+    <div class="col">
+      <button
+        *ngIf="!payout"
+        class="btn btn-primary"
+        [disabled]="loading || !paymentHandleService.isValidAmount"
+        (click)="pay()"
+      >
+        Proceed to Pay
+      </button>
+      <button
+        *ngIf="payout"
+        class="btn btn-primary"
+        [disabled]="loading || !paymentHandleService.isValidAmount"
+        (click)="pay()"
+      >
+        Proceed to Withdraw
+      </button>
+    </div>
+  </div>
+</div>

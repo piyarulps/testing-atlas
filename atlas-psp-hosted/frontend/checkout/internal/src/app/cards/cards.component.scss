@@ -1,0 +1,469 @@
+@import "../../styles/payment-method-component";
+@import "../../styles/mixin.scss";
+@import "../../styles/variables.scss";
+
+#cards-form-checkbox-container, #cards-form-card-default {
+  height: $row-height__small;
+  border-bottom: none;
+}
+
+#cards-form-remember-me-container {
+  width: 50%;
+  height: 100%;
+  position: relative;
+  float: left;
+  text-align: left;
+  @include display-flex();
+  flex-direction: column;
+  justify-content: center;
+}
+
+#cards-form-default-card-container {
+  width: 50%;
+  height: 100%;
+  position: relative;
+  float: right;
+  text-align: left;
+  @include display-flex();
+  flex-direction: column;
+  justify-content: center;
+}
+
+#cards-form-brand-logo {
+  padding-top: 49px;
+  margin-right: 24px;
+  float: right;
+  &.american_express {
+    padding-top: 40px;
+  }
+}
+
+.cards-form-brand-logo-disabled {
+  opacity: 0.5;
+}
+
+#cards-form-name,
+#cards-form-card,
+#cards-form-date,
+#cards-form-cvv,
+#cards-form-remember-me {
+  .cards-form-compact-label & {
+    padding-bottom: 16px;
+    padding-top: 30px;
+  }
+}
+
+.cards-form-cvv-info-icon {
+  background: url("../../assets/images/cvc_icon.svg") no-repeat 50%;
+  width: 32px;
+  height: 100%;
+  float: right;
+  margin-right: 24px;
+  cursor: pointer;
+  pointer-events: all;
+}
+
+.form-input-label {
+  .cards-form-compact-label & {
+    font-size: 12px;
+    top: 14px;
+    transition: all 0.2s ease-out;
+  }
+}
+
+.form-input-error {
+  .cards-form-compact-label.cards-form-invalid & {
+    display: block;
+    transform: none;
+  }
+}
+
+#cards-form-cvv {
+  width: calc(100% - 60px);
+}
+
+#cards-form-card {
+  width: calc(100% - 80px);
+}
+
+#cvv-tooltip {
+  position: absolute;
+  width: calc(100% - 30px);
+  width: 92% \9;
+  height: 45px;
+  border-radius: 2px;
+  top: -50px;
+  left: 0;
+  background-color: #323746;
+  box-shadow: 0 5px 5px 0 rgba(0, 0, 0, 0.5);
+  right: 0;
+  margin: 0 15px;
+  margin-left: 4% \9;
+  z-index: 100;
+  display: table;
+
+  #cvv-tooltip-message {
+    font-size: 14px;
+    letter-spacing: -0.2px;
+    color: #ffffff;
+    pointer-events: none;
+    height: 100%;
+    display: table-cell;
+    padding: 0 35px 0 25px;
+    padding-bottom: 1px \9;
+    vertical-align: middle;
+    float: left;
+  }
+  span.arrow {
+    position: absolute;
+    bottom: -19px;
+    right: 15px;
+    border-top: 10px solid #323746;
+    border-bottom: 10px solid transparent;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+  }
+}
+
+#close-cvv-tooltip-button {
+  background-color: transparent;
+  color: #5b5f6b;
+  border: none;
+  padding: 0;
+  position: absolute;
+  outline: none;
+  bottom: 0;
+  top: 0;
+  right: 14px;
+  margin: 0 auto;
+  font-size: 22px;
+  cursor: pointer;
+  pointer-events: all;
+}
+
+@media screen and (-ms-high-contrast: active), (-ms-high-contrast: none) {
+  /* IE10-specific styles go here */
+  #cvv-tooltip #cvv-tooltip-message {
+    padding: 0 25px 1px !important;
+  }
+  #close-cvv-tooltip-button {
+    right: 12px;
+  }
+}
+
+@media screen and (min-width: 0\0) {
+  #close-cvv-tooltip-button {
+    right: 14px;
+    right: 12px \9;
+  }
+}
+
+@-moz-document url-prefix() {
+  /* Firefox-specific styles go here */
+  #cvv-tooltip #cvv-tooltip-message {
+    padding: 0 35px 1px 25px !important;
+  }
+
+  #close-cvv-tooltip-button {
+    right: 14.5px !important;
+  }
+}
+
+.styled-checkbox {
+  display: none;
+  & + label:before {
+    content: url("../../assets/images/checkbox/cb.svg");
+    margin-right: 10px;
+    display: inline-block;
+    vertical-align: text-top;
+    position: absolute;
+    left: 22px;
+    top: 13px;
+    width: 18px;
+    height: 18px;
+  }
+
+  &:checked + label:after {
+    content: url("../../assets/images/checkbox/cb.checked.svg");
+    position: absolute;
+    left: 22px;
+    top: 13px;
+    width: 18px;
+    height: 18px;
+  }
+
+  &:disabled + label:after {
+    content: url("../../assets/images/checkbox/cb.disabled.svg");
+    position: absolute;
+    left: 22px;
+    top: 13px;
+    width: 18px;
+    height: 18px;
+  }
+
+  &:checked + label {
+    color: #2d2341;
+  }
+
+  &:focus + label {
+    color: #727272;
+  }
+
+  &:disabled + label {
+    color: #d4d4d4;
+  }
+}
+
+.styled-checkbox + label,
+.default-card-label {
+  display: block;
+  cursor: pointer;
+  font-size: 13px;
+  padding: 0px 5px 0px 45px;
+  border-left: solid 5px transparent;
+  color: #3d3d3d;
+}
+
+#cards-form-card-default {
+  .default-card-label {
+    cursor: auto;
+    padding-left: 20px;
+  }
+}
+
+.card-form-spacer {
+  float: left;
+  margin-bottom: $row-height;
+}
+
+#saved-card-list {
+  overflow-y: auto;
+  overflow-x: hidden;
+  height: 210px;
+  .form-input-container {
+    @include display-flex(center);
+    justify-content: space-between;
+    &:hover {
+      background-color: #f0f0f0;
+    }
+    &.active {
+      background-color: #f0f0f0;
+    }
+  }
+}
+
+.actions-delete {
+  background-image: url("../../assets/images/actions/outline-delete-24px.svg");
+}
+
+.actions-edit {
+  background-image: url("../../assets/images/actions/outline-edit-24px.svg");
+}
+
+.actions-credit-card {
+  background-image: url("../../assets/images/card-purple.svg");
+}
+
+.saved-card-section {
+  pre {
+    font-size: medium;
+    float: left;
+  }
+}
+
+#add-new-card {
+  padding: 0;
+  border: none;
+  background: none;
+  width: 100%;
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  @include display-flex(center);
+  height: 55px;
+  padding-left: 29px;
+  font-size: 15px;
+  font-weight: bold;
+  text-align: left;
+  cursor: pointer;
+  color: rgb(120, 135, 230);
+  @include box-sizing(border-box);
+  border-top: 1px solid $border-color;
+  & > div {
+    display: table-cell;
+    vertical-align: middle;
+  }
+}
+
+#saved-cards-container {
+  .form-input-container {
+    &:last-child {
+      border-bottom: none;
+    }
+    .saved-cards-inline-block {
+      display: inline-block;
+      vertical-align: middle;
+      &.saved-card-details-grid {
+        padding: 0;
+        border: none;
+        background: none;
+        float: left;
+        @include display-flex(center);
+        padding-left: 25px;
+        flex: 1 1 auto;
+        height: 100%;
+      }
+    }
+  }
+  .saved-cards-form-bordered {
+    float: left;
+    width: 100%;
+    border-bottom: solid 1px #d6d6d6;
+  }
+}
+
+.saved-cards-icon {
+  width: 32px;
+  height: 22px;
+  padding-bottom: 3px;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+.saved-cards-button {
+  height: 17px;
+  width: 25px;
+  padding-left: 3px;
+  padding-bottom: 0;
+  cursor: pointer;
+}
+
+.saved-cards-actions {
+  float: right;
+  padding: 0 25px;
+}
+
+.saved-cards-action-button {
+  padding: 0;
+  border: none;
+  background-color: transparent;
+  float: left;
+  padding: 20px 0;
+  background-size: 24px 24px;
+  cursor: pointer;
+  &:first-child {
+    margin-right: 7px;
+  }
+}
+
+.saved-cards-details {
+  font-size: 14px;
+  padding-left: 15px;
+  text-align: left
+}
+
+.saved-cards-details:nth-child(2n) {
+  font-size: 12px;
+}
+
+.add-new-card-text {
+  font-size: 14px;
+  padding-left: 15px;
+  padding-top: 2px
+}
+
+.saved-cards-pointer {
+  cursor: pointer;
+}
+
+.saved-cards-expired {
+  color: #eb6266;
+}
+
+.saved-cards-cell {
+  height: 69px;
+}
+
+.saved-cards-text {
+  position: relative;
+  font-size: 13px;
+  line-height: 1.29;
+  text-align: left;
+  color: #3d3d3d;
+  padding: 0 30px 0 30px;
+  margin: 0;
+}
+
+#saved-cards-delete-container {
+  width: 100%;
+  color: #727272;
+  font-size: 16px;
+  .modal-form {
+    @include display-flex();
+    justify-content: center;
+    flex-direction: column;
+    .saved-card-delete-title {
+      font-size: 30px;
+    }
+    .saved-card-delete-subtitle {
+      padding-top: 30px;
+    }
+    .saved-card-delete-grid > div {
+      display: inline-block;
+      vertical-align: middle;
+    }
+  }
+}
+
+.saved-card-delete-icon {
+  height: 32px;
+  width: 32px;
+  background-repeat: no-repeat;
+  background-position-y: 50%;
+  background-position-x: 100%;
+  background-size: contain;
+}
+
+@media (max-width: 500px), (max-height: 700px) {
+  #add-new-card {
+    height: $row-height__small;
+    font-size: 14px;
+  }
+  #saved-card-list {
+    height: 179px;
+  }
+  .form-input-label {
+    .cards-form-compact-label & {
+      top: 10px;
+    }
+  }
+}
+
+::-webkit-scrollbar {
+  -webkit-appearance: none;
+}
+
+::-webkit-scrollbar:vertical {
+  width: $scrollbar-size;
+}
+
+::-webkit-scrollbar:horizontal {
+  height: $scrollbar-size;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: $scrollbar-background-color;
+  border-radius: 0;
+  border: 2px solid $scrollbar-border-color;
+}
+
+::-webkit-scrollbar-track {
+  border-radius: 0;
+  background-color: $scrollbar-border-color;
+}
+
+input:-webkit-autofill {
+  transition: background-color 9999999s
+}

@@ -1,0 +1,436 @@
+@import './variables';
+
+// here we write commons styles for both desktop and mobile site
+
+.pagination {
+  a {
+    i {
+      vertical-align: middle;
+      color: var(--colorPrimary);
+      font-size: 0.5625rem;
+      &.psi-chevron-right-v1 {
+        margin-left: 3px;
+      }
+      &.psi-chevron-left-v1 {
+        margin-right: 3px;
+      }
+    }
+  }
+}
+
+.form-group {
+  margin-bottom: $form-group-margin-bottom;
+  &.adjust {
+    margin-bottom: $actual-form-group-mb;
+  }
+  .form-control {
+    height: 31px !important;
+    font-size: 0.875rem !important;
+  }
+}
+
+// Forms
+.form-group {
+  position: relative;
+  .form-label {
+    color: var(--formPlaceHolderColor);
+  }
+
+  select {
+    option {
+      background-color: var(--helpTooltipBgColor);
+    }
+  }
+
+  // Text, Password, Select and Textarea
+  .form-control {
+    color: var(--colorSecondary);
+    border-radius: 0;
+    &:focus {
+      color: var(--colorSecondary);
+      & ~ .form-label {
+        color: var(--colorPrimary);
+      }
+    }
+    &:hover,
+    &:focus {
+      border-color: var(--colorSecondary) !important;
+    }
+    &.ng-touched,
+    &.ng-dirty {
+      & ~ .form-label {
+        color: var(--colorPrimary);
+      }
+    }
+    &.empty,
+    &.ng-pristine {
+      & ~ .form-label {
+        color: var(--formPlaceHolderColor);
+      }
+    }
+    &:disabled {
+      background: var(--cardSelectedBackgroundColor);
+      pointer-events: none;
+      color: #d3d3d7 !important;
+      border-color: #d3d3d7 !important;
+      & ~ .form-label {
+        color: #d3d3d7 !important;
+      }
+    }
+  }
+}
+
+.mobile {
+  .form-control {
+    height: 35px !important;
+    font-size: 1rem !important;
+  }
+}
+
+.btn {
+  min-width: 100px !important;
+}
+
+.field-error-msg,
+.form-field-error {
+  color: #cc3333;
+  font-size: 0.75rem;
+  margin-top: 6px;
+  line-height: 1;
+}
+
+.btn {
+  height: 36px !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  padding: 0 1.5rem !important;
+  &.btn-primary {
+    &:disabled {
+      background-color: var(--buttonPrimaryColor) !important;
+      color: var(--buttonPrimaryFontColor) !important;
+      border-color: transparent !important;
+      opacity: 0.6 !important;
+      &:hover {
+        background-color: var(--buttonPrimaryColor) !important;
+        opacity: 0.6 !important;
+      }
+    }
+    &:hover {
+      border-color: transparent !important;
+    }
+  }
+  &.btn-secondary {
+    &:disabled {
+      background-color: transparent !important; // color('shades', 'white');
+      color: var(--buttonSecondaryFontColor) !important;
+      border-color: var(--colorPrimary) !important;
+      opacity: 0.6 !important;
+      &:hover {
+        background-color: transparent !important;
+        opacity: 0.6 !important;
+      }
+    }
+    &:hover {
+      border-color: var(--colorPrimary) !important;
+    }
+  }
+}
+
+.mobile {
+  .btn {
+    height: 42px !important;
+  }
+}
+
+.lock-icon {
+  color: var(--buttonPrimaryFontColor) !important;
+}
+
+:root {
+  --colorPrimary: #7887e6;
+  --colorSecondary: #2d2341;
+  --colorTertiary: #ff5073;
+
+  //form
+  --formPlaceHolderColor: #727272;
+
+  //header sections
+  --headerBackgroundColor: #423954;
+  --headerTextColor: #f9f9f9;
+
+  //Amount Section
+  --amountBackgroundColor: #e4e7fa; // color('grey', 'other-2') default;
+  --amountTextColor: #727272; // color('navy', 'base') default;\
+  --amountCurrencyTextColor: #2d2341;
+
+  //Buttons Colors
+  --buttonPrimaryColor: #7887e6;
+  --buttonPrimaryHoverColor: #4d61de; //color('lavender', 'other-1');
+
+  --buttonPrimaryFontColor: #ffffff;
+  --buttonPrimaryHoverFontColor: #fff;
+
+  --buttonSecondaryFontColor: #7887e6;
+  --buttonSecondaryHoverFontColor: #7887e6;
+
+  --buttonSecondaryColor: #fff; // color('shades', 'white');
+  --buttonSecondaryHoverColor: #fff; // color('shades', 'white');
+
+  //Link Colors
+  --linkColor: #7887e6;
+  --linkHoverColor: #7887e6;
+
+  --footerLogo: none; // url(internal\/src\/assets\/images\/paysafe-checkout\.svg);
+  --footerBackgroundColor: #fff;
+  --footerTextColor: #727272;
+
+  --paymentTagLineText: 'Secure Payment';
+  --withdrawalTagLineText: 'Secure Withdrawal';
+
+  --iconHoverColor: #7887e6;
+
+  --colorOfferText: #4a90e2;
+
+  --lhnBackgroundColor: #fafafa;
+  --lhnSelectedItemBackgroundColor: #fff;
+  --lhnItemSaperator: #eae9ec;
+
+  --rhsBackgroundColor: #fff;
+
+  --titleColor: #2d2341; // indeed its secondary color;
+  --descTextColor: #999;
+
+  --cardBackgroundColor: #fafafa;
+  --cardSelectedBackgroundColor: #fff;
+  --cardTextColor: #2d2341;
+  --saperator: #d8d8d8;
+  --cardDetailsTextColor: #727272;
+  --cardDetailsSubTextColor: #333;
+
+  --msgContainerBackgroundColor: #fafafa;
+
+  --borderColor: #d8d8d8;
+  --closeIconColor: #aba7d3;
+
+  --boxShadow: 0 2px 4px 0 rgba(0, 0, 0, 0.1);
+  --tooltipBackgroundColor: #000000;
+  --tooltipFontColor: #ffffff;
+  --helpTooltipBgColor: #fff;
+}
+
+.default:root {
+  --colorPrimary: #7887e6;
+  --colorSecondary: #ffffff;
+  --colorTertiary: #ff5073;
+
+  //form
+  --formPlaceHolderColor: #727272;
+
+  //header sections
+  --headerBackgroundColor: #010101;
+  --headerTextColor: #f9f9f9;
+
+  //Amount Section
+  --amountBackgroundColor: #3c4473; // color('grey', 'other-2') default;
+  --amountTextColor: #fff; // color('navy', 'base') default;
+  --amountCurrencyTextColor: #fff;
+
+  //Buttons Colors
+  --buttonPrimaryColor: #7887e6;
+  --buttonPrimaryHoverColor: #4d61de; //color('lavender', 'other-1');
+
+  --buttonPrimaryFontColor: #ffffff;
+  --buttonPrimaryHoverFontColor: #fff;
+
+  --buttonSecondaryFontColor: #7887e6;
+  --buttonSecondaryHoverFontColor: #7887e6;
+
+  --buttonSecondaryColor: #fff; // color('shades', 'white');
+  --buttonSecondaryHoverColor: #fff; // color('shades', 'white');
+
+  //Link Colors
+  --linkColor: #7887e6;
+  --linkHoverColor: #7887e6;
+
+  --footerLogo: none; // url(internal\/src\/assets\/images\/paysafe-checkout\.svg);
+  --footerBackgroundColor: #010101;
+  --footerTextColor: #ccc;
+
+  --paymentTagLineText: 'Secure Payment';
+  --withdrawalTagLineText: 'Secure Withdrawal';
+
+  --iconHoverColor: #7887e6;
+
+  --colorOfferText: #4a90e2;
+
+  --lhnBackgroundColor: #222222;
+  --lhnSelectedItemBackgroundColor: #010101;
+  --lhnItemSaperator: #4c4c4c;
+
+  --rhsBackgroundColor: #010101;
+
+  --titleColor: #fff;
+  --descTextColor: #999;
+
+  --cardBackgroundColor: #333;
+  --cardSelectedBackgroundColor: #010101;
+  --cardTextColor: #fff;
+  --saperator: #eae9ec;
+  --cardDetailsTextColor: #fff;
+  --cardDetailsSubTextColor: #fff;
+
+  --msgContainerBackgroundColor: trasparent;
+
+  --borderColor: #4c4c4c;
+  --closeIconColor: #aba7d3;
+
+  --boxShadow: 0 2px 4px 0 rgba(0, 0, 0, 0.1);
+  --tooltipBackgroundColor: #ffffff;
+  --tooltipFontColor: #2d2341;
+  --helpTooltipBgColor: #fff;
+}
+
+::-webkit-input-placeholder {
+  /* Chrome/Opera/Safari */
+  font-size: 0.875rem !important;
+  color: var(--formPlaceHolderColor) !important;
+  line-height: 1.25 !important;
+}
+::-moz-placeholder {
+  /* Firefox 19+ */
+  font-size: 0.875rem !important;
+  color: var(--formPlaceHolderColor) !important;
+  line-height: 1.25 !important;
+}
+:-ms-input-placeholder {
+  /* IE 10+ */
+  font-size: 0.875rem !important;
+  color: var(--formPlaceHolderColor) !important;
+  line-height: 0.64 !important;
+}
+:-moz-placeholder {
+  /* Firefox 18- */
+  font-size: 0.875rem !important;
+  color: var(--formPlaceHolderColor) !important;
+  line-height: 1.25 !important;
+}
+
+/* Change the white to any color ;) */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-text-fill-color: var(--colorSecondary) !important;
+  background: var(--cardSelectedBackgroundColor) !important;
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0),
+    inset 0 0 0 100px var(--cardSelectedBackgroundColor);
+}
+
+input::-ms-clear,
+input::-ms-reveal {
+  display: none;
+}
+
+//IE - 10 & 11 Specific Styles
+@media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
+  .pagination {
+    a {
+      i {
+        color: #7887e6;
+      }
+    }
+  }
+  // Forms
+  .form-group {
+    .form-label {
+      color: #727272;
+    }
+
+    // Text, Password, Select and Textarea
+    .form-control {
+      color: #2d2341;
+      &:focus {
+        color: #2d2341;
+        & ~ .form-label {
+          color: #7887e6;
+        }
+      }
+      &:hover,
+      &:focus {
+        border-color: #2d2341 !important;
+      }
+      &.ng-touched,
+      &.ng-dirty {
+        & ~ .form-label {
+          color: #7887e6;
+        }
+      }
+      &.empty,
+      &.ng-pristine {
+        & ~ .form-label {
+          color: #727272;
+        }
+      }
+      &:disabled {
+        background: #fff;
+      }
+    }
+  }
+  .btn {
+    &.btn-primary {
+      &:disabled {
+        background-color: #7887e6 !important;
+        color: #fff !important;
+        border-color: #7887e6 !important;
+        &:hover {
+          background-color: #7887e6 !important;
+        }
+      }
+      &:hover {
+        border-color: transparent !important;
+      }
+    }
+    &.btn-secondary {
+      &:disabled {
+        background-color: transparent !important; // color('shades', 'white');
+        color: #7887e6 !important;
+        border-color: #7887e6 !important;
+        &:hover {
+          background-color: transparent !important;
+        }
+      }
+      &:hover {
+        border-color: #7887e6 !important;
+      }
+    }
+  }
+  .lock-icon {
+    color: #fff !important;
+  }
+}
+
+.animation {
+  animation-name: fade-in;
+  animation-duration: 333ms;
+  animation-iteration-count: 1;
+  animation-timing-function: cubic-bezier(0.1, 0.3, 0.5, 0.7);
+  animation-fill-mode: forwards;
+  opacity: 0;
+}
+
+@keyframes fade-in {
+  0% {
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 1;
+  }
+}

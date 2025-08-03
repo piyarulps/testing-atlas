@@ -1,0 +1,47 @@
+@import "../../styles/mixin.scss";
+@import "../../styles/variables.scss";
+
+:host {
+  position: relative;
+  display: block;
+  height: 37px;
+  width: 100%;
+  bottom: 0;
+  @include box-sizing(border-box);
+  border-bottom: solid 1px $border-color;
+}
+
+.payment-tab {
+  display: inline-block;
+  height: 38px;
+  position: relative;
+  background: no-repeat center;
+}
+
+#ink-bar {
+  position: absolute;
+  bottom: 0;
+  height: 2px;
+  transition: left .4s ease-in-out;
+}
+
+.directdebit {
+  background-image: url("../../assets/images/directdebit.svg");
+}
+
+.cards {
+  background-image: url("../../assets/images/cards.svg");
+}
+
+.interac {
+  background-image: url("../../assets/images/interac.svg");
+  background-size: auto 75%;
+}
+
+.paysafecard {
+  background-image: url("../../assets/images/paysafecard.svg");
+}
+
+.paypal {
+  background-image: url("../../assets/images/paypal.svg");
+}

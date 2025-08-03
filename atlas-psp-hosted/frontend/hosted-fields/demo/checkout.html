@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html>
+  <head>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="stylesheet" href="static/bootstrap/3.3.7/css/bootstrap.min.css">
+	<link rel="stylesheet" href="static/bootstrap/3.3.7/css/bootstrap-theme.min.css">
+	<link rel="stylesheet" href="main.css">
+	<link rel="shortcut icon" href="images/favicon.ico" />
+	<script src="../v1/latest/paysafe.min.js"></script>
+
+	<script>
+		function next() {
+			window.location.href = "cards.html";
+		}
+	</script>
+  </head>
+  <body>
+    <nav class="navbar navbar-inverse navbar-fixed-top opay-navbar-color">
+      <div class="container">
+        <div class="navbar-header">
+          <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+            <span class="sr-only">Toggle navigation</span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+          <a class="navbar-brand" href="#">OPAY FASHION</a>
+        </div>
+        <div id="navbar" class="navbar-collapse collapse pull-right">
+			<ul class="nav navbar-nav">
+				<li class="active"><a href="#">Products</a></li>
+				<li><a href="#">Lookbooks</a></li>
+				<li><a href="#">About us</a></li>
+				<li><a href="#">Contact us</a></li>				
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container opay-cart-container" role="main">
+		<div class="page-header">
+			<h1>Checkout</h1>
+		</div>	
+		<div class="row">
+			<div class="col-md-1"></div>
+			<div class="col-md-7" style="margin-top: 20px">
+				<div class="row">
+					<div class="col-md-6">Billing address</div>
+					<div class="col-md-6">Shipping address</div>		
+				</div>	  
+				<div class="row">
+					<div class="col-md-12"><hr/></div>
+				</div>	  
+				<div class="row">
+					<div class="col-md-6">
+						<b>Agent Smith</b><br>
+						221b Baker Street<br>
+						Marylebone, London<br>
+						NW1 6XE<br>
+					</div>
+					<div class="col-md-6">
+						<b>Agent Smith</b><br>
+						221b Baker Street<br>
+						Marylebone, London<br>
+						NW1 6XE<br>
+					</div>		
+				</div>	  
+				<div class="row">
+					<div class="col-md-12"><hr/></div>
+				</div>	  
+				<div class="row">
+					<div class="col-md-12">
+						<div class="radio pull-left payment-method">
+						  <label>
+							<input type="radio" name="paymentMethod" id="card" value="card" checked>
+							<div class="radio-label">Debit/Credit Card</div> <img src="images/cards.png" height="20px">
+						  </label>
+						</div>
+						<div class="radio pull-left payment-method">
+							<label>
+								<input type="radio" name="paymentMethod" id="skrill" value="skrill" disabled>
+								<div class="radio-label">Skrill</div> <img src="images/skrill.png" height="20px">
+							</label>
+						</div>
+						<div class="radio pull-left payment-method">
+							<label>
+								<input type="radio" name="paymentMethod" id="applePay" value="applePay" disabled>
+								<div class="radio-label">Apple Pay</div> <img src="images/applePay.png" height="20px">
+							</label>
+						</div>
+					</div>
+				</div>
+				<div class="row">
+					<br><br>
+					<div class="col-md-7">
+						<div class="payment-line row">
+							<div class="col-md-12">
+								<div class=>Card number</div>
+								<div id="cardNumber" class="inputField" x-paysafe="card-number"></div>
+							</div>
+						</div>
+						<div class="payment-line row">
+							<div class="col-md-6">
+								<div class=>Expiry date</div>
+								<div id="expiryDate" class="inputField" x-paysafe="expiry-date"></div>
+							</div>
+							<div class="col-md-6">
+								<div class=>CVV</div>
+								<div id="cvv" class="inputField pull-left" x-paysafe="cvv"></div>
+								<img src="images/cardback.png" height="33px">
+							</div>
+						</div>
+						<div class="payment-line row">
+							<div class="col-md-12">
+								<div class=>Card holder's name</div>
+								<div>
+									<input type="text" class="inputField" id="cardHolderName" style="width: 100%;">
+								</div>
+							</div>
+						</div>
+						<div class="payment-line text-center">
+							<button id="payNow" type="button" class="btn payment-button"><span class="glyphicon glyphicon-lock"></span> Pay now</button>
+						</div>		
+					</div>
+				</div>	  
+			</div>
+			<div class="col-md-3">
+				<h3>Your order</h3>
+				<div class="row" style="background-color: lightgrey; height:50px; border-bottom: 1px solid white">
+					<div class="col-md-6" style="font-size: 0.9em; text-align: right; padding-top:15px">Item subtotal</div>
+					<div class="col-md-6" style="font-size: 0.9em; text-align: right; padding-top:15px">&pound;40</div>
+				</div>	  
+				<div class="row" style="background-color: lightgrey; height:50px;">
+					<div class="col-md-6" style="font-size: 0.9em; text-align: right; padding-top:15px">Standard shipping</div>
+					<div class="col-md-6" style="font-size: 0.9em; text-align: right; padding-top:15px">FREE</div>
+				</div>	  
+				<div class="row" style="background-color: grey">
+					<div class="col-md-6" style="text-align: right;"><h3>Total</h3></div>
+					<div class="col-md-6" style="text-align: right;"><h3>&pound;40</h3></div>
+				</div>
+				<div class="row">
+					<br><br>
+					<div class="col-md-12">
+						<div id="feedback-placeholder" class="well hidden"></div>
+					</div>
+				</div>
+			</div>
+			<div class="col-md-1"></div>
+		</div>	  
+	</div>
+	
+
+    <footer class="footer opay-footer">
+      <div class="container">
+			<div class="row padded">
+				<div class="col-md-3"><b>Shopping cart</b></div>
+				<div class="col-md-3"><b>About us</b></div>				
+				<div class="col-md-3"><b>My Preferences</b></div>
+				<div class="col-md-3"><b>Connect with us</b></div>
+			</div>
+			<div class="row">
+				<div class="col-md-3">
+					Contact us<br>
+					Shipping information<br>
+					Returns &amp; Exchanges<br>
+					Payment security<br>
+				</div>
+				<div class="col-md-3">
+					The company<br>
+					Careers<br>
+					Advertising<br>
+					Terms &amp; Conditions<br>
+				</div>				
+				<div class="col-md-3">
+					Shipping address<br>
+					Currency<br>
+				</div>				
+				<div class="col-md-3">
+					Twitter<br>
+					Facebook<br>
+					Instagram<br>
+					YouTube<br>
+				</div>
+			</div>
+		</div>
+	</footer>
+
+	<script type="text/javascript">
+	var apiKey = "T1QtNjc0NDA6Qi1xYTItMC01ODRlZGJlNy0wLTMwMmMwMjE0NzYwMzlkZjViZmVhNTEwOTgxMzI0MjYxM2U2MzVlMDI4YjQwMGYxYTAyMTQ0NDcyZTJmMWNlZGM1NWVmNTlhODM3YjQ3YjU1NjhjMTljODllNTZh";
+	var accountId = 1001076770;
+    var productionDomains = [
+        "www.paysafe.com",
+        "paysafe.com",
+        "www.hosted.mtl.aka.paysafe.com",
+        "hosted.mtl.aka.paysafe.com",
+        "www.hosted.iom.aka.paysafe.com",
+        "hosted.iom.aka.paysafe.com"
+    ]
+	console.log("Hostname: " + location.hostname)
+	if (productionDomains.indexOf(location.hostname) !== -1
+          || /hosted\.paysafe\.com\/(js|checkout)\/.+$/.test(location.href)) {
+		apiKey = "T1QtMjA2OkItcDEtMC01ODUyOWM5NS0wLTMwMmMwMjE0MTdhMWY3NmJkOGU0NTQ5MWI0M2VkMWYzYTVmYzJmNGJhNzM5NmEzNTAyMTQxYzJlMjkyMzk4NTM3ZTljNDhmYmUwMThkNGYyZjM4ZDU2ZTQ2OWJl";
+		accountId = 99988113;
+	}
+	var env = location.protocol + "//" + location.hostname + (location.port ? ":" + location.port : "");
+
+	var options = {
+		environment: {
+			url: env,
+			assetsUrl: env
+		},
+		fields: {
+			cardNumber: { selector: "#cardNumber", placeholder: "Card number"},
+			cvv: { selector: "#cvv", placeholder: "Cvv"},
+			expiryDate: { selector: "#expiryDate", placeholder: "Expiry date"}
+		},
+		style: {
+			input: {
+				"font-family": "robotoregular,Helvetica,Arial,sans-serif", "font-weight": "normal", "font-size": "14px"
+			}
+		},
+	}
+	
+	paysafe.fields.setup(apiKey, options, function (instance, error) {
+		if (error) {
+			alert(JSON.stringify(error));
+		}
+
+		document.getElementById("payNow").addEventListener("click", function(event) {
+			instance.tokenize({amount: 5, currency: "USD", accountId: accountId}, function(instance, error, result) {
+					if (error) {
+						alert(JSON.stringify(error));
+					}
+					
+					var feedback = document.getElementById("feedback-placeholder");
+					feedback.innerHTML = "Card tokenization successful, token <em>" + result.token + "</em> returned from Customer Vault API. <br><br>Please click <a href='#'>here</a> to complete the transaction via a call to the Cards API.";
+					feedback.className = "well show";
+			});
+		}, false);
+	});
+	</script>
+	
+  </body>
+</html>

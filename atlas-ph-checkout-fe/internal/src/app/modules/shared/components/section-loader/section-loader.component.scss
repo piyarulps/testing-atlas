@@ -1,0 +1,31 @@
+@import '../../../../../styles/app/desktop/helpers/variables';
+
+.section-loader {
+  border: 3px solid color('grey', 'ligthen-6');
+  border-radius: 50%;
+  border-top: 3px solid color('lavender', 'base');
+  border-bottom: 3px solid color('lavender', 'base');
+  display: inline-block;
+  width: 30px;
+  height: 30px;
+  animation: spin 1s linear infinite;
+  position: relative;
+}
+
+@-webkit-keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}

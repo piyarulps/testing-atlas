@@ -1,0 +1,108 @@
+@import '../../../../../styles/app/desktop/helpers/variables';
+
+.salvage-flow-alert-container {
+  .msg-container {
+    padding: 20px;
+    &.desktop {
+      z-index: 10;
+      position: fixed;
+      top: 58px;
+      background-color: var(--rhsBackgroundColor);
+      width: 100%;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      .border-container {
+        border: 1px solid var(--borderColor);
+        padding: 20px;
+      }
+    }
+    text-align: center;
+    figcaption {
+      font-size: 1rem;
+      color: var(--titleColor);
+    }
+    .message {
+      padding-left: 100px;
+      padding-right: 100px;
+      p {
+        line-height: 1.5;
+        margin: 0;
+        color: var(--descTextColor);
+      }
+    }
+    .btn-row {
+      text-align: right;
+      margin-top: 20px;
+      a {
+        font-weight: bold;
+      }
+      a + .btn {
+        margin-left: 20px;
+      }
+    }
+  }
+}
+.back-drop {
+  position: fixed;
+  overflow: hidden;
+  z-index: 9;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-color: #fff;
+  opacity: 0.5;
+}
+
+.mobile {
+  .message {
+    padding: 0 !important;
+  }
+  .btn-row {
+    text-align: center !important;
+    a {
+      display: block;
+      margin-bottom: 15px;
+    }
+    .btn {
+      margin-left: 0 !important;
+    }
+  }
+  .border-container {
+    border: 0 !important;
+    padding: 30px 40px !important;
+  }
+}
+
+.psi-exclamation-circle-md {
+  font-size: 32px;
+  color: color('shades', 'error');
+}
+
+//IE - 10 & 11 Specific Styles
+@media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
+  .salvage-flow-alert-container {
+    .msg-container {
+      &.desktop {
+        background-color: #fff;
+        width: 660px;
+        height: 600;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        .border-container {
+          border: 1px solid #d8d8d8;
+        }
+      }
+      figcaption {
+        color: #2d2341;
+      }
+      .message {
+        p {
+          color: #999;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,90 @@
+<div id="saved-cards-container">
+    <div class="info-title">
+        <p>{{translation.cardEdit}}</p>
+    </div>
+    <form [formGroup]="cardForm"
+          novalidate
+          autocomplete="off"
+          autocapitalize="off">
+        <div id="cards-form-name-container" disabled="true"
+             class="form-input-container cards-form-compact-label">
+            <input type="text"
+                   id="cards-form-name"
+                   formControlName="name"/>
+            <label for="cards-form-name"
+                   class="form-input-label"
+                   [innerText]="translation.cardHolderPlaceHolder"></label>
+        </div>
+
+        <div id="cards-form-card-container" disabled="true"
+             class="form-input-container cards-form-compact-label">
+            <input type="text"
+                   id="cards-form-card"
+                   formControlName="card">
+            <label for="cards-form-card"
+                   class="form-input-label"
+                   [innerText]="translation.cardNumberPlaceHolder"></label>
+            <div id="cards-form-brand-logo"
+                 class="cards-form-brand-logo-disabled cards-brand-logo"
+                 [ngClass]="card.cardBrand"></div>
+        </div>
+
+        <div id="cards-form-date-container"
+             class="form-input-container cards-form-compact-label">
+            <input type="tel"
+                   id="cards-form-date"
+                   (focus)="processFocus($event)"
+                   (focusout)="processBlur($event)"
+                   (keyup)="keyPress($event)"
+                   autocorrect="off"
+                   spellcheck="false"
+                   [readonly]="modalStateService.isPending()"
+                   [tabindex]="modalStateService.isPending() ? -1 : 4"
+                   [textMask]="{mask: dateMask, guide: false, pipe: datePipe}"
+                   [attr.aria-label]="translation.expiryDatePlaceHolder"
+                   formControlName="date">
+            <label for="cards-form-date"
+                   class="form-input-label"
+                   [innerText]="translation.expiryDatePlaceHolder"></label>
+            <p class="form-input-error"
+               [innerText]="translation.invalidField"></p>
+        </div>
+
+        <div *ngIf="this.cardForm.controls.defaultCard.dirty || !card.defaultCardIndicator"
+              id="cards-form-card-default"
+              class="form-input-container">
+            <input type="checkbox"
+                   class="styled-checkbox"
+                   id="cards-form-default-card"
+                   formControlName="defaultCard">
+            <label for="cards-form-default-card"
+                   #defaultCardCheckbox
+                   role="checkbox"
+                   [tabindex]="modalStateService.isPending() ? -1 : 5"
+                   [attr.aria-checked]="cardForm.value.defaultCard ? true : false"
+                   [attr.aria-label]="translation.setAsDefaultCardLabe"
+                   (keydown.enter)="defaultCardCheckbox.click()">{{translation.setAsDefaultCardLabel}}</label>
+        </div>
+        <div *ngIf="card.defaultCardIndicator" id="cards-form-card-default" class="form-input-container">
+              <span class="default-card-label"
+                    tabindex="5"
+                    [attr.aria-label]="setupConfigProvider.translation.defaultCardInformation">{{setupConfigProvider.translation.defaultCardInformation}}</span>
+        </div>
+
+    </form>
+    <checkout-button-area [customButton]="true"  buttonId="cancel-save-button" [isAmountVisible]="false">
+        <button class="secondary-button cancel-button"
+            (click)="cancelUpdate()"
+            [attr.aria-label]="translation.buttonCancel"
+            tabindex="6">
+            {{translation.buttonCancel}}
+        </button>
+        <button button-style
+            class="primary-button confirm-button"
+            (click)="confirmUpdate()"
+            [attr.aria-label]="translation.buttonUpdate"
+            tabindex="7">
+            {{translation.buttonUpdate}}
+        </button>
+    </checkout-button-area>
+</div>

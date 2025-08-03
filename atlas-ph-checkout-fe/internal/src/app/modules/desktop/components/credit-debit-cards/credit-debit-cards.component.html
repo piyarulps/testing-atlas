@@ -1,0 +1,128 @@
+<div class="app-credit-debit-cards">
+  <div id="accordion">
+    <div class="row">
+      <div class="col">
+        <div class="wrapper">
+          <!-- <h3 class="payment-type-heading" *ngIf="!isMobileLayout">Credit / Debit Card</h3> -->
+          <div class="supported-cards">
+            <label>Supported Cards:</label>
+            <ul>
+              <ng-container *ngFor="let cardtype of supportedConfig">
+                <li><img src="{{cardtype.image}}" alt="{{cardtype.cardBrand}}"></li>
+              </ng-container>
+              <!-- <li><img src="assets/images/supported-cards/visa.svg" alt="visa"></li>
+              <li><img src="assets/images/supported-cards/master.svg" alt="master"></li>
+              <li><img src="assets/images/supported-cards/maestro.svg" alt="maestro"></li>
+              <li><img src="assets/images/supported-cards/amex.svg" alt="amex"></li>
+              <li><img src="assets/images/supported-cards/discover.svg" alt="discover"></li>
+              <li><img src="assets/images/supported-cards/jcb.svg" alt="jcb"></li>
+              <li><img src="assets/images/supported-cards/diners-club.svg" alt="diners-club"></li> -->
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+        <div class="col">
+          <div class="message-container" *ngIf="noSavedCardsAndAdd  && !savedCardsLoadingFailed">
+            <p *ngIf="noDebitCardForWithdrawal">
+              Sorry, you do not have any saved debit card for withdrawal. 
+              Please do a deposit and save a debit card for it to be used for withdrawal.
+            </p>
+            <p *ngIf="!noDebitCardForWithdrawal">
+              Sorry, we are not able to retrieve any saved cards for withdrawal.
+              Please do a deposit and save the card for it to appear in withdraw
+            </p>
+          </div>
+          <div class="message-container" *ngIf="noAccountConfig">
+            <p>Sorry, we are facing technical difficulties in fetching the card types.</p>
+          </div>
+          <div class="message-container" *ngIf="savedCardsLoadingFailed">
+            <p>Sorry, we are not able to retrieve any saved cards for <span *ngIf="isPayOut">withdrawal</span>
+              <span *ngIf="!isPayOut">deposit</span> </p>
+          </div>
+          <div class="message-container" *ngIf="isShowBinWarning">
+            <p >This issuer does not approve gaming transactions. Please use another card or form of payment.</p>
+          </div>
+          <!-- TODO: Remove below commented code -->
+          <!-- <div class="message-container" *ngIf="cardTypeWarning">
+            <p >This merchant only accepts {{cardTypeWarning}} cards of this issuer.</p>
+          </div> -->
+          <div class="message-container" *ngIf="isshowAllowedCardsWarning">
+            <p *ngIf="supportedCards && supportedCards.length">Only <span class="capitalize">{{supportedCards.join(', ')}}</span> card(s) are supported.</p>
+            <p *ngIf="supportedCards && !supportedCards.length">No cards are supported.</p>
+        </div>
+        </div>
+      </div>
+      <div class="card" *ngIf="savedCardsCount > 0">
+        <div
+          class="card-header"
+          (click)="toggleView('savedCards')"
+          [ngClass]="{ 'selected': views.savedCards}"
+        >
+          <h4 class="section-heading">Saved Cards ({{ savedCardsCount }})</h4>
+          <i
+            class="toggle-icon psi psi-active psi-hover"
+            [ngClass]="{
+              'psi-minus-square-v1': views.savedCards,
+              'psi-plus-square-v1': !views.savedCards
+            }"
+          ></i>
+        </div>
+        <div
+          id="collapseOne"
+          class="collapse show"
+          [class.show-details]="views.savedCards"
+        >
+          <div class="card-body">
+            <app-used-credit-debit-cards
+              *ngIf="views.savedCards"
+              #usedCardsComponent
+              [savedCards]="savedCards"
+            ></app-used-credit-debit-cards>
+          </div>
+        </div>
+      </div>
+      <div class="card" id="add-new-card" *ngIf="savedCardsCount >= 0 &&
+         showAddCards">
+        <div
+          class="card-header"
+          (click)="toggleView('newCard')"
+          [class.border-top]="!views.newCard"
+          [ngClass]="{ 'selected': !views.savedCards}"
+        >
+          <h4 class="section-heading">
+            {{savedCardsCount > 0 ? 'Use Another Card' : 'Add New Card'}}
+          </h4>
+          <i *ngIf="savedCardsCount"
+             class="toggle-icon psi psi-hover psi-active"
+             [ngClass]="{
+              'psi-minus-square-v1': views.newCard,
+              'psi-plus-square-v1': !views.newCard
+             }"
+           ></i>
+        </div>
+        <div
+          id="collapseTwo"
+          class="collapse show"
+          [class.show-details]="views.newCard"
+        >
+          <div class="card-body">
+            <app-add-new-credit-debit-card
+              *ngIf="views.newCard"
+              (showBinWarning)="showBinWarning($event)"
+              (showAllowedCardsWarning)="showAllowedCardsWarning($event)"
+              (showSupportedCards)="showSupportedCards($event)"
+              (showCardTypeWarning)="showCardTypeWarning($event)"
+              #creditDebitCardComponent
+            ></app-add-new-credit-debit-card>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- <app-section-loader *ngIf="loaderEnabled"></app-section-loader> -->
+  
+  <div class="loader-container" *ngIf="loaderEnabled">
+    <app-loader></app-loader>
+  </div>

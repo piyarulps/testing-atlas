@@ -1,0 +1,29 @@
+<div *ngFor="let payment of paymentMethods; let i = index">
+    <div class="row" id="{{payment.id}}">
+      <div class="col card border-bottom" [class.selected]="(payment.id === selectedPaymentMethod.id) && selectedPaymentMethod.show">
+            <div class="card-header border-0"  (click)="selectPaymentMethod($event, payment); selectedPaymentMethod.show = !selectedPaymentMethod.show">
+                <div>
+                    <img *ngIf="payment.showImage" src="{{payment.image}}" srcset="{{payment.imageSrcSet}}" class="pay-with-icon img-fluid"
+                    alt="{{payment.imageAlt}}" [style.height]="payment.height" [style.width]="payment.width" >
+                    <span class="option-name" *ngIf="!payment.showImage">{{payment.description}}</span>
+                    <p class="offers text-truncate" *ngIf="payment.offer">{{payment.offer}}</p>
+                </div>
+                <i class="psi arrow psi-chevron-down" [class.rotate]= "(payment.id === selectedPaymentMethod.id) && selectedPaymentMethod.show"></i>
+            </div>
+            <div class="card-body"
+                [ngClass]="{'card-expand': selectedPaymentMethod.show, 'card-collapse': !selectedPaymentMethod.show}"
+            >
+                <div class="row">
+                    <div class="col pb-15" [ngClass]="{'grey-bg': payment.id !== 'card'}" *ngIf="selectedPaymentMethod === payment">
+                        <app-add-new-credit-debit-card #newCardComponent *ngIf="selectedPaymentMethod.id === 'card'"></app-add-new-credit-debit-card>
+                        <app-sightline [paymentHandle]="paymentHandle" #sightline *ngIf="selectedPaymentMethod.id === 'sightline'"></app-sightline>
+                        <app-vippreferred [paymentHandle]="paymentHandle" #vippreferred *ngIf="selectedPaymentMethod.id === 'vippreferred'"></app-vippreferred>
+                        <app-paysafecash [paymentHandle]="paymentHandle" #paysafecash *ngIf="selectedPaymentMethod.id === 'paysafecash'"></app-paysafecash>
+                        <app-paysafecard [paymentHandle]="paymentHandle" #paysafecard *ngIf="selectedPaymentMethod.id === 'paysafecard'"></app-paysafecard>
+                        <app-skrill [paymentHandle]="paymentHandle" #skrill *ngIf="selectedPaymentMethod.id === 'skrill'"></app-skrill>
+                        <app-instantach [paymentHandle]="paymentHandle" #instantach *ngIf="selectedPaymentMethod.id === 'instantach'"></app-instantach>
+                        <app-neteller [isDirectRedirect]="isDirectRedirect" #neteller *ngIf="selectedPaymentMethod.id === 'neteller'"></app-neteller>
+                        <app-interac [paymentHandle]="paymentHandle" #interac *ngIf="selectedPaymentMethod.id === 'interac'"></app-interac>
+                    </div>
+                </div>
+            </div>

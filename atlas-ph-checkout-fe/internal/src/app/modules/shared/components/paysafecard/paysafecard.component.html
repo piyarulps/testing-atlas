@@ -1,0 +1,55 @@
+<div class="row" *ngIf="!isMobileLayout">
+  <div class="col">
+    <!-- <h3 class="payment-type-heading">Paysafecard</h3> -->
+  </div>
+</div>
+<div class="app-paysafecard" [class.mobile]="isMobileLayout">
+  <div class="row text-center">
+    <div class="col">
+      <h3 class="promotion-text">paysafecard is simple to use</h3>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col text-center">
+      <div class="message-container">
+        <p *ngIf="!payout">
+            Find your nearest payment location <a target="_blank" rel="noopener noreferrer" href="https://www.paysafecard.com/en-us/buy/">here</a>
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col">
+      <ul class="payment-steps">
+        <li>Find</li>
+        <li>Buy</li>
+        <li>Pay</li>
+      </ul>
+    </div>
+  </div>
+  <div class="row">
+    <div class="col text-center mb20">
+      <p class="extra-text">Pay without a bank account or credit card.</p>
+    </div>
+  </div>
+  <div class="row text-center">
+    <div class="col">
+      <button
+        *ngIf="!payout"
+        class="btn btn-primary"
+        [disabled]="loading || !paymentHandleService.isValidAmount"
+        (click)="pay()"
+      >
+        Proceed to Pay
+      </button>
+      <button
+        *ngIf="payout"
+        class="btn btn-primary"
+        [disabled]="loading || !paymentHandleService.isValidAmount"
+        (click)="pay()"
+      >
+        Proceed to Withdraw
+      </button>
+    </div>
+  </div>
+</div>

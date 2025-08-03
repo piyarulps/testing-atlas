@@ -1,0 +1,148 @@
+<div class="app-direct-debit-saved-accounts" [class.mobile]="isMobileLayout">
+	<div class="row" [class.transition-cards]="isMobileLayout" *ngFor="let savedAccount of visibleAccounts; let i = index">
+		<div class="col-sm-12">
+			<div class="card" [class.selected]="savedAccount === selectedAccount">
+				<div class="card-header" (click)="selectAccount(savedAccount)">
+					<div class="row form-group m-0">
+						<div class="col">
+							<div class="card-heading-section" [class.border-bottom-cust]="savedAccount === selectedAccount">
+								<div>
+									<div class="radio">
+										<input
+                                            type="radio"
+                                            [id]="'radio' + (i + 1)"
+                                            [checked]="savedAccount === selectedAccount"
+																						name="radio"
+																						(click)="selectAccount(savedAccount)"
+                                        />
+										<label [attr.for]="'radio' + (i + 1)">
+											<img
+                                            [src]=""
+                                            height="22px"
+                                            class="mr-1"
+                                            />
+											<div>
+                                                ending with
+												<span class="pl-1"> {{ savedAccount[paymentMethodLowerCase]?.lastDigits }}</span>
+											</div>
+										</label>
+									</div>
+								</div>
+								<div class="d-flex" *ngIf="savedAccount === selectedAccount">
+									<a  *ngIf="!isPayOut" (click)="editAccount(savedAccount)">Edit</a>
+									<div *ngIf="!isPayOut" class="vertical-line"></div>
+									<a *ngIf="!isPayOut" (click)="showDeleteAccountConfirmation(savedAccount)">Delete</a>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="card-body" *ngIf="savedAccount === selectedAccount">
+					<div class="card-details mt-2">
+						<!-- ACH fields -->
+						<div class="row" *ngIf="directDebitFields.indexOf('accountType') !== -1">
+							<div class="col-6">
+								<div class="form-group mb-2">
+                                    <label class="form-title">Account Type</label>
+                                    <label class="form-control border-0">
+										{{ savedAccount[paymentMethodLowerCase]?.accountType }}
+									</label>
+								</div>
+							</div>
+						</div>
+						<div class="row" *ngIf="directDebitFields.indexOf('routingNumber') !== -1">
+							<div class="col-6">
+								<div class="form-group mb-3">
+                                    <label class="form-title">Routing Number</label>
+                                    <label class="form-control border-0">
+										{{ savedAccount[paymentMethodLowerCase]?.routingNumber }}
+									</label>
+								</div>
+							</div>
+						</div>
+						<!-- EFT fields -->
+						<div class="row" *ngIf="directDebitFields.indexOf('institutionId') !== -1">
+							<div class="col-6">
+								<div class="form-group mb-2">
+                                    <label class="form-title">Institution Id</label>
+                                    <label class="form-control border-0">
+										{{ savedAccount[paymentMethodLowerCase]?.institutionId }}
+									</label>
+								</div>
+							</div>
+						</div>
+						<div class="row" *ngIf="directDebitFields.indexOf('transitNumber') !== -1">
+							<div class="col-6">
+								<div class="form-group mb-3">
+                                    <label class="form-title">Transit Number</label>
+                                    <label class="form-control border-0">
+										{{ savedAccount[paymentMethodLowerCase]?.transitNumber }}
+									</label>
+								</div>
+							</div>
+						</div>
+
+					</div>
+				</div>
+				<div class="card-footer" *ngIf="savedAccount === selectedAccount">
+					<div class="row">
+						<div class="col-sm-12">
+							<button
+                            class="btn btn-primary"
+                            [disabled]="!paymentHandleService.isValidAmount"
+														tabindex="0"
+														(click)="pay()"
+                            >
+								<i class="lock-icon vertical-baseline psi psi-lock-v1 mr-1" *ngIf="!setupConfigProvider.payout"></i>
+								<span class="pr-1" *ngIf="setupConfigProvider.payout; else checkoutText"
+								>Withdraw</span>
+								<ng-template #checkoutText>Pay</ng-template>
+								{{ setupConfigProvider.displayButtonAmount }}
+							</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+	<div class="row mb-2 pagination" *ngIf="canShowPrevPageLink() || canShowNextPageLink()">
+		<div class="col-6">
+			<a  *ngIf="canShowPrevPageLink()" (click)="prevPage()">
+				<i class="psi psi-chevron-left-v1"></i>Prev
+			</a>
+		</div>
+		<div class="col-6 text-right">
+			<a  *ngIf="canShowNextPageLink()" (click)="nextPage()">
+				Next<i class="psi psi-chevron-right-v1"></i>
+			</a>
+		</div>
+	</div>
+</div>
+
+<div class="edit-card-details-container" *ngIf="accountBeingEdited" [class.mobile]="isMobileLayout">
+	<app-direct-debit-edit-account
+		(ok)="closeEditAccount()"
+		(cancel)="accountBeingEdited = undefined"
+		[account]="accountBeingEdited"
+	></app-direct-debit-edit-account>
+</div>
+<div
+    [ngClass]="{
+      'delete-confirmation-container': !isMobileLayout && accountToBeDeleted,
+      'pop-up-overlay': isMobileLayout,
+      'slide-up': isMobileLayout && accountToBeDeleted,
+      'slide-down': isMobileLayout && !accountToBeDeleted
+    }"
+  >
+	<div [class.checkout-app-pop-up]="isMobileLayout">
+		<div [class.pop-up-container]="isMobileLayout">
+			<app-direct-debit-delete-account
+				*ngIf="accountToBeDeleted"
+				[accountLastDigits]="accountToBeDeleted[paymentMethodLowerCase]?.lastDigits"
+				(cancel)="accountToBeDeleted = undefined"
+				(ok)="deleteAccount()"
+			></app-direct-debit-delete-account>
+		</div>
+	</div>
+</div>
+<div class="popup-overlay-container" *ngIf="accountToBeDeleted"></div>

@@ -1,0 +1,54 @@
+<div id="saved-cards-container" class="modal-form">
+    <div class="saved-card-section modal-form-content">
+        <div class="info-title">
+            <p>{{translation.cardSelectPaymentCard}}</p>
+        </div>
+        <div id="saved-card-list" role="toolbar">
+            <div #savedCardContainer *ngFor="let savedCard of setupConfigProvider.savedCards; let i = index" class="form-input-container">
+                <button class="saved-card-details-grid saved-cards-inline-block"
+                    [class.saved-cards-pointer]="!savedCard.cardExpiry.expired"
+                    [tabindex]="i + 4"
+                    (click)="selectCard(i);savedCardContainer.classList.remove('active')"
+                    (focus)="savedCardContainer.classList.add('active')"
+                    (blur)="savedCardContainer.classList.remove('active')">
+                    <div class="saved-cards-icon saved-cards-inline-block"
+                        [ngClass]="(savedCard.cardBrand == '') ? 'actions-credit-card' : savedCard.cardBrand"></div>
+                    <div class="saved-cards-details saved-cards-inline-block">
+                        <div [innerHTML]="translation.cardEndsWith(savedCard.lastDigits)"></div>
+                        <div *ngIf="!savedCard.cardExpiry.expired"
+                            [innerHTML]="translation.cardExpires(savedCard.cardExpiry.month, savedCard.cardExpiry.year)">
+                        </div>
+                        <div *ngIf="savedCard.cardExpiry.expired" class="saved-cards-expired"
+                            [innerHTML]="translation.cardExpired(savedCard.cardExpiry.month, savedCard.cardExpiry.year)">
+                        </div>
+                    </div>
+                </button>
+                <div class="saved-cards-actions saved-cards-inline-block">
+                    <button class="saved-cards-icon saved-cards-action-button actions-edit"
+                        (click)="editCard(i);savedCardContainer.classList.remove('active')"
+                        tabindex="-1"
+                        [attr.aria-label]="setupConfigProvider.translation.buttonUpdate"
+                        (focus)="savedCardContainer.classList.add('active')"
+                        (blur)="savedCardContainer.classList.remove('active')">
+                    </button>
+                    <button class="saved-cards-icon saved-cards-action-button actions-delete"
+                        (click)="deleteCard(i);savedCardContainer.classList.remove('active')"
+                        tabindex="-1"
+                        [attr.aria-label]="setupConfigProvider.translation.buttonDelete"
+                        (focus)="savedCardContainer.classList.add('active')"
+                        (blur)="savedCardContainer.classList.remove('active')">
+                    </button>
+                </div>
+            </div>
+        </div>
+        <button id="add-new-card" (click)="addNewCard()" [tabindex]="setupConfigProvider.savedCards.length + 4">
+            <div class="saved-cards-icon saved-cards-button actions-credit-card"></div>
+            <div class="add-new-card-text" [innerHTML]="translation.cardPayWithCard"></div>
+        </button>
+    </div>
+    <checkout-button-area
+        [paymentButtonLabel]="setupConfigProvider.buttonLabel ? setupConfigProvider.buttonLabel : setupConfigProvider.translation.paymentButtonLabel"
+        [attr.aria-label]="setupConfigProvider.buttonLabel ? setupConfigProvider.buttonLabel : setupConfigProvider.translation.paymentButtonLabel"
+        buttonId="payment-button">
+    </checkout-button-area>
+</div>

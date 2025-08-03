@@ -1,0 +1,112 @@
+@import '../../../../../styles/app/mobile/helpers/variables';
+@import '../../../../../styles/app/mobile/helpers/mixins';
+
+.pay-with {
+  h2 {
+    @include text-style(var(--cardTextColor), 0.875rem, 600);
+    padding: 0.9375rem 0;
+  }
+  .custom-bg {
+    background-color: var(--cardBackgroundColor);
+    color: var(--titleColor);
+  }
+  .card {
+    border-top: 0;
+    border-left: 0;
+    border-right: 0;
+    background-color: var(--cardBackgroundColor);
+    &.selected {
+      background-color: var(--cardSelectedBackgroundColor);
+    }
+    .card-header {
+      height: 69px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      cursor: pointer;
+      background-color: transparent;
+      h3 {
+        color: var(--cardTextColor);
+        font-size: 1rem;
+        margin: 0;
+        line-height: 1;
+      }
+
+      p {
+        margin: 5px 0 0 0;
+        font-size: 0.625rem;
+        font-weight: normal;
+        color: var(--colorOfferText);
+        line-height: 1;
+      }
+
+      .arrow {
+        position: absolute;
+        right: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        transition: 333ms all ease-in-out;
+        &.psi-chevron-down {
+          color: var(--cardDetailsTextColor);
+        }
+        &.rotate {
+          color: #d8d8d8;
+          transform: rotate(180deg) translateY(50%);
+          transition: 333ms all ease-in-out;
+        }
+      }
+    }
+    .card-body {
+      &.card-expand {
+        max-height: 999px;
+        height: auto;
+        transition: max-height 1s;
+        position: relative;
+        //overflow: hidden;
+      }
+      &.card-collapse {
+        max-height: 0;
+        height: 0;
+        overflow: hidden;
+        padding: 0;
+        margin: 0;
+        transition: max-height 1s;
+      }
+      .pb-15 {
+        padding-bottom: 15px;
+      }
+    }
+  }
+  .grey-bg {
+    background: var(--cardSelectedBackgroundColor);
+  }
+  .app-paysafecard {
+    padding: 0.9375rem 0;
+    .message-container {
+      background-color: color('grey', 'lighten-5');
+      border: 2px solid color('grey', 'other-2');
+      border-radius: 2px;
+      padding: 0.9375rem;
+      line-height: 1.5;
+      p {
+        @include text-style(color('navy', 'base'), 0.875rem, 400);
+        margin: 0;
+      }
+    }
+  }
+}
+
+.border-bottom {
+  border-color: var(--borderColor) !important;
+}
+
+.loader {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  ::ng-deep.checkout-loaders {
+    position: relative;
+    top: 150px;
+  }
+}

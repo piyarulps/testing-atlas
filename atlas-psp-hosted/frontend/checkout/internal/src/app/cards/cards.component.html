@@ -1,0 +1,120 @@
+<div id="cards-form" class="modal-form" [class.card-form-spacer]="!showCheckboxes">
+    <div class="info-title">
+        <p>{{setupConfigProvider.translation.cardInfoTitle}}</p>
+    </div>
+    <form [formGroup]="cardForm" novalidate autocomplete="off" autocapitalize="off">
+        <div id="cards-form-name-container" class="form-input-container"
+             [ngClass]="setupConfigProvider.getHolderName() ? 'cards-form-compact-label' : ''">
+            <input type="text" id="cards-form-name"
+                   (focus)="processFocus($event)"
+                   (focusout)="processBlur($event)"
+                   maxlength="160"
+                   [readonly]="modalStateService.isPending()"
+                   [tabindex]="modalStateService.isPending() ? -1 : 4"
+                   formControlName="name"
+                   autocorrect="off"
+                   spellcheck="false"
+                   [attr.aria-label]="setupConfigProvider.translation.cardHolderPlaceHolder">
+            <label for="cards-form-name" class="form-input-label" [innerText]="setupConfigProvider.translation.cardHolderPlaceHolder"></label>
+            <p class="form-input-error" [innerText]="setupConfigProvider.translation.invalidField"></p>
+        </div>
+
+        <div id="cards-form-card-container" class="form-input-container">
+            <input type="tel" id="cards-form-card"
+                   (focus)="processFocus($event)"
+                   (focusout)="processBlur($event)"
+                   (input)="conversionLogOnAutofill($event)"
+                   autocorrect="off"
+                   spellcheck="false"
+                   [readonly]="modalStateService.isPending()"
+                   [tabindex]="modalStateService.isPending() ? -1 : 5"
+                   [textMask]="{mask: cardMask, guide: false, pipe: cardPipe}"
+                   formControlName="card"
+                   [attr.aria-label]="setupConfigProvider.translation.cardNumberPlaceHolder">
+            <label for="cards-form-card" class="form-input-label" [innerText]="setupConfigProvider.translation.cardNumberPlaceHolder"></label>
+            <p class="form-input-error" [innerText]="setupConfigProvider.translation.invalidField"></p>
+
+            <div id="cards-form-brand-logo" class="cards-brand-logo" [ngClass]="[cardBrand]"></div>
+        </div>
+
+        <div id="cards-form-date-cvv-container" class="form-input-container" [@.disabled]="disableTooltipAnimation">
+            <div *ngIf="showTooltip" [@tooltipState]="showTooltip" id="cvv-tooltip">
+                <p id="cvv-tooltip-message"
+                   [innerText]="cardBrand === 'american_express' ? setupConfigProvider.translation.cardDigitsAmex : setupConfigProvider.translation.cardDigits"></p>
+                <button id="close-cvv-tooltip-button" (click)="showTooltip = false">&#10005;</button>
+                <span class="arrow"></span>
+            </div>
+            <span id="cards-form-date-container" class="form-input-container">
+                <input type="tel" id="cards-form-date"
+                       (focus)="processFocus($event)"
+                       (focusout)="processBlur($event)"
+                       autocorrect="off"
+                       spellcheck="false"
+                       [readonly]="modalStateService.isPending()"
+                       [tabindex]="modalStateService.isPending() ? -1 : 6"
+                       mask-expiry-date
+                       formControlName="date"
+                       [attr.aria-label]="setupConfigProvider.translation.expiryDatePlaceHolder">
+                <label for="cards-form-date" class="form-input-label"
+                   [innerText]="setupConfigProvider.translation.expiryDatePlaceHolder"></label>
+                <p class="form-input-error" [innerText]="setupConfigProvider.translation.invalidField"></p>
+            </span>
+
+            <span id="cards-form-cvv-container" class="form-input-container">
+                <input type="{{setupConfigProvider.maskCvv ? 'password' : 'tel'}}" id="cards-form-cvv"
+                       (focus)="processFocus($event)"
+                       (focusout)="processBlur($event)"
+                       autocorrect="off"
+                       spellcheck="false"
+                       [readonly]="modalStateService.isPending()"
+                       [tabindex]="modalStateService.isPending() ? -1 : 7"
+                       [textMask]="{mask: cvvMask, guide: false}"
+                       maxlength="{{cvvMaxLength}}"
+                       formControlName="cvv"
+                       [attr.aria-label]="setupConfigProvider.translation.cvvPlaceHolder">
+                <label for="cards-form-cvv" class="form-input-label" [innerText]="setupConfigProvider.translation.cvvPlaceHolder"></label>
+                <p class="form-input-error" [innerText]="setupConfigProvider.translation.invalidField"></p>
+
+                <div class="cards-form-cvv-info-icon" (click)="showTheTooltip()"></div>
+            </span>
+        </div>
+
+        <div id="cards-form-checkbox-container" *ngIf="showCheckboxes"  class="form-input-container">
+            <div id="cards-form-remember-me-container">
+                <input id="cards-form-remember-me"
+                       class="styled-checkbox"
+                       type="checkbox"
+                       formControlName="saveCard">
+                <label
+                    for="cards-form-remember-me"
+                    #saveCardCheckbox
+                    role="checkbox"
+                    [tabindex]="modalStateService.isPending() ? -1 : 8"
+                    [attr.aria-checked]="cardForm.value.saveCard ? true : false"
+                    [attr.aria-label]="setupConfigProvider.translation.saveThisCardLabel"
+                    (keydown.enter)="saveCardCheckbox.click()"
+                    [innerText]="setupConfigProvider.translation.saveThisCardLabel"></label>
+            </div>
+            <div id="cards-form-default-card-container">
+                <input
+                    id="cards-form-default-card"
+                    class="styled-checkbox"
+                    type="checkbox"
+                    formControlName="defaultCard">
+                <label
+                    for="cards-form-default-card"
+                    #defaultCardCheckbox
+                    role="checkbox"
+                    [tabindex]="modalStateService.isPending() || !cardForm.value.saveCard ? -1 : 9"
+                    [attr.aria-checked]="cardForm.value.defaultCard ? true : false"
+                    [attr.aria-label]="setupConfigProvider.translation.setAsDefaultCardLabel"
+                    (keydown.enter)="defaultCardCheckbox.click()"
+                    [innerText]="setupConfigProvider.translation.setAsDefaultCardLabel"></label>
+            </div>
+        </div>
+    </form>
+    <checkout-button-area
+        [paymentButtonLabel]="setupConfigProvider.buttonLabel ? setupConfigProvider.buttonLabel : setupConfigProvider.translation.paymentButtonLabel"
+        buttonId="payment-button">
+    </checkout-button-area>
+</div>

@@ -1,0 +1,54 @@
+{
+    "LANGUAGE": "English",
+    "ERRORS": {
+        "PLEASE_ENTER_A_VALID_NAME": "Please enter a valid name",
+        "PLEASE_ENTER_A_VALID_CARD_NUMBER": "Please enter a valid card number",
+        "EXPIRY_DATE_SHOULD_BE_IN_FUTURE": "Expiry date should be in future",
+        "PLEASE_ENTER_A_VALID_CVV": "Please enter a valid CVV",
+        "PLEASE_ENTER_VALID_ADDRESS": "Please enter valid address",
+        "PLEASE_ENTER_A_VALID_ZIP_CODE": "Please enter a valid Zip code",
+        "PLEASE_ENTER_A_VALID_CITY_NAME": "Please enter a valid city name",
+        "PLEASE_ENTER_A_VALID_STATE_NAME": "Please enter a valid state name",
+        "PLEASE_ENTER_A_VALID_COUNTRY_NAME": "Please enter a valid country name",
+        "PLEASE_ENTER_A_VALID_BANK_ACCOUNT_NUMBER": "Please enter a valid Bank Account Number",
+        "PLEASE_ENTER_A_VALID_ROUTING_NUMBER": "Please enter a valid Routing Number"
+    },
+    "WARNINGS": {
+        "ARE_YOU_SURE_YOU_WANT_TO_DELETE_THE_ACCOUNT": "Are you sure you want to delete the account ?",
+        "ARE_YOU_SURE_YOU_WANT_TO_DELETE_THE_CARD": "Are you sure you want to delete the card ?",
+        "POPUP_BLOCKER_ENABLED": "Pop up blocker enabled",
+        "PLEASE_CLICK_CONFIRM_TO_ALLOW_POPUPS_FROM_THIS_SITE": "Please click 'Confirm' to allow pop ups from this site",
+        "PLEASE_WAIT": "Please wait...",
+        "PAYMENT_IN_PROCESS_AT_SKRILL_WEBSITE": "Payment in process at Skrill website. Please do not close/refresh this window. We will update your payment once you are done",
+        "PAYMENT_IN_PROCESS_AT_INTERAC_WEBSITE": "Payment in process at Interac website. Please do not close/refresh this window. We will update your payment once you are done",
+        "PAYMENT_IN_PROCESS_AT_PAYPAL_WEBSITE": "Payment in process at Paypal website. Please do not close/refresh this window. We will update your payment once you are done",
+        "PAYMENT_IN_PROCESS_AT_NETELLER_WEBSITE": "Payment in process at Neteller website. Please do not close/refresh this window. We will update your payment once you are done",
+        "PAYMENT_IN_PROCESS_AT_IACH_WEBSITE": "Payment in process at Instant ACH website. Please do not close/refresh this window. We will update your payment once you are done",
+        "PAYMENT_IN_PROCESS_AT_PAYSAFE_CARD_WEBSITE": "Payment in process at paysafecard website.Please do not close/refresh this window. We will update your payment once you are done",
+        "PAYMENT_IN_PROCESS_AT_PAYSAFE_CASH_WEBSITE": "Payment in process at Paysafecash website. Please do not close/refresh this window. We will update your payment once you are done",
+        "PLEASE_DO_NOT_CLOSE": "Please do not close/ refresh this window. We will update you once done",
+        "REDIRECT_SKRILL":"You will be redirected to the Skrill website to complete your payment. Please do not close/ refresh this window. We will update you once done",
+        "REDIRECT_INTERAC":"You will be redirected to the Interac website to complete your payment. Please do not close/ refresh this window. We will update you once done",
+        "REDIRECT_PAYPAL":"You will be redirected to the Paypal website to complete your payment. Please do not close/ refresh this window. We will update you once done",
+        "REDIRECT_NETELLER":"You will be redirected to the Neteller website to complete your payment. Please do not close/ refresh this window. We will update you once done",
+        "REDIRECT_IACH":"You will be redirected to the Instant ACH website to complete your payment. Please do not close/ refresh this window. We will update you once done",
+        "REDIRECT_PAYSAFECARD":"You will be redirected to the paysafecard website to complete your payment. Please do not close/ refresh this window. We will update you once done",
+        "REDIRECT_PAYSAFECASH":"You will be redirected to the Paysafecash website to complete your payment. Please do not close/ refresh this window. We will update you once done"
+        
+    },
+    "MESSAGES": {
+        "SOMETHING_IS_WRONG": "Sorry, seems like something is wrong. We are fixing it. Please retry in sometime",
+        "PLEASE_CHECK_YOUR_INTERNET": "Sorry, seems like you are facing connectivity issues at the moment. Please check your internet and try again",
+        "PLEASE_TRY_IN_SOMETIME": "Sorry! We are facing difficulties processing the transaction at this moment. Please retry in sometime",
+        "PAYMENT_SUCCESSFUL": "Payment Successful",
+        "WITHDRAW_SUCCESSFUL": "Withdrawal Successful",
+        "PAYMENT_DECLINED": "Payment Declined!",
+        "TRANSACTION_TIMEDOUT": "Transaction Time out!",
+        "PAYMENT_SUCCESSFUL_DESCRIPTION": "Thanks for the Payment. Your payment is successful and your wallet balance will be updated shortly",
+        "WITHDRAW_SUCCESSFUL_DESCRIPTION": "Your withdraw is successful and your wallet balance will be updated shortly",
+        "PAYMENT_DECLINED_DESCRITION": "We regret to inform you that your payment has been declined. Please try again",
+        "TRANSACTION_TIMEDOUT_DESCRIPTION": "Sorry! we couldn't process your payment as transaction timed out. Please try again",
+        "API_ERROR": "Sorry! We are facing difficulties processing the transaction at this moment. Please retry in sometime"
+    }
+}
+  

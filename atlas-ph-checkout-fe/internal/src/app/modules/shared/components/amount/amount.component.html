@@ -1,0 +1,51 @@
+<div [class.mobile]="isMobileLayout" [class.withdrawl]="setupConfigProvider.payout && isMobileLayout">
+    <div [ngClass]="{'reset-text-align': isMobileLayout && setupConfigProvider.payout}"
+    class="app-amount">
+      <label [ngClass]="{hidden: editAmount}">
+        <span *ngIf="setupConfigProvider.payout; else showPaymentHeadingInEdit">Withdraw:</span>
+        <ng-template #showPaymentHeadingInEdit>Payment Amount:</ng-template>
+        <span class="currency">{{ setupConfigProvider.currency }}</span>
+        <span class="amount">{{ displayAmountString }}</span>
+        <i class="psi psi-pen-v1 psi-hover psi-active psi-hover ok-margin"
+          *ngIf="setupConfigProvider.canEditAmount"
+          name="edit-amount"
+          (click)="$event.stopPropagation(); onEditClick()"
+        >
+        </i>
+      </label>
+      <label [ngClass]="{hidden: !editAmount}">
+        <span *ngIf="setupConfigProvider.payout; else showPaymentHeading">Withdraw: <span class="currency">{{ setupConfigProvider.currency }}</span></span>
+        <ng-template #showPaymentHeading>Payment Amount: <span class="currency">{{ setupConfigProvider.currency }}</span></ng-template>
+        <input
+          #amountField
+          type="number"
+          min="1"
+          max="{{ maxAmount }}"
+          class="form-control"
+          [class.active-placeholder]="!amount"
+          [value]="amount"
+          (keydown)="onKeyDown($event)"
+          (keyup)="onKeyUp($event)"
+          (change)="amountChange($event.target.value)"
+          placeholder="Amount"
+          step="any"
+        />
+        <i name="confirm-amount"
+          class="psi psi-check-circle-v1 psi-active psi-hover ok-margin"
+          (click)="confirmAmountChanges()"
+        >
+        </i>
+      </label>
+      <span
+        *ngIf="setupConfigProvider.payout && !isMobileLayout"
+        class="grey-text text-right-v-middle mr-2"
+        >Available balance: {{ displayMaximumAmount }}</span>
+      <span
+        *ngIf="setupConfigProvider.payout && isMobileLayout"
+        class="grey-text text-right-v-middle mr-2 available-balance"
+        >Available balance: {{ displayMaximumAmount }}</span>
+    </div>
+    <div *ngIf="setupConfigProvider.canEditAmount && showAmountErrorMessage"class="p-2 error-message">
+      <i class="psi psi-exclamation-circle-v1"></i>{{amountErrorMessage}}
+    </div>
+  </div>

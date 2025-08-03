@@ -1,0 +1,43 @@
+<div class="app-vippreferred" [class.in-mobile-layout]="isMobileLayout">
+  <div class="row" *ngIf="!isMobileLayout">
+    <div class="col">
+      <!-- <h3 class="payment-type-heading">Vip Preferred</h3> -->
+    </div>
+  </div>
+  <!-- <div class="app-section-loader">
+    <app-section-loader  *ngIf="loading"></app-section-loader>
+  </div> -->
+  <div class="app-section-loader text-center" *ngIf="loading">
+    <app-loader></app-loader>
+    Please Wait...
+  </div>
+  <div class="backdrop" *ngIf="loadIframeInFullScreen"></div>
+  <iframe *ngIf="vippreferredPageUrl" [style.display]="!loading && isVippreferredPageLoadedSuccessfully ? 'block' : 'none'"
+    [ngClass]="{'fullscreen': loadIframeInFullScreen, 'noscreen': !loadIframeInFullScreen, 'mobile': isMobileLayout, 'desktop': !isMobileLayout }"
+    [src]="vippreferredPageUrl" frameborder="0" [style.height]="(!isMobileLayout && loadIframeInFullScreen) ? '600px' : (dimensions.height + 'px')"
+    (load)="onVippreferredIframeLoad()">
+  </iframe>
+  <div class="message-container" *ngIf="showVippreferredPageLoadError">
+    <p>Error: This payment option is unavailable at the moment. Please try later or else use a different payment
+      option.</p>
+  </div>
+  <div *ngIf="askSSN">
+    <div class="form-group adjust">
+      <div class="col-md-12">
+        <p>Please enter SSN to Proceed</p>
+      </div>
+      <div class="col-md-6 col-xs-12">
+        <input id="ssn" type="tel" class="form-control pr-3 mt-4" autocomplete="off" onPaste="return false" (keydown)="numericKeyDown($event)"
+          required [class.empty]="ssnValue?.length === 0" [(ngModel)]="ssnValue" #ssn="ngModel"
+          name="ssn" maxlength="9" inputmode="numeric" [class.nonempty]="ssnValue?.length > 0" pattern="[0-9]{9,9}" />
+        <label class="form-label" for="ssn">Social Security Number</label>
+        <div class="form-field-error" *ngIf="ssn.invalid && ssn.dirty">
+          Please enter valid SSN
+        </div>
+      </div>
+    </div>
+    <div class="col col-sm-6">
+      <button class="btn btn-primary" type="button" [disabled]="ssn.invalid" (click)="submitSSN(ssnValue)">Proceed</button>
+    </div>
+  </div>
+</div>

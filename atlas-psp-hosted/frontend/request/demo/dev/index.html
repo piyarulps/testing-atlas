@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Paysafe Request Demo</title>
+    <script type="text/javascript" src="../../v1/latest/paysafe.request.min.js"></script>
+    <script type="text/javascript" src="demo.js"></script>
+    <style>
+      body {
+        background-color: silver;
+      }
+    </style>
+</head>
+<body>
+    <select id="buttonColorChoice">
+      <option value="black">black</option>
+      <option value="white">white</option>
+      <option value="white-outline">white-outline</option>
+    </select>
+    <select id="buttonTypeChoice">
+      <option value="pay">pay</option>
+      <option value="buy">buy</option>
+      <option value="donate">donate</option>
+    </select>
+    <select id="apiKeyChoice">
+        <option value="dev">API Key DEV</option>
+        <option value="qa" selected="selected">API Key QA</option>
+        <option value="test">API Key TEST</option>
+        <option value="prod">API Key PROD</option>
+    </select>
+    <p>Supported networks:</p>
+    <input id="amex" type="checkbox"> Amex<br>
+    <input id="visa" type="checkbox"> Visa<br>
+    <input id="mastercard" type="checkbox"> MasterCard<br>
+    <input id="discover" type="checkbox"> Discover<br>
+    <input id="interac" type="checkbox"> Interac<br>
+    <p>This is an example usage of the Paysafe Request SDK</p>
+    <div><button type="button" onclick="callPaysafeRequest()">CREATE</button></div>
+    <div id="applepay-button"></div>
+    <div id="result-error"></div>
+</body>
+</html>

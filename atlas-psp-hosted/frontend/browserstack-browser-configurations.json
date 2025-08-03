@@ -1,0 +1,178 @@
+{
+  "browserStackCredentials": {
+    "username": "atlasteam4",
+    "accessKey": "Bz4xs9uq2xZxbRkqHkZx"
+  },
+  "commonCapabilities": {
+    "base": "BrowserStack",
+    "browserstack.local": true,
+    "browserstack.console":"verbose",
+    "browserstack.debug" : true,
+    "browserstack.networkLogs": true,
+    "browserstack.acceptInsecureCerts": true
+  },
+  "customLaunchers": {
+    "bs_latest_chrome_windows_10": {
+      "browser": "chrome",
+      "os": "Windows",
+      "os_version": "10"
+    },
+    "bs_latest_firefox_windows_10": {
+      "browser": "firefox",
+      "os": "Windows",
+      "os_version": "10"
+    },
+    "bs_ie11_windows_10": {
+      "browser": "ie",
+      "browser_version": "11.0",
+      "os": "Windows",
+      "os_version": "10"
+    },
+    "bs_latest_edge_windows_10": {
+      "browser": "edge",
+      "os": "Windows",
+      "os_version": "10"
+    },
+    "bs_safari_9_1_OS_X_el_capitan": {
+      "browser": "safari",
+      "browser_version": "9.1",
+      "os": "OS X",
+      "os_version": "El Capitan"
+    },
+    "bs_safari_10_1_OS_X_sierra": {
+      "browser": "safari",
+      "browser_version": "10.1",
+      "os": "OS X",
+      "os_version": "Sierra"
+    },
+    "bs_safari_10_ios": {
+      "browser": "iphone",
+      "os": "ios",
+      "os_version": "10.0",
+      "device": "iPhone 7",
+      "realMobile": true
+    },
+    "bs_chrome_android_4_4_0": {
+      "os": "android",
+      "os_version": "4.4",
+      "device": "Google Nexus 5",
+      "realMobile": true
+    },
+    "bs_chrome_android_8_0": {
+      "os": "android",
+      "os_version": "8.0",
+      "device": "Samsung Galaxy S9",
+      "realMobile": true
+    },
+
+
+    "bs_latest_chrome_windows_8": {
+      "browser": "chrome",
+      "os": "Windows",
+      "os_version": "8"
+    },
+    "bs_latest_chrome_windows_7": {
+      "browser": "chrome",
+      "os": "Windows",
+      "os_version": "7"
+    },
+    "bs_latest_firefox_windows_8": {
+      "browser": "firefox",
+      "os": "Windows",
+      "os_version": "8"
+    },
+    "bs_latest_firefox_windows_7": {
+      "browser": "firefox",
+      "os": "Windows",
+      "os_version": "7"
+    },
+    "bs_ie11_windows_7": {
+      "browser": "ie",
+      "browser_version": "11.0",
+      "os": "Windows",
+      "os_version": "7"
+    },
+    "bs_ie11_windows_8": {
+      "browser": "ie",
+      "browser_version": "11.0",
+      "os": "Windows",
+      "os_version": "8.1"
+    },
+    "bs_latest_safari_windows_10": {
+      "browser": "safari",
+      "os": "Windows",
+      "os_version": "10"
+    },
+    "bs_latest_safari_windows_8": {
+      "browser": "safari",
+      "os": "Windows",
+      "os_version": "8"
+    },
+    "bs_latest_safari_windows_7": {
+      "browser": "safari",
+      "os": "Windows",
+      "os_version": "7"
+    },
+    "bs_safari_11_ios": {
+      "browser": "iphone",
+      "os": "ios",
+      "os_version": "11.4",
+      "device": "iPhone 6S",
+      "realMobile": true
+    },
+    "bs_safari_8_9_OS_X_yosemite": {
+      "browser": "safari",
+      "browser_version": "8.0",
+      "os": "OS X",
+      "os_version": "Yosemite"
+    },
+    "bs_safari_7_1_OS_X_mavericks": {
+      "browser": "safari",
+      "browser_version": "7.1",
+      "os": "OS X",
+      "os_version": "Mavericks"
+    },
+    "bs_safari_6_2_OS_X_mountain_lion": {
+      "browser": "safari",
+      "browser_version": "6.2",
+      "os": "OS X",
+      "os_version": "Mountain Lion"
+    }
+  },
+  "BambooBrowsersArray": [
+    "bs_latest_chrome_windows_10",
+    "bs_latest_firefox_windows_10",
+    "bs_ie11_windows_10",
+    "bs_latest_edge_windows_10",
+    "bs_safari_9_1_OS_X_el_capitan",
+    "bs_safari_10_1_OS_X_sierra",
+    "bs_chrome_android_4_4_0",
+    "bs_chrome_android_8_0",
+    "bs_safari_11_ios",
+    "bs_safari_10_ios"
+  ],
+  "CheckoutBambooBrowsersArray": [
+    "bs_latest_chrome_windows_10",
+    "bs_latest_firefox_windows_10",
+    "bs_ie11_windows_10",
+    "bs_latest_edge_windows_10",
+    "bs_safari_9_1_OS_X_el_capitan",
+    "bs_safari_10_1_OS_X_sierra",
+    "bs_chrome_android_4_4_0",
+    "bs_chrome_android_8_0"
+  ],
+  "LocalBrowsers": [
+    "Chrome",
+    "Edge",
+    "Firefox",
+    "IE",
+    "bs_safari_9_1_OS_X_el_capitan",
+    "bs_safari_10_1_OS_X_sierra"
+  ],
+  "RequestSDKBrowsersArray": [
+    "bs_latest_chrome_windows_10",
+    "bs_latest_firefox_windows_10",
+    "bs_latest_edge_windows_10",
+    "bs_safari_10_1_OS_X_sierra"
+  ]
+}

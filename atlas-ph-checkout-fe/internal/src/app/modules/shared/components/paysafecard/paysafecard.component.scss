@@ -1,0 +1,156 @@
+@import '../../../../../styles/app/desktop/helpers/variables';
+@import '../../../../../styles/app/commons/common-styles';
+
+.app-paysafecard {
+  border: 1px solid var(--borderColor);
+  border-radius: 2px;
+  margin: 0 1px;
+  min-height: 400px;
+  padding: 40px 32px 0 32px;
+
+  h3.promotion-text {
+    color: var(--colorSecondary);
+    font-size: 1.5rem;
+    line-height: 1.33;
+    font-weight: 300;
+    margin-bottom: 1rem;
+    @extend .animation;
+  }
+
+  ul.payment-steps {
+    padding: 0;
+    margin: 1rem 0 1.5rem 0;
+    li {
+      display: inline-block;
+      list-style: none;
+      width: calc(33% - 2px);
+      vertical-align: top;
+      padding: 62px 15px 0 25px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--colorSecondary);
+      line-height: 1.33;
+      text-align: center;
+      @extend .animation;
+      height: 80px;
+      &:nth-child(1) {
+        background-image: var(
+          --paysafeCardPaymentStep1
+        ); //url(../../../../../assets/images/illustration-icons/pcard-1.svg);
+        background-size: 80px 54px;
+        background-position: 50% 0%;
+        background-repeat: no-repeat;
+        animation-delay: 400ms;
+      }
+      &:nth-child(2) {
+        background-image: var(
+          --paysafeCardPaymentStep2
+        ); //url(../../../../../assets/images/illustration-icons/pcard-2.svg);
+        background-size: 80px 54px;
+        background-position: 50% 0%;
+        background-repeat: no-repeat;
+        animation-delay: calc(400ms * 2);
+      }
+      &:nth-child(3) {
+        background-image: var(
+          --paysafeCardPaymentStep3
+        ); //url(../../../../../assets/images/illustration-icons/pcard-3.svg);
+        background-size: 80px 54px;
+        background-position: 50% 0%;
+        background-repeat: no-repeat;
+        animation-delay: calc(400ms * 3);
+      }
+    }
+  }
+
+  .message-container {
+    color: var(--colorSecondary);
+    font-size: 0.75rem;
+    background-color: var(--paysafeCardMsgContainerColor);
+    border-radius: 0.5rem;
+    border: 1px solid var(--contentBorder);
+    padding: 0.75rem 1rem 0.75rem 50px;
+    line-height: 1.33;
+    background-image: var(
+      --paysafeCardStoreIcon
+    ); // url('../../../../../assets/images/illustration-icons/paysafe-cash-icon.svg');
+    background-size: 24px 26px;
+    background-position: 16px 50%;
+    background-repeat: no-repeat;
+    display: inline-block;
+    p {
+      margin: 0;
+      color: var(--colorSecondary);
+    }
+    @extend .animation;
+    animation-delay: calc(100ms);
+  }
+
+  .extra-text {
+    @extend .animation;
+    animation-delay: calc((400ms * 3) + 100ms);
+    font-size: 0.75rem;
+    margin-bottom: 0;
+  }
+
+  .grey-text {
+    color: var(--grayText);
+    padding: 0;
+    margin: 20px 18px 20px 18px;
+    font-size: 0.75rem;
+    line-height: 1.33;
+    @extend .animation;
+    animation-delay: calc((400ms * 3) + 100ms);
+  }
+  .mb20 {
+    margin-bottom: 20px;
+  }
+  .btn-primary {
+    background-color: var(--paysafeCardPrimaryColor);
+    &:hover,
+    &:active,
+    &:focus {
+      background-color: var(--paysafeCardPrimaryColor) !important;
+      border-color: var(--paysafeCardPrimaryColor) !important;
+    }
+    @extend .animation;
+    animation-delay: calc((400ms * 3) + 100ms);
+  }
+  &.mobile {
+    padding: 20px;
+    min-height: auto;
+    .grey-text {
+      padding-left: 0;
+      padding-right: 0;
+    }
+  }
+}
+
+//IE - 10 & 11 Specific Styles
+@media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
+  .app-paysafecard {
+    border: 1px solid #d8d8d8;
+    .message-container {
+      color: #2d2341;
+      background-color: #e3edf6;
+      p {
+        color: #2d2341;
+      }
+    }
+    .btn-primary {
+      background-color: #538dc9;
+      &:hover,
+      &:active,
+      &:focus {
+        background-color: #538dc9 !important;
+        border-color: #538dc9 !important;
+      }
+    }
+    .grey-text {
+      color: #727272;
+    }
+    h3.promotion-text {
+      color: #2d2341;
+    }
+  }
+}

@@ -1,0 +1,183 @@
+@import '../../../../../styles/app/desktop/helpers/variables';
+
+.app-direct-debit-new-account {
+  border-top: 1px solid var(--borderColor);
+  padding: 20px 15px 15px 15px;
+  box-shadow: var(--boxShadow);
+  hr {
+    margin: 15px 0;
+    border-top: 1px solid var(--borderColor);
+  }
+  input,
+  select {
+    background-color: color('shades', 'transparent');
+  }
+  a {
+    vertical-align: top;
+  }
+  .mt-n {
+    margin-top: -1rem;
+  }
+  .mb-15 {
+    margin-bottom: 15px;
+  }
+  ::ng-deep .checkout-app-address-container {
+    background-color: var(--cardSelectedBackgroundColor);
+    width: 100%;
+    padding: 0;
+  }
+  .card-icon {
+    position: absolute;
+    right: 0;
+    top: 0;
+    transition: 333ms all ease-in-out;
+    visibility: visible;
+  }
+  .checkbox {
+    label {
+      font-size: 0.875rem;
+      color: color('grey', 'lighten-2');
+    }
+  }
+  &.mobile {
+    border: 0 solid var(--borderColor) !important;
+    padding: 0;
+    border-radius: 0;
+    margin-bottom: 15px;
+    box-shadow: 0 0 0;
+    .card-details {
+      background-color: transparent;
+      padding: 10px 0 15px 0;
+      border-radius: 5px;
+    }
+    background-color: color('shades', 'transparent');
+    .mobile-btn {
+      text-align: center !important;
+      margin-top: 1rem;
+      margin-bottom: 1rem;
+      i {
+        color: #fff;
+      }
+    }
+    hr {
+      border-top: none !important;
+    }
+  }
+}
+.float-year-error {
+  margin-left: 100px;
+}
+
+.highlight-label {
+  color: var(--colorPrimary);
+}
+
+//IE - 10 & 11 Specific Styles
+@media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
+  .app-direct-debit-new-account {
+    border-top: 0 solid #d8d8d8;
+    hr {
+      border-top: 1px solid #d8d8d8;
+    }
+    ::ng-deep .checkout-app-address-container {
+      background-color: #fff;
+    }
+  }
+}
+
+.info-icon {
+  position: absolute;
+  top: 8px;
+  right: 0;
+  &:hover {
+    color: var(--colorPrimary);
+  }
+}
+
+.info-tooltip {
+  position: absolute;
+  width: 260px;
+  height: 168px;
+  padding: 10px;
+  box-shadow: 0 2px 20px 3px #e0e0e0;
+  border-radius: 4px;
+  background-color: var(--helpTooltipBgColor);
+  z-index: 1;
+  transition: all 333ms ease-in-out;
+  &.show-help {
+    visibility: visible;
+  }
+  &.hide-help {
+    visibility: hidden;
+  }
+  .tooltip-inner {
+    max-width: 260px;
+    width: 240px;
+    height: 148px;
+    border-radius: 4px;
+    text-align: center;
+    background-color: var(--helpTooltipBgColor);
+    border-radius: 0.25rem;
+    &::before {
+      position: absolute;
+      width: 0;
+      height: 0;
+      border-color: transparent;
+      border-style: solid;
+      content: '';
+    }
+    &.routing {
+      background-image: url('../../../../../assets/images/tooltips/default-theme/routing-no.svg');
+      background-repeat: no-repeat;
+    }
+    &.institution {
+      background-image: url('../../../../../assets/images/tooltips/default-theme/institution-id.svg');
+      background-repeat: no-repeat;
+    }
+    &.transit {
+      background-image: url('../../../../../assets/images/tooltips/default-theme/transit-no.svg');
+      background-repeat: no-repeat;
+    }
+  }
+  &.bottom-left {
+    top: 33px;
+    right: 0;
+    .tooltip-inner {
+      &::before {
+        top: -7px;
+        right: 2px;
+        border-width: 0px 7px 7px;
+        border-bottom-color: var(--helpTooltipBgColor);
+      }
+    }
+  }
+  &.bottom-right {
+    top: 33px;
+    left: calc(100% - 100px);
+    .tooltip-inner {
+      &::before {
+        top: -7px;
+        left: 84px;
+        border-width: 0px 7px 7px;
+        border-bottom-color: var(--helpTooltipBgColor);
+      }
+    }
+  }
+  &.dark {
+    box-shadow: 0 2px 20px 3px rgba(0, 0, 0, 0.49);
+    .tooltip-inner {
+      &.routing {
+        background-image: url('../../../../../assets/images/tooltips/dark-theme/routing-no.svg');
+        background-repeat: no-repeat;
+      }
+      &.institution {
+        background-image: url('../../../../../assets/images/tooltips/dark-theme/institution-id.svg');
+        background-repeat: no-repeat;
+      }
+      &.transit {
+        background-image: url('../../../../../assets/images/tooltips/dark-theme/transit-no.svg');
+        background-repeat: no-repeat;
+      }
+    }
+  }
+}

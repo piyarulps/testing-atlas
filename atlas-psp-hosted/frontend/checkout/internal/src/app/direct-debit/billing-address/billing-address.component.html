@@ -1,0 +1,67 @@
+<div id="billing-address-form" class="modal-form">
+    <form novalidate autocomplete="off" autocapitalize="off">
+        <div class="info-title">
+            <p>{{setupConfigProvider.translation.directDebitBillingAddress}}</p>
+        </div>
+        <div class="form-input-container"
+             tabindex="4"
+             [attr.aria-label]="setupConfigProvider.translation.billingAddressCountryPlaceHolder + ':' + COUNTRY_MAPPING[billingAddress.country]">
+            <input id="country" spellcheck="false" class="ng-valid"
+                   [value]="COUNTRY_MAPPING[billingAddress.country]"
+                   name="country"
+                   disabled/>
+            <label for="country" class="form-input-label noselect"
+               [innerText]="setupConfigProvider.translation.billingAddressCountryPlaceHolder"></label>
+            <p class="form-input-error" [innerText]="setupConfigProvider.translation.invalidField"></p>
+        </div>
+        <div class="form-input-container">
+            <input checkout-input-validation id="street" spellcheck="false"
+                   [value]="initialBillingAddress.street" (input)="billingAddress.street = $event.target.value"
+                   [ngClass]="{'empty': !billingAddress.street}"
+                   maxlength="50"
+                   minlength="1"
+                   [readonly]="modalStateService.isRouterAnimationActive"
+                   [tabindex]="modalStateService.isRouterAnimationActive ? -1 : 5"
+                   name="street"
+                   autocorrect="off"
+                   [attr.aria-label]="setupConfigProvider.translation.billingAddressStreetPlaceHolder"/>
+            <label for="street" class="form-input-label"
+               [innerText]="setupConfigProvider.translation.billingAddressStreetPlaceHolder"></label>
+            <p class="form-input-error" [innerText]="setupConfigProvider.translation.invalidField"></p>
+        </div>
+        <span class="form-input-container">
+            <input checkout-input-validation id="city" spellcheck="false"
+                   [value]="initialBillingAddress.city" (input)="billingAddress.city = $event.target.value"
+                   [ngClass]="{'empty': !billingAddress.city}"
+                   maxlength="40"
+                   minlength="1"
+                   [readonly]="modalStateService.isRouterAnimationActive"
+                   [tabindex]="modalStateService.isRouterAnimationActive ? -1 : 6"
+                   name="city"
+                   autocorrect="off"
+                   [attr.aria-label]="setupConfigProvider.translation.billingAddressCityPlaceHolder"/>
+            <label for="city" class="form-input-label"
+               [innerText]="setupConfigProvider.translation.billingAddressCityPlaceHolder"></label>
+            <p class="form-input-error" [innerText]="setupConfigProvider.translation.invalidField"></p>
+        </span>
+        <span class="form-input-container">
+            <input checkout-input-validation id="zip" spellcheck="false"
+                   [value]="initialBillingAddress.zip" (input)="billingAddress.zip = $event.target.value"
+                   [ngClass]="{'empty': !billingAddress.zip}"
+                   [readonly]="modalStateService.isRouterAnimationActive"
+                   [tabindex]="modalStateService.isRouterAnimationActive ? -1 : 7"
+                   maxlength="10"
+                   minlength="1"
+                   name="zip"
+                   autocorrect="off"
+                   [attr.aria-label]="setupConfigProvider.translation.billingAddressZipPlaceHolder"/>
+            <label for="zip" class="form-input-label"
+               [innerText]="setupConfigProvider.translation.billingAddressZipPlaceHolder"></label>
+            <p class="form-input-error" [innerText]="setupConfigProvider.translation.invalidField"></p>
+        </span>
+    </form>
+    <checkout-button-area 
+        [paymentButtonLabel]="setupConfigProvider.translation.buttonNext"
+        buttonId="payment-button">
+    </checkout-button-area>
+</div>

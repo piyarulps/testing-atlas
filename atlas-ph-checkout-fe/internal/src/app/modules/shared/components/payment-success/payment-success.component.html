@@ -1,0 +1,10 @@
+<div class="app-payment-success" [class.mobile]="isMobileLayout">
+  <i class="close-button psi psi-times-v1 psi-hover" (click)="close()" alt="close button" ></i>
+  <i class="psi psi-check-circle-v1 mt-5 icon"></i>
+  <h2 class="msg-type mt-3">{{ (isPayout ? 'MESSAGES.WITHDRAW_SUCCESSFUL' : 'MESSAGES.PAYMENT_SUCCESSFUL') | translate }}</h2>
+  <p> {{ (isPayout ? 'MESSAGES.WITHDRAW_SUCCESSFUL_DESCRIPTION' : 'MESSAGES.PAYMENT_SUCCESSFUL_DESCRIPTION') | translate }} </p>
+  <p *ngIf="customMessage">{{customMessage}}</p>
+</div>
+<div class="fixed-footer w-100" *ngIf="isMobileLayout">
+  <app-footer></app-footer>
+</div>

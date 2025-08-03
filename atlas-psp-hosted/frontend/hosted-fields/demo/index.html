@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+  <head>
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="stylesheet" href="static/bootstrap/3.3.7/css/bootstrap.min.css">
+	<link rel="stylesheet" href="static/bootstrap/3.3.7/css/bootstrap-theme.min.css">
+	<link rel="shortcut icon" href="images/favicon.ico" />
+
+	<link rel="stylesheet" href="main.css">
+	<script>
+		function next() {
+			window.location.href = "checkout.html";
+		}
+	</script>
+  </head>
+  <body>
+    <nav class="navbar navbar-inverse navbar-fixed-top opay-navbar-color">
+      <div class="container">
+        <div class="navbar-header">
+          <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+            <span class="sr-only">Toggle navigation</span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+            <span class="icon-bar"></span>
+          </button>
+          <a class="navbar-brand" href="#">OPAY FASHION</a>
+        </div>
+        <div id="navbar" class="navbar-collapse collapse pull-right">
+			<ul class="nav navbar-nav">
+				<li class="active"><a href="#">Products</a></li>
+				<li><a href="#">Lookbooks</a></li>
+				<li><a href="#">About us</a></li>
+				<li><a href="#">Contact us</a></li>				
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container opay-cart-container" role="main">
+		<div class="page-header">
+			<h1>Shopping cart</h1>
+		</div>	
+		<div class="row">
+			<div class="col-md-7">Product</div>
+			<div class="col-md-3">Quantity</div>
+			<div class="col-md-2">Price</div>		
+		</div>	  
+		<div class="row">
+			<div class="col-md-12"><hr/></div>
+		</div>	  
+		<div class="row">
+			<div class="col-md-2"><img src="images/dress.png"></div>
+			<div class="col-md-5">
+				<h2>Summer dress</h2>
+				<div>Color: yellow</div>
+				<div>Size: medium</div>
+			</div>
+			<div class="col-md-3 padded">
+				<div class="well pull-left quantity-box">1</div>
+				<a href="#" class="basket-link">Edit</a><br>
+				<a href="#" class="basket-link">Remove</a><br>
+				<a href="#" class="basket-link">Save for later</a>				
+			</div>
+			<div class="col-md-2 padded">
+				<h3>&pound;40</h3>
+			</div>		
+		</div>	  
+		<div class="row">
+			<div class="col-md-12" style="margin-bottom: 20px"><hr/></div>
+		</div>	  
+		<div class="row">
+			<div class="col-md-5" style="font-size:11px;">
+				Lorem ipsum dolor sit amet, consectetur adipiscing elit. Aenean euismod bibendum laoreet. Proin gravida dolor sit amet lacus accumsan et viverra justo commodo.<br><br>
+				Proin sodales pulvinar tempor. Cum sociis natoque penatibus et magnis dis parturient montes, nascetur ridiculus mus. Nam fermentum<br>
+				<img src="images/norton.png" width="100px">
+			</div>
+			<div class="col-md-2"></div>
+			<div class="col-md-5">
+				<div class="row">
+					<div class="col-md-7">
+						<div><h2>Total:</h2></div>
+					</div>
+					<div class="col-md-5">
+						<h2>&pound;40</h2>
+						inc. VAT
+					</div>
+				</div>
+				<div class="row">
+					<div class="col-md-10" style="padding-top:10px">
+						<div class="main-button" onclick="next()">Proceed to checkout</div>
+					</div>
+				</div>
+			</div>
+		</div>	  
+	</div>
+	
+
+    <footer class="footer opay-footer">
+      <div class="container">
+			<div class="row padded">
+				<div class="col-md-3"><b>Shopping cart</b></div>
+				<div class="col-md-3"><b>About us</b></div>				
+				<div class="col-md-3"><b>My Preferences</b></div>
+				<div class="col-md-3"><b>Connect with us</b></div>
+			</div>
+			<div class="row">
+				<div class="col-md-3">
+					Contact us<br>
+					Shipping information<br>
+					Returns &amp; Exchanges<br>
+					Payment security<br>
+				</div>
+				<div class="col-md-3">
+					The company<br>
+					Careers<br>
+					Advertising<br>
+					Terms &amp; Conditions<br>
+				</div>				
+				<div class="col-md-3">
+					Shipping address<br>
+					Currency<br>
+				</div>				
+				<div class="col-md-3">
+					Twitter<br>
+					Facebook<br>
+					Instagram<br>
+					YouTube<br>
+				</div>				
+			</div>
+      </div>
+    </footer>	
+  </body>
+</html>

@@ -1,0 +1,33 @@
+<div class="app-delete-card" [class.mobile]="isMobileLayout">
+  <div class="msg-container">
+    <div class="row">
+      <div class="col text-center pt-4">
+        <figure>
+          <i class="psi psi-exclamation-circle-md"></i>
+        </figure>
+        <div class="mt-3 title">Delete this Account!</div>
+      </div>
+    </div>
+    <div class="row my-4">
+      <div class="col text-center">
+        <!-- <p>Please complete your payment in Paysafecard website</p> -->
+        <p class="grey-text">{{ 'WARNINGS.ARE_YOU_SURE_YOU_WANT_TO_DELETE_THE_ACCOUNT' | translate }}</p>
+        <div class="my-3">
+          Account Number: **** **** **** {{ accountLastDigits }}
+        </div>
+        <div class="row">
+          <div class="col-sm-12 col-md-6 offset-md-3">
+            <div class="hz-saperator my-3"></div>
+          </div>
+        </div>
+        <!-- <div class="small-saperator"></div> -->
+      </div>
+    </div>
+    <div class="row">
+      <div class="col text-center">
+        <button class="btn btn-secondary" (click)="confirmDelete(false)">Cancel</button>
+        <button class="btn btn-primary ml-3" (click)="confirmDelete(true)">Delete</button>
+      </div>
+    </div>
+  </div>
+</div>

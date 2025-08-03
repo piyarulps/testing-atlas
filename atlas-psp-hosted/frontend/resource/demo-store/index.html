@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="static/bootstrap/3.3.7/css/bootstrap.min.css">
+    <link rel="stylesheet" href="static/bootstrap/3.3.7/css/bootstrap-theme.min.css">
+    <link href="https://fonts.googleapis.com/css?family=Open+Sans:400,400i,600,600i,700,800|Ubuntu:400,500,700" rel="stylesheet">
+    <link rel="shortcut icon" href="images/logo.jpg" />
+    <link rel="stylesheet" href="main.css">
+    <script type="text/javascript">
+        window.paysafeCheckoutPreloadEnvironmentUrl = "https://hosted.paysafe.com/";
+    </script>
+    <script src="https://hosted.paysafe.com/hosted/checkout/v1/latest/paysafe.checkout.min.js"></script>
+    <title>PAYS store</title>
+  </head>
+  <body style="color: #333333;">
+    <nav class="navbar navbar-static-top" style="background-color: white; background-image: none; height: 120px; margin-bottom: 0px;">
+      <div class="container">
+        <div class="row">
+          <div class="navbar-header">
+            <button type="button" class="navbar-toggle collapsed" data-toggle="collapse" data-target="#navbar" aria-expanded="false" aria-controls="navbar">
+              <span class="sr-only">Toggle navigation</span>
+              <span class="icon-bar"></span>
+              <span class="icon-bar"></span>
+              <span class="icon-bar"></span>
+            </button>
+            <a class="navbar-brand" href="index.html" style="height: auto; padding-top: 22px; padding-bottom: 23px;">
+                <img src="images/logo.png"/>
+            </a>
+          </div>
+          <div id="navbar" class="navbar-collapse collapse" style="padding-top: 35px; max-height: 80%;">
+            <ul class="nav navbar-nav main-nav">
+              <li class="active">FRESH IN</li>
+              <li>LADIES</li>
+              <li>MEN</li>
+              <li>BLOG</li>
+              <li>CONTACT</li>
+            </ul>
+            <ul class="nav navbar-nav pull-right">
+              <li>
+                <img src="images/search.png"/>
+              </li>
+              <li>
+                <img src="images/shopping-cart.png"/>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </nav>
+    <div class="container" style="width: 100%;">
+      <div class="row">
+        <div class="vertical-align" style="padding: 0; min-height: 450px; background: url('images/background/image.jpg') no-repeat center; background-size: cover;">
+            <div class="centered-div" style="display: flex;">
+                <div class="col-md-12 col-sm-12">
+                    <div class="col-md-12 col-sm-12">
+                        <p style="font-size: 48px; font-weight: 500; letter-spacing: 8.6px; text-align: center; color: #ffffff; font-family: 'Ubuntu', sans-serif;">FRESH IN</p>
+                    </div>
+                    <div class="col-md-12 col-sm-12">
+                        <p class="hero">Introducing our new 2017 collection of timepieces that combine modern streamlined design with our exceptional precision craftmanship.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+      </div>
+    </div>
+    <div class="container" style="padding-top: 35px; padding-bottom: 35px; font-size: 1.2em;">
+        <div class="row">
+            <div class="col-md-2 col-sm-4" style="padding-left: 0px;">
+                <div class="pull-left">
+                    <font style="color: #cc9900;">6</font> Watches
+                </div>
+            </div>
+            <div class="col-md-8 col-sm-4"></div>
+            <div class="col-md-2 col-sm-4" style="padding-right: 0px;">
+                <div class="pull-right" style="min-width: 170px;">
+                    <font style="color: #cc9900;">Price:</font> Low to high <img style="margin-left: 12px" src="images/down-arrow.png"/>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="line"/>
+    <div class="container" style="margin-top: 52px;">
+        <div class="row">
+            <div class="col-md-4 col-sm-6 item pull-left">
+                <div class="watch-item">
+                    <div onclick="moveToCheckout('white-java');">
+                        <img src="images/white-java-watch.jpg">
+                        <p class="title">White Java</p>
+                        <p class="description">
+                            Brushed rose gold<br/>
+                            White watch face
+                        </p>
+                        <p class="price">$129</p>
+                    </div>
+                    <div class="buy-now-button" onclick="setupCheckout(12900);">Buy now</div>
+                </div>
+            </div>
+            <div class="col-md-4 col-sm-6 item pull-left">
+                <div class="watch-item">
+                    <div onclick="moveToCheckout('gold-check');">
+                        <img src="images/gold-check.jpg"><br/>
+                        <p class="title">Gold Check</p>
+                        <p class="description">
+                            Brushed gold<br/>
+                            Gold face
+                        </p>
+                        <p class="price">$159</p>
+                    </div>
+                    <div class="buy-now-button" onclick="setupCheckout(15900);">Buy now</div>
+                </div>
+            </div>
+            <div class="col-md-4 col-sm-6 item pull-left">
+                <div class="watch-item" onclick="moveToPaysafeJS('black-mist')">
+                    <img src="images/black-mist.jpg"><br/>
+                    <p class="title">Black Mist</p>
+                    <p class="description">
+                        Brushed black<br/>
+                        Black watch face
+                    </p>
+                    <p class="price">$129</p>
+                    <div class="buy-now-button">Buy now</div>
+                </div>
+            </div>
+            <div class="col-md-4 col-sm-6 item pull-left">
+                <div class="watch-item" onclick="moveToPaysafeJS('silver-cruz')">
+                    <img src="images/silver-cruz.jpg"><br/>
+                    <p class="title">Silver Cruz</p>
+                    <p class="description">
+                        Brushed silver<br/>
+                        White watch face
+                    </p>
+                    <p class="price">$129</p>
+                    <div class="buy-now-button">Buy now</div>
+                </div>
+            </div>
+            <div class="col-md-4 col-sm-6 item pull-left">
+                <div class="watch-item" onclick="moveToPaysafeJS('rose-saphire')">
+                    <img src="images/rose-saphire.jpg"><br/>
+                    <p class="title">Rose Saphire</p>
+                    <p class="description">
+                        Brushed rose gold<br/>
+                        Rose gold watch face
+                    </p>
+                    <p class="price">$179</p>
+                    <div class="buy-now-button">Buy now</div>
+                </div>
+            </div>
+            <div class="col-md-4 col-sm-6 item pull-left">
+                <div class="watch-item" onclick="moveToPaysafeJS('grey-dusk')">
+                    <img src="images/grey-dusk.jpg"><br/>
+                    <p class="title">Grey Dusk</p>
+                    <p class="description">
+                        Brushed silver<br/>
+                        Silver watch face
+                    </p>
+                    <p class="price">$129</p>
+                    <div class="buy-now-button">Buy now</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="container footer">
+        <div class="row">
+            <div class="col-md-5 col-sm-4">
+                <p class="title">OUR COMPANY</p>
+                <p class="content">Buying online has never been easier or more secure with PAYS Store. Our beautifully designed checkout enables consumers from around the world to purchase online in their own currency by using a variety of global payment methods, providing them with a world-class secure online experience.</p>
+            </div>
+            <div class="col-md-4 col-sm-4">
+                <p class="title">CUSTOMER SERVICE</p>
+                <div class="col-md-6 col-sm-6 customer-service">
+                    <p>Help</p>
+                    <p>Warranty</p>
+                    <p>Terms</p>
+                </div>
+                <div class="col-md-6 col-sm-6 customer-service">
+                    <p>My Account</p>
+                    <p>Returns</p>
+                    <p>Gift voucher</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-4">
+                <p class="title">CONTACT</p>
+                <p>
+                    <span class="gold contact bold">T:</span>
+                    <a href="tel:1-866-826-8003" class="contact gray">1-866-826-8003</a>
+                </p>
+                <p>
+                    <span class="gold bold contact">E:</span>
+                    <a href="mailto:sales@paysafe.com" class="bold contact gray">sales@paysafe.com</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="line" style="margin-top: 83px;"/>
+        <div class="container" style="padding: 20px 0 20px 0">
+            <div class="pull-left" style="font-size: 16px; line-height: 1.75; text-align: left; color: #919292;">&copy;PAYS store 2017</div>
+            <div class="pull-right social">
+                <img src="images/facebook.png"/>
+                <a href="https://twitter.com/paysafegroup">
+                    <img src="images/twitter.png"></img>
+                </a>
+                <img src="images/instagram.png"/>
+            </div>
+        </div>
+    </footer>
+    
+    <script type="text/javascript">
+        var options = {
+          amount: 159,
+          currency: "USD",
+          imageUrl: "https://hosted.paysafe.com/hosted/resource/demo-store/images/logo.png",
+          companyName: "PAYS store",
+          holderName: "Thomas Jenkins",
+          environment: "TEST",
+          orderDetails: "Gold check watch",
+          accounts: {
+            CC: 1001076770
+          },
+          locale: "en_US",
+          buttonColor: "#c29c6d"
+        }
+
+        var apiKey = "T1QtNjc0NDA6Qi1xYTItMC01ODRlZGJlNy0wLTMwMmMwMjE0NzYwMzlkZjViZmVhNTEwOTgxMzI0MjYxM2U2MzVlMDI4YjQwMGYxYTAyMTQ0NDcyZTJmMWNlZGM1NWVmNTlhODM3YjQ3YjU1NjhjMTljODllNTZh";
+
+        function setupCheckout(price) {
+            options.amount = price;
+            paysafe.checkout.setup(apiKey, options, function(instance, error, result) {
+                console.log(result);
+                instance.showSuccessScreen("Thank you for your order! You will receive an email confirmation shortly.");
+                // window.location.href = "success.html";
+            })
+        }
+
+        function moveToCheckout(type) {
+            window.location.href = "checkout-" + type + ".html";
+        }
+
+        function moveToPaysafeJS(type) {
+            window.location.href = "paysafejs-" + type + ".html";
+        }
+
+        function noClickDelay(el) {
+            this.element = el;
+            if( window.Touch ) this.element.addEventListener('touchstart', this, false);
+        }
+
+        noClickDelay.prototype = {
+            handleEvent: function(e) {
+                switch(e.type) {
+                    case 'touchstart': this.onTouchStart(e); break;
+                    case 'touchmove': this.onTouchMove(e); break;
+                    case 'touchend': this.onTouchEnd(e); break;
+                }
+            },
+
+            onTouchStart: function(e) {
+                e.preventDefault();
+                this.moved = false;
+
+                this.element.addEventListener('touchmove', this, false);
+                this.element.addEventListener('touchend', this, false);
+            },
+
+            onTouchMove: function(e) {
+                this.moved = true;
+            },
+
+            onTouchEnd: function(e) {
+                this.element.removeEventListener('touchmove', this, false);
+                this.element.removeEventListener('touchend', this, false);
+
+                if( !this.moved ) {
+                    var theEvent = document.createEvent('MouseEvents');
+                    theEvent.initEvent('click', true, true);
+                    this.element.dispatchEvent(theEvent);
+                }
+            }
+        };
+
+        var watches = document.getElementsByClassName("watch-item");
+        for(var idx = 0; idx < watches.length; idx++) {
+            noClickDelay(watches[idx]);
+        }
+    </script>
+  </body>
+</html>

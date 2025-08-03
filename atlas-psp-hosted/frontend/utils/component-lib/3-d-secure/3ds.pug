@@ -1,0 +1,21 @@
+doctype html
+html
+  head
+    meta(name="paRes", content="${paRes}")
+    style.
+        p {
+            font-family: "Avant Garde", Avantgarde, "Century Gothic", CenturyGothic, AppleGothic, sans-serif;
+            font-size: 20px;
+        }
+        #spinner {
+          width: 200px;
+          height: 200px
+        }
+  body
+    div(align="center")
+      p.
+        Processing 3-D secure authentication
+      img(id="spinner")
+
+  each jsFile in htmlWebpackPlugin.files.js
+    script(type="text/javascript") !{compilation.assets[jsFile.substr(htmlWebpackPlugin.files.publicPath.length)].source()}

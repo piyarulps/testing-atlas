@@ -1,0 +1,88 @@
+# atlas-psp-hosted
+version: "3.3"
+ 
+services:
+  oneplatform-cloud-discovery:
+    image: docker.artifactory.repo.atlas.com/oneplatform-cloud-discovery:latest
+    ports:
+      - 8761
+    deploy:
+      replicas: 1
+    networks:
+      - oneplatform
+
+  oneplatform-cloud-config:
+    image: docker.artifactory.repo.atlas.com/oneplatform-cloud-config:latest
+    ports:
+      - 8762
+    deploy:
+      replicas: 1
+    environment:
+      # Eureka settings
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://oneplatform-cloud-discovery:8761/eureka
+      - EUREKA_INSTANCE_HOSTNAME=oneplatform-cloud-config
+      ######
+      - SPRING_APPLICATION_NAME=oneplatform-cloud-config
+      - SPRING_CLOUD_CONFIG_SERVER_GIT_BASEDIR=/work/oneplatform-properties
+      - SPRING_CLOUD_CONFIG_SERVER_GIT_URI=https://bitbucket.repo.atlas.com/scm/op/oneplatform-properties.git
+      - SPRING_CLOUD_CONFIG_SERVER_GIT_USERNAME=development-cloud-config
+      - SPRING_CLOUD_CONFIG_SERVER_GIT_PASSWORD=ReadProp1
+      - SPRING_CLOUD_CONFIG_SERVER_GIT_SEARCHPATHS=common, local, development
+    networks:
+      - oneplatform
+
+  atlas-psp-hosted:
+    image: docker.artifactory.repo.atlas.com/atlas-psp-hosted:TAG_TO_CHANGE
+    ports:
+      - 8056
+    environment:
+      # Eureka settings
+      - EUREKA_CLIENT_SERVICEURL_DEFAULTZONE=http://oneplatform-cloud-discovery:8761/eureka
+      - EUREKA_INSTANCE_HOSTNAME=atlas-psp-hosted
+      - SPRING_CLOUD_CONFIG_DISCOVERY_SERVICEID=oneplatform-cloud-config
+      # Database configuration
+      - SPRING_DATASOURCE_URL=jdbc:oracle:thin:@atlas-psp-hosted-db:1521:xe
+      - SPRING_DATASOURCE_USERNAME=system
+      - SPRING_DATASOURCE_PASSWORD=oracle
+    deploy:
+      replicas: 1
+      labels:
+        - com.df.notify=true
+        - com.df.distribute=true
+        # URI on the proxy
+        - com.df.servicePath=/URI_TO_CHANGE
+        # URI that will be replaced
+        - com.df.reqPathSearch=/URI_TO_CHANGE
+        # The proxy will replace matching parts of requests paths in com.df.reqPathSearch with the value of com.df.reqPathReplace or with an empty string if it's not present.
+        # - com.df.reqPathReplace
+        - com.df.port=8056
+    dns:
+      - 10.32.46.6
+      - 10.32.46.7
+    dns_search:
+      - repo.skrill.net
+    networks:
+      - proxy
+      - oneplatform
+      - db
+
+  atlas-psp-hosted-db:
+  # https://hub.docker.com/r/wnameless/oracle-xe-11g/
+  # sid: xe
+  # username: system
+  # password: oracle
+    image: wnameless/oracle-xe-11g
+    ports:
+      - 1521
+    deploy:
+      replicas: 1
+      replicas: 1
+    networks:
+      - db
+
+networks:
+  proxy:
+    external: true
+  db:
+  oneplatform:
+  

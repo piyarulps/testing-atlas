@@ -1,0 +1,197 @@
+@import '../../../../../styles/app/desktop/helpers/variables';
+
+.app-sightline {
+  margin: 0;
+  min-height: 280px;
+  margin: 0px;
+  position: relative;
+  display: block;
+  &.in-mobile-view {
+    margin: 0 0 15px 0;
+  }
+}
+
+.message-container {
+  color: color('navy', 'base');
+  font-size: 0.875rem;
+  background-color: #fff8e5;
+  border: 1px solid #febd00;
+  border-radius: 2px;
+  padding: 10px 10px 10px 57px;
+  margin-bottom: 15px;
+  line-height: 1.25;
+  position: relative;
+  p {
+    margin: 0;
+    line-height: 1.3;
+    span {
+      font-weight: 600;
+    }
+  }
+  &:before {
+    content: '\e012';
+    font-family: 'paysafe-icons';
+    font-size: 1.5rem;
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    transform: translateY(-50%);
+    color: #febd00;
+  }
+}
+
+iframe {
+  height: 500px;
+  width: 100%;
+  background: var(--rhsBackgroundColor);
+  min-height: 280px;
+
+  &.fullscreen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 600px;
+    z-index: 10;
+    animation: opacity-slider-in;
+    animation-duration: 0.3s;
+  }
+
+  &.noscreen {
+    animation: fadeOut;
+    animation-duration: 0.3s;
+  }
+}
+
+iframe.mobile {
+  background: transparent;
+  min-height: initial;
+}
+
+iframe.fullscreen.mobile {
+  bottom: 0;
+  top: initial;
+}
+
+@media (min-width: 768px) {
+  iframe.fullscreen {
+    animation: fadeOut;
+    animation-duration: 1s;
+    background: var(--rhsBackgroundColor);
+  }
+
+  iframe.noscreen {
+    animation: fadeIn;
+    animation-duration: 2s;
+  }
+
+  .backdrop {
+    background: var(--rhsBackgroundColor);
+    animation: fadeOut;
+    animation-duration: 0.5s;
+    ~ iframe.fullscreen {
+      animation: fadeOut;
+      animation-duration: 2s;
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  .backdrop ~ iframe {
+    height: 100% !important;
+    transition: height 0.3s ease;
+  }
+}
+
+.app-section-loader {
+  position: relative;
+  margin-top: 15%;
+  left: 0%;
+  z-index: 999;
+}
+
+.in-mobile-view {
+  .app-section-loader {
+    position: absolute !important;
+    top: 50% !important;
+    left: 50% !important;
+    transform: translate(-50%, -50%);
+    margin-top: 0 !important;
+    z-index: 0;
+  }
+}
+
+//IE - 11
+@media screen and (-ms-high-contrast: active), (-ms-high-contrast: none) {
+  iframe {
+    &.fullscreen {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 660px;
+      height: 600px !important;
+    }
+  }
+
+  .backdrop {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 660px;
+    height: 600px !important;
+  }
+
+  ::ng-deep app-section-loader .section-loader {
+    z-index: -1;
+  }
+}
+
+@media screen and (min-device-width: 481px) and (max-device-width: 850px) and (orientation: landscape) {
+  .backdrop {
+    background: rgba(0, 0, 0, 0.5);
+    animation: none;
+    ~ iframe {
+      height: 100% !important;
+      &.fullscreen {
+        animation: opacity-slider-in;
+        background: rgba(0, 0, 0, 0.5);
+      }
+    }
+  }
+}
+
+//IE - 10 & 11 Specific Styles
+@media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
+  iframe {
+    background: #fff !important;
+  }
+
+  .app-section-loader {
+    position: fixed;
+    top: 37%;
+    left: 54%;
+    z-index: 999;
+  }
+
+  iframe.fullscreen {
+    animation: none;
+    animation-duration: 0s;
+    background: #fff;
+  }
+
+  iframe.noscreen {
+    animation: none;
+    animation-duration: 0s;
+  }
+
+  .backdrop {
+    background: #fff;
+    animation: none;
+    animation-duration: 0s;
+    ~ iframe.fullscreen {
+      animation: none;
+      animation-duration: 0s;
+    }
+  }
+}

@@ -1,0 +1,482 @@
+{
+    "createInvalidCallbackError": {
+      "code": "9001",
+      "name": "createInvalidCallbackError",
+      "message": "Callback should be function."
+    },
+    "createInvalidNumberOfArgumentsError": {
+      "code": "9002",
+      "name": "createInvalidNumberOfArgumentsError",
+      "message": "Invalid number of arguments."
+    },
+    "createInvalidApiKeyError": {
+      "code": "9003",
+      "name": "createInvalidApiKeyError",
+      "message": "Invalid apiKey parameter."
+    },
+    "createUnhandledErrorError": {
+      "code": "9004",
+      "name": "createUnhandledErrorError",
+      "message": "Unhandled error occurred."
+    },
+    "createAccountConfigurationError": {
+      "code": "9005",
+      "name": "createAccountConfigurationError",
+      "message": "Account not configured correctly."
+    },
+    "createInvalidOptionsArgumentError": {
+      "code": "9006",
+      "name": "createInvalidOptionsArgumentError",
+      "message": "Invalid options argument."
+    },
+    "createInvalidEnvironmentOptionsError": {
+      "code": "9007",
+      "name": "createInvalidEnvironmentOptionsError",
+      "message": "Environment options is not a string neither an object."
+    },
+    "createEnvironmentDoesntMatchError": {
+      "code": "9008",
+      "name": "createEnvironmentDoesntMatchError",
+      "message": "Environment doesn't match any of the predefined values (possible: TEST, LIVE; actual: msgparam1)."
+    },
+    "createEnvironmentUrlShouldNotBeEmptyStringError": {
+      "code": "9009",
+      "name": "createEnvironmentUrlShouldNotBeEmptyStringError",
+      "message": "Environment url should be non empty string."
+    },
+    "createEnvironmentAssetsUrlShouldNotBeEmptyStringError": {
+      "code": "9010",
+      "name": "createEnvironmentAssetsUrlShouldNotBeEmptyStringError",
+      "message": "Environment assetsUrl should be non empty string."
+    },
+    "createInvalidBillingAddressCountryError": {
+      "code": "9012",
+      "name": "createInvalidBillingAddressCountryError",
+      "message": "BillingAddress country should be valid country code."
+    },
+    "createInvalidBillingAddressZipError": {
+      "code": "9013",
+      "name": "createInvalidBillingAddressZipError",
+      "message": "BillingAddress zip should be valid zip code."
+    },
+    "createInvalidBillingAddressStateError": {
+      "code": "9014",
+      "name": "createInvalidBillingAddressStateError",
+      "message": "BillingAddress state should be valid state."
+    },
+    "createInvalidBillingAddressCityError": {
+      "code": "9015",
+      "name": "createInvalidBillingAddressCityError",
+      "message": "BillingAddress city should be valid city."
+    },
+    "createInvalidBillingAddressNickNameError": {
+      "code": "9016",
+      "name": "createInvalidBillingAddressNickNameError",
+      "message": "BillingAddress nickName should be valid nickName."
+    },
+    "createInvalidBillingAddressStreetError": {
+      "code": "9017",
+      "name": "createInvalidBillingAddressStreetError",
+      "message": "BillingAddress street should be valid street."
+    },
+    "createInvalidBillingAddressStreet2Error": {
+      "code": "9018",
+      "name": "createInvalidBillingAddressStreet2Error",
+      "message": "BillingAddress street2 should be valid street."
+    },
+    "createInvalidBillingAddress": {
+      "code": "9019",
+      "name": "createInvalidBillingAddress",
+      "message": "BillingAddress should be object."
+    },
+    "createInvalidPayoutType": {
+      "code": "9020",
+      "name": "createInvalidPayoutType",
+      "message": "payout should be a boolean."
+    },
+    "createRequiredPayoutConfigParameter": {
+      "code": "9021",
+      "name": "createRequiredPayoutConfigParameter",
+      "message": "payoutConfig must be provided if payout is passed as true"
+    },
+    "createInvalidPayoutConfigType": {
+      "code": "9022",
+      "name": "createInvalidPayoutConfigType",
+      "message": "payoutConfig should be an object."
+    },
+    "createInvalidMaximumAmountParameter": {
+      "code": "9023",
+      "name": "createInvalidMaximumAmountParameter",
+      "message": "payoutConfig.maximumAmount should be a valid value and it should not be less than msgParam1"
+    },
+    "createInvalidAmountParameter": {
+      "code": "9024",
+      "name": "createInvalidAmountParameter",
+      "message": "amount should be a valid value and it should not be less than msgParam1"
+    },
+    "createInvalidPayoutConfigAmountParameters": {
+      "code": "9025",
+      "name": "createInvalidPayoutConfigAmountParameters",
+      "message": "amount cannot be greater than payoutConfig.maximumAmount"
+    },
+    "createNoResponseFromServerError": {
+      "code": "9026",
+      "name": "createNoResponseFromServerError",
+      "message": "No connection to server."
+    },
+    "createInvalidResponseError": {
+      "code": "9027",
+      "name": "createInvalidResponseError",
+      "message": "Error communicating with server."
+    },
+    "createTokenizeInvalidFieldsError": {
+      "code": "9028",
+      "name": "createTokenizeInvalidFieldsError",
+      "message": "Invalid fields: msgParam1."
+    },
+    "createEventsShouldBeStringError": {
+      "code": "9029",
+      "name": "createEventsShouldBeStringError",
+      "message": "Events should be string."
+    },
+    "createNoContainerElementFoundError": {
+      "code": "9039",
+      "name": "createNoContainerElementFoundError",
+      "message": "No container element was found using msgParam1 selector."
+    },
+    "createMoreThanOneContainerFoundError": {
+      "code": "9040",
+      "name": "createMoreThanOneContainerFoundError",
+      "message": "More than one container element was found using msgParam1 selector."
+    },
+    "createSameContainerFoundForError": {
+      "code": "9041",
+      "name": "createSameContainerFoundForError",
+      "message": "The same container was found for both msgParam1 and msgParam2."
+    },
+    "createMixedExpiryDateConfigurationError": {
+      "code": "9042",
+      "name": "createMixedExpiryDateConfigurationError",
+      "message": "Wrong expiry date field configuration! Either expiryDate or both expiryMonth and expiryYear should be set."
+    },
+    "createInvalidCardNumberSeparatorError": {
+      "code": "9047",
+      "name": "createInvalidCardNumberSeparatorError",
+      "message": "Invalid card number separator."
+    },
+    "createInvalidAmountError": {
+      "code": "9059",
+      "name": "createInvalidAmountError",
+      "message": "Invalid amount parameter."
+    },
+    "createInvalidAmountConfiguration": {
+      "code": "9060",
+      "name": "createInvalidAmountConfiguration",
+      "message": "Cannot have canEditAmount set to false, when no amount is provided."
+    },
+    "createInvalidCurrencyError": {
+      "code": "9061",
+      "name": "createInvalidCurrencyError",
+      "message": "Invalid currency parameter."
+    },
+    "createInvalidDetailsError": {
+      "code": "9062",
+      "name": "createInvalidDetailsError",
+      "message": "Details should be string no longer than 200 characters."
+    },
+    "createInvalidLocaleError": {
+      "code": "9063",
+      "name": "createInvalidLocaleError",
+      "message": "Invalid locale parameter."
+    },
+    "createInvalidImageUrlError": {
+      "code": "9064",
+      "name": "createInvalidImageUrlError",
+      "message": "Invalid imageUrl parameter."
+    },
+    "createInvalidAccountsError": {
+      "code": "9065",
+      "name": "createInvalidAccountsError",
+      "message": "Accounts should be object."
+    },
+    "createInvalidCloseCallbackError": {
+      "code": "9066",
+      "name": "createInvalidCloseCallbackError",
+      "message": "Close callback should be function."
+    },
+    "createInvalidAccountIdError": {
+      "code": "9067",
+      "name": "createInvalidAccountIdError",
+      "message": "Invalid account ID for msgParam1."
+    },
+    "createCheckoutAlreadyOpenedError": {
+      "code": "9068",
+      "name": "createCheckoutAlreadyOpenedError",
+      "message": "Atlas Checkout already opened."
+    },
+    "createFailedToInitializeCheckoutError": {
+      "code": "9070",
+      "name": "createFailedToInitializeCheckoutError",
+      "message": "Failed to initialize Atlas Checkout iframe."
+    },
+    "createInvalidPaymentMethodError": {
+      "code": "9071",
+      "name": "createInvalidPaymentMethodError",
+      "message": "Invalid payment method: msgParam1."
+    },
+    "createInvalidDisplayPaymentMethodsError": {
+      "code": "9072",
+      "name": "createInvalidDisplayPaymentMethodsError",
+      "message": "Invalid displayPaymentMethods parameter."
+    },
+    "createDuplicatePaymentMethodsError": {
+      "code": "9073",
+      "name": "createDuplicatePaymentMethodsError",
+      "message": "Duplicate entries in displayPaymentMethods parameter are not allowed."
+    },
+    "createAtlasRequestNotInitialized": {
+      "code": "9075",
+      "name": "createAtlasRequestNotInitialized",
+      "message": "Atlas Request not initialized."
+    },
+    "createInvalidCountryError": {
+      "code": "9076",
+      "name": "createInvalidCountryError",
+      "message": "Invalid country parameter."
+    },
+    "createAtlasRequestAlreadyInitialized": {
+      "code": "9079",
+      "name": "createAtlasRequestAlreadyInitialized",
+      "message": "Atlas Request is already initialized."
+    },
+    "createInvalidSimulatorParameterError": {
+      "code": "9080",
+      "name": "createInvalidSimulatorParameterError",
+      "message": "Invalid simulator parameter."
+    },
+    "createInvalidPaysafecardConsumerIdParameterError": {
+      "code": "9081",
+      "name": "createInvalidPaysafecardConsumerIdParameterError",
+      "message": "Invalid Paysafecard consumer id parameter."
+    },
+    "createInvalidPaysafecashConsumerIdParameterError": {
+      "code": "9082",
+      "name": "createInvalidPaysafecashConsumerIdParameterError",
+      "message": "Invalid Paysafecash consumer id parameter."
+    },
+    "createInvalidSkrillConsumerIdParameterError": {
+      "code": "9083",
+      "name": "createInvalidSkrillConsumerIdParameterError",
+      "message": "Invalid Skrill consumer id parameter."
+    },
+    "createInvalidPaypalConsumerIdParameterError": {
+      "code": "9084",
+      "name": "createInvalidPaypalConsumerIdParameterError",
+      "message": "Invalid Paypal consumer id parameter."
+    },
+    "createInvalidInstantACHConsumerIdParameterError": {
+      "code": "9085",
+      "name": "createInvalidInstantACHConsumerIdParameterError",
+      "message": "Invalid Instant ACH consumer id parameter."
+    },
+    "createInvalidNetellerConsumerIdParameterError": {
+      "code": "9086",
+      "name": "createInvalidNetellerConsumerIdParameterError",
+      "message": "Invalid Neteller consumer id parameter."
+    },
+    "createInvalidSightlineConsumerIdParameterError": {
+      "code": "9087",
+      "name": "createInvalidSightlineConsumerIdParameterError",
+      "message": "Invalid Sightline consumer id parameter."
+    },
+    "createInvalidSightlineSSNParameterError": {
+      "code": "9088",
+      "name": "createInvalidSightlineSSNParameterError",
+      "message": "Invalid Sightline ssn parameter."
+    },
+    "createInvalidSightlineLast4SSNParameterError": {
+      "code": "9089",
+      "name": "createInvalidSightlineLast4SSNParameterError",
+      "message": "Invalid Sightline last4ssn parameter"
+    },
+    "createInvalidVippreferredConsumerIdParameterError": {
+      "code": "9090",
+      "name": "createInvalidVippreferredConsumerIdParameterError",
+      "message": "Invalid VIP Preferred consumer id parameter."
+    },
+    "createInvalidInstantAchConfigurationError": {
+      "code": "9091",
+      "name": "createInvalidInstantAchConfigurationError",
+      "message": "setupOptions.paymentMethodDetails.instantach should be provided when payout is true."
+    },
+    "createInvalidInstantAchEmailSubjectError": {
+      "code": "9092",
+      "name": "createInvalidInstantAchEmailSubjectError",
+      "message": "setupOptions.paymentMethodDetails.instantach.emailSubject should be provided when payout is true."
+    },
+    "createInvalidSkrillEmailSubjectError": {
+      "code": "9093",
+      "name": "createInvalidSkrillEmailSubjectError",
+      "message": "setupOptions.paymentMethodDetails.skrill.emailSubject should be provided when payout is true."
+    },
+    "createInvalidInstantAchEmailMessageError": {
+      "code": "9094",
+      "name": "createInvalidInstantAchEmailMessageError",
+      "message": "setupOptions.paymentMethodDetails.instantach.emailMessage should be provided when payout is true."
+    },
+    "createInvalidSkrillEmailMessageError": {
+      "code": "9095",
+      "name": "createInvalidSkrillEmailMessageError",
+      "message": "setupOptions.paymentMethodDetails.skrill.emailMessage should be provided when payout is true."
+    },
+    "createInvalidpaypalRecipientTypeError": {
+      "code": "9096",
+      "name": "createInvalidpaypalRecipientTypeError",
+      "message": "setupOptions.paymentMethodDetails.paypal.reciepientType should be provided when payout is true."
+    },
+    "createInvalidInstantACHPaymentIdParameterError": {
+      "code": "9097",
+      "name": "createInvalidInstantACHPaymentIdParameterError",
+      "message": "setupOptions.paymentMethodDetails.instantach.paymentId is required when payout is true."
+    },
+    "createInvalidDynamicDescriptorInMerchantDescriptorError": {
+      "code": "9098",
+      "name": "createInvalidDynamicDescriptorInMerchantDescriptorError",
+      "message": "Invalid parameter in merchantDescriptor.dynamicDescriptor"
+    },
+    "createInvalidPhoneInMerchantDescriptorError": {
+      "code": "9099",
+      "name": "createInvalidPhoneInMerchantDescriptorError",
+      "message": "Invalid parameter in merchantDescriptor.phone"
+    },
+    "createFailedToLoadAvailablePaymentMethods": {
+      "code": "9100",
+      "name": "createFailedToLoadAvailablePaymentMethods",
+      "message": "Failed to load available payment methods."
+    },
+    "createNoAvailablePaymentMethodsError": {
+      "code": "9101",
+      "name": "createNoAvailablePaymentMethodsError",
+      "message": "There are no available payment methods for this api key."
+    },
+    "createInsecurePageError": {
+      "code": "9109",
+      "name": "createInsecurePageError",
+      "message": "Insecure page. The page should be served over HTTPS and have a valid certificate."
+    },
+    "createInvalidCustomerIdError": {
+      "code": "9110",
+      "name": "createInvalidCustomerIdError",
+      "message": "Customer Id should be a valid string."
+    },
+    "createInvalidCustomerOptionsError": {
+      "code": "9111",
+      "name": "createInvalidCustomerOptionsError",
+      "message": "Customer options is not an object."
+    },
+    "createInvalidCustomerFirstNameError": {
+      "code": "9112",
+      "name": "createInvalidCustomerFirstNameError",
+      "message": "Customer firstName should be valid."
+    },
+    "createInvalidCustomerLastNameError": {
+      "code": "9113",
+      "name": "createInvalidCustomerLastNameError",
+      "message": "Customer lastName should be valid."
+    },
+    "createInvalidCustomerDateOfBirthError": {
+      "code": "9114",
+      "name": "createInvalidCustomerDateOfBirthError",
+      "message": "Customer dateOfBirth is not an object."
+    },
+    "createInvalidCustomerDateOfBirthDayError": {
+      "code": "9115",
+      "name": "createInvalidCustomerDateOfBirthDayError",
+      "message": "Customer dateOfBirth.day should be valid."
+    },
+    "createInvalidCustomerDateOfBirthMonthError": {
+      "code": "9116",
+      "name": "createInvalidCustomerDateOfBirthMonthError",
+      "message": "Customer dateOfBirth.month should be valid."
+    },
+    "createInvalidCustomerDateOfBirthYearError": {
+      "code": "9117",
+      "name": "createInvalidCustomerDateOfBirthYearError",
+      "message": "Customer dateOfBirth.year should be valid."
+    },
+    "createInvalidCustomerDateOfBirthLimitError": {
+      "code": "9118",
+      "name": "createInvalidCustomerDateOfBirthLimitError",
+      "message": "Customer dateOfBirth should be less than current date."
+    },
+    "createInvalidCustomerEmailError": {
+      "code": "9119",
+      "name": "createInvalidCustomerEmailError",
+      "message": "Customer email should be valid."
+    },
+    "createInvalidSkinError": {
+      "code": "9120",
+      "name": "createInvalidSkinError",
+      "message": "Invalid skin value."
+    },
+    "createInvalidCanEditAmountError": {
+      "code": "9121",
+      "name": "createInvalidCanEditAmountError",
+      "message": "Invalid canEditAmount value."
+    },
+    "createInvalidMerchantRefNumberError": {
+      "code": "9122",
+      "name": "createInvalidMerchantRefNumberError",
+      "message": "Invalid merchantRefNum value."
+    },
+    "createInvalidSimulatorError": {
+      "code": "9123",
+      "name": "createInvalidSimulatorError",
+      "message": "Invalid simulator value."
+    },
+    "createInvalidLiveModeError": {
+      "code": "9124",
+      "name": "createInvalidLiveModeError",
+      "message": "Invalid liveMode value."
+    },
+    "createInvalidThreeDsMerchantUrlError": {
+      "code": "9125",
+      "name": "createInvalidThreeDsMerchantUrlError",
+      "message": "Invalid ThreeDs MerchantUrl value."
+    },
+    "createInvalidDeviceChannelError": {
+      "code": "9126",
+      "name": "createInvalidDeviceChannelError",
+      "message": "Invalid ThreeDs DeviceChannel value."
+    },
+    "createInvalidMessageCategoryError": {
+      "code": "9127",
+      "name": "createInvalidMessageCategoryError",
+      "message": "Invalid ThreeDs MessageCategory value."
+    },
+    "createInvalidAuthenticationPurposeError": {
+      "code": "9128",
+      "name": "createInvalidAuthenticationPurposeError",
+      "message": "Invalid ThreeDs AuthenticationPurpose value."
+    },
+    "createInvalidbrowserDetailsError": {
+      "code": "9129",
+      "name": "createInvalidbrowserDetailsError",
+      "message": "Invalid or missing ThreeDs browserDetails properties."
+    },
+    "createInvalidtravelDetailsError": {
+      "code": "9130",
+      "name": "createInvalidtravelDetailsError",
+      "message": "Invalid or missing ThreeDs travelDetails properties."
+    },
+    "createMultiplePaymentMethodsError": {
+      "code": "9131",
+      "name": "createMultiplePaymentMethodsError",
+      "message": "Failed to launch checkout. Please contact website support for assistance."
+    },
+    "createMissingAccountIdsForSharedAPIKeyError": {
+      "code": "9132",
+      "name": "createMissingAccountIdsForSharedAPIKeyError",
+      "message": "Missing accountIds while launching with Shared API Key."
+    }
+  }

@@ -1,0 +1,48 @@
+@import '../../../../../styles/app/desktop/helpers/variables';
+
+.app-customized-payment {
+  .message-container {
+    color: var(--colorSecondary);
+    font-size: 0.875rem;
+    background-color: var(var(--cardSelectedBackgroundColor));
+    border: 1px solid var(--borderColor);
+    border-radius: 2px;
+    padding: 15px;
+    line-height: 1.5;
+    p {
+      margin: 0;
+      color: var(--colorSecondary);
+      word-break: break-word;
+      white-space: pre-line;
+    }
+  }
+  .cmb {
+    margin-bottom: 20px;
+  }
+  &.mobile {
+    .cmb {
+      margin-bottom: 15px;
+    }
+  }
+  .semi-bold {
+    font-size: 0.875rem !important;
+    color: var(--colorPrimary);
+  }
+  h4.section-heading {
+    font-weight: bold;
+  }
+}
+
+//IE - 10 & 11 Specific Styles
+@media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
+  .app-paysafecash {
+    .message-container {
+      color: #2d2341;
+      background-color: #fff;
+      border: 1px solid #d8d8d8;
+      p {
+        color: #2d2341;
+      }
+    }
+  }
+}

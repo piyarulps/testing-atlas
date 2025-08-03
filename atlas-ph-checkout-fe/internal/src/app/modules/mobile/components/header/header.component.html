@@ -1,0 +1,11 @@
+<div class="row">
+  <div class="col header">
+      <div class="img-wrapper">
+        <img [src]="setupConfigProvider.imageBank.brandLogo.url" *ngIf="setupConfigProvider.imageBank.brandLogo.isToShow" alt="brand-logo">
+      </div>
+    <h1 class="checkout-heading">
+      {{setupConfigProvider.payout ? setupConfigProvider.payoutHeading : setupConfigProvider.paymentHeading}}
+    </h1>
+    <i class="close-button psi psi-times-v1 psi-hover" (click)="close.emit()" alt="close button"></i>
+  </div>
+</div>

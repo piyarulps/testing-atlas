@@ -1,0 +1,82 @@
+.expiry-date {
+  .month-field,
+  .year-field {
+    position: relative;
+    display: inline-block;
+    width: calc(50% - 10px);
+  }
+
+  .month-field + .year-field {
+    margin-left: 15px;
+  }
+
+  .suggestion-list {
+    position: absolute;
+    top: 100%;
+    left: 10px;
+    z-index: 1000;
+    display: none;
+    float: left;
+    min-width: 75px;
+    max-height: 200px;
+    overflow-y: scroll;
+    overflow-x: hidden;
+    padding: 5px 0;
+    margin: 2px 0 0;
+    font-size: 14px;
+    text-align: left;
+    list-style: none;
+    background-color: #fff;
+    background-clip: padding-box;
+    border: 1px solid #ccc;
+    border: 1px solid rgba(0, 0, 0, 0.15);
+    border-radius: 4px;
+    -webkit-box-shadow: 0 6px 12px rgba(0, 0, 0, 0.175);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.175);
+    text-align: center;
+  }
+
+  .suggestion {
+    min-width: 75px;
+    padding: 5px;
+    text-align: center;
+    cursor: pointer;
+    &:hover {
+      background-color: #eee;
+    }
+    &:focus {
+      background-color: #ccc;
+    }
+  }
+
+  .focused {
+    background-color: #ccc !important;
+    border: none !important;
+  }
+
+  .show {
+    display: initial !important;
+  }
+}
+
+.form-control {
+  &:hover,
+  &:focus {
+    &:not(select) {
+      padding-bottom: 10px;
+    }
+  }
+}
+
+.form-control {
+  &.ng-dirty {
+    & ~ .form-label {
+      display: none;
+    }
+  }
+  &:focus {
+    & ~ .form-label {
+      display: none;
+    }
+  }
+}

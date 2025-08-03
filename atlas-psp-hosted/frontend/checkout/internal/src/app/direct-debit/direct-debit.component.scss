@@ -1,0 +1,217 @@
+@import "../../styles/payment-method-component";
+@import "../../styles/mixin.scss";
+@import "../../styles/variables.scss";
+
+span.form-input-container {
+  input {
+      padding-bottom: 16px;
+  }
+}
+
+.form-input-container {
+  input[checkout-input-validation], input.dropdown, select {
+    &:focus ~ .form-input-label, &:not(.empty) ~ .form-input-label {
+      top: 14px;
+      font-size: 12px;
+    }
+  }
+  input[disabled], select[disabled] {
+    ~ .form-input-label {
+      top: 14px;
+      font-size: 12px;
+    }
+  }
+  input.ng-invalid:not(.empty) {
+    & ~ .form-input-error {
+      display: block;
+      transform: none;
+    }
+  }
+}
+
+input {
+  &#country {
+    opacity: 0.5;
+  }
+}
+
+select {
+  height: 100%;
+  width: 100%;
+  font-size: 20px;
+  background-color: transparent;
+  border-radius: 0;
+  border: none;
+  border-left: solid 5px transparent;
+  border-right: solid 5px transparent;
+  box-shadow: none;
+  background-image: none;
+  cursor: pointer;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  text-indent: 0.01px;
+  text-overflow: ellipsis;
+  letter-spacing: -0.5px;
+  margin-left: 0;
+  margin-right: 0;
+  padding: 23px 20px 12px 20px;
+  & .hidden {
+    display: none;
+  }
+  &.empty:focus {
+    padding-bottom: 0;
+    padding-top: 0;
+    height: 25px;
+  }
+  &:disabled {
+    color: #333333;
+  }
+  &.ng-dirty {
+    &.ng-valid ~ .validation-marker {
+      background: #78e985;
+    }
+
+    &.ng-invalid ~ .validation-marker {
+      background: #eb6266;
+    }
+  }
+}
+.validation-marker {
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background: transparent;
+  width: 5px;
+  height: 100%;
+}
+
+fieldset {
+  display: block;
+  width: 100%;
+  float: left;
+  -webkit-margin-start: 0;
+  -webkit-margin-end: 0;
+  -webkit-padding-before: 0;
+  -webkit-padding-start: 0;
+  -webkit-padding-end: 0;
+  -webkit-padding-after: 0;
+  border: none;
+  margin: 0;
+  padding: 0;
+}
+
+.dropdown {
+  cursor: pointer;
+  color: transparent;
+  color: #333333 \9;
+  text-shadow: 0 0 0 #333333;
+  & ~ .arrow {
+    pointer-events: none;
+    position: absolute;
+    right: 20px;
+    top: 35px;
+    display: inline-block;
+    font-size: 8px;
+    border-style: solid;
+    border-width: 2px;
+    border-left: transparent !important;
+    border-bottom: transparent !important;
+    width: 1em;
+    height: 1em;
+    line-height: 0.5em;
+    margin: 0 0.5em;
+    @include transition(.25s ease-in-out, top .25s ease-in-out);
+    @include rotate(135);
+    @include transform-origin(75% 25%);
+  }
+  &:not(:focus) ~ .arrow {
+    border-top-color: #adadad !important;
+    border-right-color: #adadad !important;
+  }
+  &.selected {
+    & ~ .arrow {
+      top: 32px;
+      @include rotate(-45);
+    }
+    &:focus ~ .items {
+      outline: none;
+      display: block;
+    }
+    @media (max-width: 500px), (max-height: 700px) {
+      &:focus ~ .items {
+        bottom: 0;
+        top: auto;
+        .items-container {
+          position: absolute;
+          bottom: 60px;
+          border-top: 1px solid $border-color;
+          border-bottom: 0px solid transparent;
+        }
+        .items-mask {
+          position: absolute;
+          bottom: 0;
+        }
+      }
+    }
+  }
+  & ~ .items {
+    display: none;
+    width: 100%;
+    position: absolute;
+    top: 0;
+    left: -1px;
+    z-index: 1;
+    .items-mask {
+      background-color: #FFF;
+      opacity:0;
+      filter: alpha(opacity = 0) \9;
+      z-index: 10 \9;
+      height: 70px;
+      width: 100%;
+      display: block;
+    }
+    .items-container {
+      border: solid 1px $border-color;
+      border-top: 0 solid transparent;
+      max-height: 120px;
+      overflow-y: auto;
+      background: white;
+      width: 100%;
+      position: relative;
+    }
+    .item {
+      width: calc(100% - 52px);
+      height: 25px;
+      font-size: 20px;
+      padding: 6px 26px 7px 26px;
+      display: block;
+      text-align: left;
+      cursor: pointer;
+      color: #333;
+      &.selected {
+        background: rgba(102, 204, 153, .3);
+      }
+      &:hover {
+        background: #dddbe0;
+      }
+    }
+  }
+}
+
+@media (max-width: 500px), (max-height: 700px) {
+  .form-input-container {
+    input[checkout-input-validation], input.dropdown, select {
+      &:focus ~ .form-input-label, &:not(.empty) ~ .form-input-label {
+        top: 10px;
+      }
+    }
+    input[disabled], input.dropdown[disabled] {
+      ~ .form-input-label {
+        top: 10px;
+        font-size: 12px;
+      }
+    }
+  }
+}

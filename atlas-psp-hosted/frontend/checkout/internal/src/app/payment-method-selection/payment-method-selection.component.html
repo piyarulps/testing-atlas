@@ -1,0 +1,12 @@
+<div id="payment-method-selection-container" role="toolbar" aria-label="Payment method selection">
+    <button *ngFor="let paymentMethod of paymentMethods; let i = index"
+         [ngClass]="paymentMethod.paymentMethod"
+         [ngStyle]="{ 'cursor': isCheckoutComponentTransition() ? 'auto' : 'pointer' }"
+         (click)="redirectToPaymentMethod(i)"
+         class="payment-tab"
+         tabindex="-1" 
+         aria-pressed="false"
+         [attr.aria-label]="paymentMethod.paymentMethod"></button>
+    <div id="ink-bar"
+         [ngStyle]="{ 'background-color': setupConfigProvider.buttonColor }"></div>
+</div>

@@ -1,0 +1,363 @@
+@import '../../../../../styles/app/desktop/helpers/variables';
+@import '../../../../../styles/app/commons/variables';
+
+.app-direct-debit-saved-accounts {
+  .row {
+    &:first-child {
+      .card {
+        border-top: 1px solid var(--borderColor);
+        .card-header {
+          .card-heading-section {
+            border-top: 0;
+          }
+        }
+      }
+    }
+  }
+  .card {
+    background-color: var(--cardBackgroundColor);
+    border-color: var(--borderColor);
+    border: 0;
+    max-height: 40px;
+    transition: max-height 0.33s ease-out;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    &.selected {
+      background-color: var(--cardSelectedBackgroundColor);
+      max-height: 500px;
+      transition: max-height 0.33s ease-in;
+      .card-header {
+        border-bottom: 1px solid var(--borderColor);
+      }
+    }
+    .card-header {
+      padding: 0;
+      border-bottom: 0 !important;
+      background-color: transparent;
+      label {
+        font-size: 0.825rem;
+        color: var(--cardDetailsTextColor);
+        margin-bottom: 0;
+        span {
+          font-size: 0.875rem;
+          color: var(--cardDetailsSubTextColor);
+        }
+      }
+      .card-heading-section {
+        height: 38px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        position: relative;
+        border-top: 1px solid var(--borderColor);
+        label {
+          line-height: normal;
+        }
+        .radio {
+          label {
+            line-height: 22px;
+          }
+          div {
+            display: inline-flex;
+          }
+        }
+        &.border-bottom-cust {
+          border-bottom: 1px solid var(--saperator);
+          &:after {
+            content: '';
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            border-right: 1px solid var(--saperator);
+            border-bottom: 1px solid var(--saperator);
+            bottom: -7px;
+            transform: rotate(45deg);
+            left: 25px;
+            background-color: var(--cardSelectedBackgroundColor);
+            z-index: 2;
+          }
+        }
+      }
+      .vertical-line {
+        height: 0.75rem;
+        width: 1px;
+        background-color: color('grey', 'other-3');
+        margin: 0 0.5rem;
+        display: inline-block;
+        vertical-align: middle;
+      }
+    }
+    .card-body {
+      background-color: transparent;
+      padding: 1.25rem 0.9375rem 0 2.5rem;
+      position: relative;
+      .card-details {
+        h6.name {
+          font-size: 0.75rem;
+          color: var(--cardDetailsTextColor);
+          margin-bottom: 5px;
+          line-height: 1;
+        }
+        h6.address {
+          font-size: 0.75rem;
+          color: var(--cardDetailsTextColor);
+          margin-bottom: calc(#{$actual-form-group-mb});
+          line-height: 1.5;
+        }
+        .form-title {
+          color: var(--colorPrimary);
+          font-size: 0.75rem;
+          margin: 0;
+        }
+      }
+    }
+    .card-footer {
+      background-color: transparent;
+      border: none;
+      padding: 0 2.5rem 1rem 2.5rem;
+    }
+  }
+  .transition-cards {
+    opacity: 0;
+    animation: fadeIn 0.5s 1;
+    animation-fill-mode: forwards;
+
+    $total-items: 6;
+
+    // Set delay per List Item
+    @for $i from 1 through $total-items {
+      &:nth-child(#{$i}) {
+        animation-delay: 0.5s * $i;
+      }
+    }
+  }
+  &.mobile {
+    padding: 0;
+    border-top: 1px solid var(--borderColor) !important;
+    margin: 0 -15px;
+    .row {
+      .card {
+        border-top: 0 !important;
+        max-height: 65px;
+        &.selected {
+          max-height: 500px;
+        }
+        .card-header {
+          .card-heading-section {
+            border-top: 0;
+          }
+        }
+      }
+      &:last-child {
+        .card {
+          border-bottom: 0 !important;
+        }
+      }
+    }
+    .card {
+      border: 1px solid var(--borderColor) !important;
+      border-left: 0 !important;
+      border-right: 0 !important;
+      .card-header {
+        background-color: transparent !important;
+        .border-bottom {
+          border-bottom: 1px solid var(--borderColor) !important;
+        }
+        .radio {
+          margin-bottom: 0;
+          margin-right: 0;
+          label {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            &:before {
+              display: none !important;
+            }
+            img {
+              margin-right: 10px !important;
+            }
+            div {
+              display: inline-flex;
+              flex-wrap: wrap;
+              align-items: center;
+              line-height: 1;
+              width: 140px;
+              label {
+                line-height: normal !important;
+              }
+            }
+          }
+        }
+        .card-heading-section {
+          height: 64px !important;
+        }
+      }
+      .card-body {
+        padding: 0 1rem !important;
+        // background-color: #fff !important;
+        .card-details {
+          padding-top: 20px;
+        }
+      }
+      .card-footer {
+        // background-color: #fff !important;
+        border-top: none !important;
+        padding-left: 15px;
+        i {
+          color: #fff;
+        }
+      }
+    }
+    .form-group {
+      .radio {
+        padding-left: 0;
+      }
+    }
+  }
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.delete-confirmation-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  background-color: var(--rhsBackgroundColor);
+  z-index: 99;
+}
+
+.popup-overlay-container {
+  position: fixed;
+  width: $checkout-container-width-lg;
+  height: $checkout-container-height-lg;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  opacity: 0.2;
+  z-index: 1;
+  background: color('shades', 'black');
+}
+
+.edit-card-details-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background: var(--cardSelectedBackgroundColor);
+  z-index: 10;
+  padding: 15px;
+  overflow: hidden auto;
+}
+
+.error-msg {
+  margin-left: 15px;
+}
+
+.expiry-msg {
+  font-weight: 600;
+  font-size: 12px;
+  color: red;
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.mobile {
+  padding: 1.25rem 2.5rem;
+}
+
+.card-body {
+  .row {
+    .col {
+      border: 1px solid var(--borderColor);
+      margin: 0 15px 0 0;
+    }
+  }
+}
+
+.pagination {
+  a {
+    margin: 0 15px;
+  }
+}
+
+//IE - 10 & 11 Specific Styles
+@media all and (-ms-high-contrast: none), (-ms-high-contrast: active) {
+  .delete-confirmation-container,
+  .edit-card-details-container {
+    background: #fff;
+    height: 600px;
+    width: 660px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+  .app-direct-debit-saved-accounts {
+    .card {
+      background-color: #fafafa;
+      border-color: #d8d8d8;
+      &.selected {
+        background-color: #fff;
+        .card-header {
+          border-bottom: 1px solid #d8d8d8;
+        }
+      }
+      .card-header {
+        label {
+          color: #727272;
+          span {
+            color: #333;
+          }
+        }
+        .card-heading-section {
+          border-top: 1px solid #d8d8d8;
+          &.border-bottom-cust {
+            border-bottom: 1px solid #d8d8d8;
+            &:after {
+              content: '';
+              border-right: 1px solid #d8d8d8;
+              border-bottom: 1px solid #d8d8d8;
+              background-color: #fff;
+            }
+            div[class*='d-flex'] {
+              position: relative;
+              left: 47px;
+            }
+          }
+        }
+      }
+      .card-body {
+        background-color: transparent;
+        .card-details {
+          h6.name {
+            color: #727272;
+          }
+          h6.address {
+            color: #727272;
+          }
+        }
+      }
+      .card-footer {
+        background-color: transparent;
+      }
+    }
+  }
+  .card-body {
+    .row {
+      .col {
+        border: 1px solid #d8d8d8;
+      }
+    }
+  }
+}

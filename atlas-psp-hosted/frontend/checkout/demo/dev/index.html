@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Paysafe Checkout Dev Demo</title>
+    <script type="text/javascript">
+        window.paysafeCheckoutPreloadEnvironmentUrl = location.protocol + "//" + location.host + "/";
+    </script>
+    <script src="../../v1/latest/paysafe.checkout.min.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+    <h>Paysafe Checkout</h>
+    <div>
+        <select id="apiKeyChoice">
+            <option value="dev">API Key DEV</option>
+            <option value="qa" selected="selected">API Key QA</option>
+            <option value="test">API Key TEST</option>
+            <option value="prod">API Key PROD</option>
+        </select>
+        <select id="accountIdChoice">
+            <option value="dev">Account ID DEV</option>
+            <option value="qa" selected="selected">Account ID QA</option>
+            <option value="test">Account ID TEST</option>
+            <option value="prod">Account ID PROD</option>
+        </select>
+    </div>
+    <div>
+      <label for="should-use-threeDS">Use ThreeDS V2: </label>
+      <input class="form-control" id="should-use-threeDS"  type="checkbox" />
+    </div>
+    <div>
+        <label for="input-key">Single use profile token: </label>
+        <input class="form-control" id="input-profile-token" type="text" oninput="charCountUpdate(this.value)"/>
+        <span id="char-count"></span>
+    </div>
+    <div>
+        <label for="input-show-save-card">Show save card checkboxes: </label>
+        <input class="form-control" id="input-show-save-card" type="checkbox" />
+    </div>
+    <div>
+        <label for="input-order-total">Hide order total: </label>
+        <input class="form-control" id="input-order-total" type="checkbox" />
+    </div>
+    <div>
+      <label for="mask-cvv">Mask CVV: </label>
+      <input class="form-control" id="mask-cvv" type="checkbox" />
+  	</div>
+  	<div>
+      <label for="force-threeDS-V1">Force ThreeDS V1: </label>
+      <input class="form-control" id="force-threeDS-V1"  type="checkbox" />
+    </div>
+    <button onclick="setupCheckout()">Click for setup</button>
+    <script type="text/javascript" src="./demo.js"></script>
+</body>
+</html>

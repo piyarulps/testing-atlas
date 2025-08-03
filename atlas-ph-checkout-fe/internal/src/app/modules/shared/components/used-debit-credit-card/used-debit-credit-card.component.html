@@ -1,0 +1,174 @@
+<div class="app-used-debit-credit-card" [class.mobile]="isMobileLayout">
+  <div
+    class="row" [class.transition-cards]="!isMobileLayout"
+    *ngFor="let savedCard of visibleCards; let i = index"
+  >
+    <div class="col-sm-12">
+      <div class="card" [class.selected]="savedCard === selectedCard">
+        <div class="card-header" (click)="selectCard(savedCard)">
+          <div class="row form-group m-0">
+            <div class="col">
+              <div class="card-heading-section" [class.border-bottom-cust]="savedCard === selectedCard">
+                <div>
+                  <div class="radio">
+                    <input
+                      type="radio"
+                      [id]="'radio' + (i + 1)"
+                      [checked]="savedCard === selectedCard"
+                      name="radio"
+                      (click)="selectCard(savedCard)"
+                    />
+                    <label [attr.for]="'radio' + (i + 1)">
+                      <img
+                        [src]="savedCard.card.cardImage"
+                        width="22px"
+                        *ngIf="savedCard.card.cardImage"
+                        class="mr-1"
+                      />
+                      <div>
+                        ending with <span class="pl-1"> {{ savedCard.card.lastDigits }}</span>
+                        <label *ngIf="isMobileLayout">Exp: <span>{{ getExpiryDate(savedCard) }}</span></label>
+                      </div>
+                    </label>
+                  </div>
+                </div>
+                <div *ngIf="!isMobileLayout">
+                  <label>Exp: <span>{{ getExpiryDate(savedCard) }}</span></label>
+                </div>
+                <div class="d-flex" *ngIf="savedCard === selectedCard">
+                  <a (click)="editCard(savedCard)" *ngIf="!isPayOut">Edit</a>
+                  <div class="vertical-line" *ngIf="isPayOut ? false : !accountConfig?.removeDeleteButton"></div>
+                  <a (click)="showDeleteCardConfirmation(savedCard)" *ngIf="isPayOut ? !accountConfig?.allowOnlySavedCardsForWithdrawl : !accountConfig?.removeDeleteButton">Delete</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card-body" *ngIf="savedCard === selectedCard">
+          <div class="card-details">
+            <div class="row">
+              <div class="col-sm-12">
+                <div class="expiry-msg" *ngIf="selectedCard.expired">
+                  This card has been expired please modify the details to use it
+                  further or delete it.
+                </div>
+                <h6 class="name capitalize">
+                  {{ selectedCard.card.holderName }}
+                </h6>
+                <h6 class="address">
+                  {{ addressService.getAddressString(selectedAddress) }}
+                </h6>
+              </div>
+            </div>
+            <div class="row">
+              <div class="col-6">
+                <div class="form-group adjust" [formGroup]="savedCardForm">
+                  <input
+                    id="{{ 'securitycode' + (i + 1) }}"
+                    type="password"
+                    class="form-control pr-3"
+                    [attr.disabled]="selectedCard.expired"
+                    [class.empty]="savedCardForm.controls.cvv?.value?.length === 0"
+                    formControlName="cvv"
+                    maxlength="3"
+                    autocomplete="off"
+                    name="securityCode"
+                    onPaste="return false"
+                    [mask]="cvvMask"
+                    [guide]="false"
+                    pattern="[0-9]*" 
+                    inputmode="numeric"
+                  />
+                  <label class="form-label" for="{{ 'securitycode' + (i + 1) }}"
+                    >CVV</label
+                  >
+                  <img
+                    src="assets/images/CVV.png"
+                    class="security-code cvv"
+                    height="15px"
+                  />
+                  <div
+                    class="form-field-error"
+                    *ngIf="
+                      savedCardForm.controls.cvv.invalid &&
+                      savedCardForm.controls.cvv.dirty
+                    "
+                  >
+                    Please Enter CVV/Security code
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card-footer" *ngIf="savedCard === selectedCard">
+          <div class="row">
+            <div class="col-sm-12">
+              <button
+                class="btn btn-primary"
+                [disabled]="selectedCard.expired || !paymentHandleService.isValidAmount"
+                tabindex="0"
+                (click)="pay()"
+              >
+                <i
+                  class="lock-icon vertical-baseline psi psi-lock-v1 mr-1"
+                  *ngIf="!setupConfigProvider.payout"
+                ></i>
+                <span class="pr-1" *ngIf="setupConfigProvider.payout; else checkoutText"
+                  >Withdraw</span
+                >
+                <ng-template #checkoutText>Pay</ng-template>
+                {{ setupConfigProvider.displayButtonAmount }}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div
+    class="row mb-2 pagination"
+    *ngIf="canShowPrevPageLink() || canShowNextPageLink()"
+  >
+    <div class="col-6">
+      <a  *ngIf="canShowPrevPageLink()" (click)="prevPage()"
+        ><i class="psi psi-chevron-left-v1"></i>Prev</a
+      >
+    </div>
+    <div class="col-6 text-right">
+      <a  *ngIf="canShowNextPageLink()" (click)="nextPage()"
+        >Next<i class="psi psi-chevron-right-v1"></i></a
+      >
+    </div>
+  </div>
+</div>
+
+<div class="edit-card-details-container" *ngIf="cardBeingEdited" [class.mobile]="isMobileLayout">
+  <app-edit-card-details
+    (ok)="closeEditCard()"
+    (cancel)="cardBeingEdited = null"
+    [card]="cardBeingEdited"
+  ></app-edit-card-details>
+</div>
+
+<div
+  [ngClass]="{
+    'delete-confirmation-container': !isMobileLayout && cardToBeDeleted,
+    'pop-up-overlay': isMobileLayout,
+    'slide-up': isMobileLayout && cardToBeDeleted,
+    'slide-down': isMobileLayout && !cardToBeDeleted
+  }"
+>
+  <div [class.checkout-app-pop-up]="isMobileLayout">
+    <div [class.pop-up-container]="isMobileLayout">
+      <app-delete-card
+        *ngIf="cardToBeDeleted"
+        [cardLastDigits]="cardToBeDeleted.card.lastDigits"
+        (cancel)="cardToBeDeleted = null"
+        (ok)="deleteCard()"
+      >
+      </app-delete-card>
+    </div>
+  </div>
+</div>
+<div class="popup-overlay-container" *ngIf="cardToBeDeleted"></div>

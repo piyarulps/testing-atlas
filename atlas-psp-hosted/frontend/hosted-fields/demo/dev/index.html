@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script src="../../v1/latest/paysafe.min.js"></script>
+    <link rel="stylesheet" type="text/css" href="./styles.css">
+  </head>
+  <body>
+    <div id="container">
+      <div id="payByCard" class="formRow">Pay by Card</div>
+      <div class="formRow inline">Separator</div>
+      <div class="formRow inline">Expiry date</div>
+      <br/>
+      <select id="separatorChoice">
+        <option value=" ">space</option>
+        <option value="">none</option>
+        <option value="-">dash</option>
+      </select>
+      <select id="expiryDateChoice">
+        <option value="date">expiry date</option>
+        <option value="month+year">expiry month + year</option>
+      </select>
+      <br/>
+      <label id="optionalCvvLabel" for="optionalCvv">optional cvv</label>
+      <input id="optionalCvv" type="checkbox" value="true" class="checkbox">
+      <label id="maskCvvLabel" for="optionalCvv">mask cvv</label>
+      <input id="maskCvv" type="checkbox" value="true" class="checkbox">
+      <div>
+        <select id="apiKeyChoice">
+          <option value="dev">API Key DEV</option>
+          <option value="qa" selected="selected">API Key QA</option>
+          <option value="test">API Key TEST</option>
+          <option value="prod">API Key PROD</option>
+        </select>
+        <select id="accountIdChoice">
+          <option value="dev">Account ID DEV</option>
+          <option value="qa" selected="selected">Account ID QA</option>
+          <option value="test">Account ID TEST</option>
+          <option value="prod">Account ID PROD</option>
+        </select>
+      </div>
+      <div>
+        <label id="isThreeDsLabel" for="isThreeDs">3DS</label>
+        <input id="isThreeDs" type="checkbox" value="true" checked class="checkbox"/>
+        <label id="isThreeDsV2Label" for="isThreeDsV2">3DS V2</label>
+        <input id="isThreeDsV2" type="checkbox" class="checkbox"/>
+        <label id="forceThreeDsV1Label" for="forceThreeDsV1">force 3DS V1</label>
+        <input id="forceThreeDsV1" type="checkbox" class="checkbox"/>
+      </div>
+      <div id="cardNumber" class="formRow inputField" x-paysafe="card-number"></div>
+      <div id="expiryDateAndCvvContainer" class="formRow">
+        <div id="expiryMonth" class="inputField" x-paysafe="expiry-month"></div>
+        <div id="expiryYear" class="inputField" x-paysafe="expiry-year"></div>
+        <div id="expiryDate" class="inputField" x-paysafe="expiry-date"></div>
+        <div id="cvv" class="inputField" x-paysafe="cvv"></div>
+      </div>
+      <div id="nameOnCard" class="formRow inputField">
+        <input placeholder="Name on card"/>
+      </div>
+      <div id="email" class="formRow inputField">
+        <input placeholder="Email"/>
+      </div>
+      <div id="rememberMe" class="formRow">
+        <div id="rememberMeHeader">Remember me</div>
+        <div id="rememberMeHint">Remember my details on this device to enable me to pay faster next time.</div>
+      </div>
+      <div id="payNow">PAY NOW</div>
+    </div>
+    <div id="console"></div>
+    <script type="text/javascript" src="./polyfills.js"></script>
+    <script type="text/javascript" src="./demo.js"></script>
+  </body>
+</html>

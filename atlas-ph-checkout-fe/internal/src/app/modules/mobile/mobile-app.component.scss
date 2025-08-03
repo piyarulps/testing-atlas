@@ -1,0 +1,177 @@
+@import '../../../styles/app/mobile/index';
+@import '../../../../src/styles/app/mobile/helpers/variables';
+@import '../../../../src/styles/app/mobile/helpers/mixins';
+
+$fixedAreaHeight: 112px; // height of Amount and Heading section
+.mobile-app-component {
+  background-color: var(--rhsBackgroundColor);
+  height: 100vh;
+  overflow: hidden;
+  padding-bottom: 0;
+  .pos-top-fixed {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 9;
+  }
+  .content-area {
+    margin-top: $fixedAreaHeight;
+    overflow-y: auto;
+    height: calc(100vh - 180px);
+    min-height: 400px;
+  }
+  .hideScroll {
+    overflow: hidden !important;
+    height: auto !important;
+  }
+}
+
+.mobile-threed-window {
+  .content {
+    width: 100%;
+    height: 89vh;
+    z-index: 99999 !important;
+    iframe {
+      height: 100%;
+      width: 100%;
+      border: none;
+      background: #fff;
+    }
+  }
+}
+
+.psi-exclamation-circle-md {
+  font-size: 48px;
+  color: color('shades', 'error');
+}
+
+.popup-overlay-container {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  opacity: 0.5;
+  z-index: 10;
+  background-color: var(--rhsBackgroundColor);
+}
+
+.salvage-flow-alert {
+  app-salvage-alert {
+    display: block;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 70px;
+    z-index: 11;
+    background-color: var(--rhsBackgroundColor);
+  }
+}
+
+.popup-overlay-container {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  text-align: center;
+  opacity: 0.2;
+  z-index: 0;
+  background: rgba($color: #000000, $alpha: 0.6);
+}
+.popup-confirmation-container {
+  .content {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 70px;
+    background-color: var(--rhsBackgroundColor); // $main-container-bg-color;
+    //border-radius: 4px;
+    z-index: 25;
+    p {
+      font-size: 0.75rem;
+      color: var(--descTextColor); //color: color("grey", "lighten-2");
+      margin: 0;
+    }
+  }
+  &.transaction-progress {
+    .content {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      z-index: 999;
+      .wrapper {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        h2 {
+          font-size: 1.25rem;
+          color: var(--descTextColor);
+        }
+        p {
+          font-size: 1rem;
+        }
+      }
+    }
+  }
+}
+
+.loader-container {
+  position: fixed;
+  top: 150px;
+  left: 50%;
+  height: 100%;
+  z-index: 100;
+  transform: translateX(-50%);
+}
+
+.checkout-progress {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  top: 0px;
+  left: 0;
+  z-index: 99999;
+  padding-top: 15%;
+  background: var(--rhsBackgroundColor);
+  transform: translateZ(0);
+  transform: translate3d(0, 0, 0);
+}
+
+@media screen and (min-device-width: 481px) and (max-device-width: 850px) and (orientation: landscape) {
+  .mobile-app-component {
+    height: 100vh;
+    .content-area {
+      height: calc(100vh - 172px) !important;
+      width: 100%;
+    }
+  }
+}
+
+@media screen and (max-device-width: 599px) {
+  $fixedAreaHeight: 138px;
+  .withdrawl {
+    .content-area {
+      height: calc(100vh - 202px) !important;
+      margin-top: $fixedAreaHeight;
+    }
+  }
+}
+.alert-message {
+  position: fixed;
+  top: 60px;
+  left: 0;
+  right: 0;
+  z-index: 999;
+  background-color: #f2f2d7;
+  text-align: center;
+  p {
+    margin: 0.5rem;
+  }
+}

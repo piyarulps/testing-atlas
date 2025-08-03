@@ -1,0 +1,75 @@
+<div id="accordion" class="pay-with" *ngIf="paymentMethodsProcessed">
+  <div class="row custom-bg">
+    <div class="col border-bottom">
+      <h2 class="mb-0">{{ heading }}</h2>
+    </div>
+  </div>
+  <div *ngFor="let payment of paymentMethods; let i = index">
+    <div class="row" id="{{payment.id}}">
+      <div class="col card border-bottom" [class.selected]="(payment.id === selectedPaymentMethod.id)">
+        <div class="card-header border-0" (click)="selectPaymentMethod($event, payment);">
+          <div>
+            <img *ngIf="payment.showImage" src="{{setupConfigProvider?.theme === 'dark'? payment.imageDark : payment.image}}"
+              srcset="{{payment.imageSrcSet}}" class="pay-with-icon img-fluid" alt="{{payment.imageAlt}}"
+              [style.height]="payment.height" [style.width]="payment.width">
+            <span class="option-name" *ngIf="!payment.showImage">{{payment.description}}</span>
+            <p class="offers" *ngIf="payment.offer">{{payment.offer}}</p>
+          </div>
+          <i class="psi arrow psi-chevron-down" [class.rotate]="(payment.id === selectedPaymentMethod.id)"></i>
+        </div>
+        <div class="card-body" [ngClass]="{'card-expand': payment.id === selectedPaymentMethod.id, 'card-collapse': !(payment.id === selectedPaymentMethod.id)}">
+          <div class="row">
+            <div class="col pb-15" *ngIf="selectedPaymentMethod === payment" [ngClass]="{'pb-15': selectedPaymentMethod?.id != 'card'}">
+              <mobile-app-credit-debit-cards #cardComponent *ngIf="selectedPaymentMethod?.id === 'card'"></mobile-app-credit-debit-cards>
+              <mobile-app-direct-debit #directdebitComponent *ngIf="allDirectDebitPaymentMethods.indexOf(selectedPaymentMethod?.id?.toUpperCase()) !== -1">
+              </mobile-app-direct-debit>
+              <app-sightline [paymentHandle]="paymentHandle" #sightline *ngIf="selectedPaymentMethod.id === 'sightline'"></app-sightline>
+              <app-vippreferred [paymentHandle]="paymentHandle" #vippreferred *ngIf="selectedPaymentMethod.id === 'vippreferred'"></app-vippreferred>
+              <app-paysafecash [isDirectRedirect]="isDirectRedirect" [paymentHandle]="paymentHandle" #paysafecash *ngIf="selectedPaymentMethod.id === 'paysafecash'"></app-paysafecash>
+              <app-paysafecard [isDirectRedirect]="isDirectRedirect" [paymentHandle]="paymentHandle" #paysafecard *ngIf="selectedPaymentMethod.id === 'paysafecard'"></app-paysafecard>
+              <app-skrill [isDirectRedirect]="isDirectRedirect" [paymentHandle]="paymentHandle" #skrill *ngIf="selectedPaymentMethod.id === 'skrill'"></app-skrill>
+              <app-instantach [isDirectRedirect]="isDirectRedirect" [paymentHandle]="paymentHandle" #instantach *ngIf="selectedPaymentMethod.id === 'instantach'"></app-instantach>
+              <app-neteller [isDirectRedirect]="isDirectRedirect" #neteller *ngIf="selectedPaymentMethod.id === 'neteller'"></app-neteller>
+              <app-paypal [isDirectRedirect]="isDirectRedirect" [paymentHandle]="paymentHandle" *ngIf="selectedPaymentMethod?.id === 'paypal'"></app-paypal>
+              <app-interac [paymentHandle]="paymentHandle" #interac *ngIf="selectedPaymentMethod.id === 'interac'"></app-interac>
+              <app-custom-payment-method [selectedPaymentMethod]="selectedPaymentMethod" *ngIf="selectedPaymentMethod?.type === 'custom'"></app-custom-payment-method>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <ng-container *ngIf="!isPayOut">
+    <ng-container *ngFor="let payment of customPaymentMethods; let i = index">
+      <div>
+        <div class="row" id="{{payment.id}}">
+          <div class="col card border-bottom" [class.selected]="(payment.id === selectedPaymentMethod.id)">
+            <div class="card-header border-0" (click)="selectPaymentMethod($event, payment);">
+              <div>
+                <img src="{{payment?.logoUrl}}" srcset="{{payment?.logoUrl}}" class="pay-with-icon"
+                  alt="{{payment?.logoUrl}}" height="30px">
+                <span class="option-name" *ngIf="!payment.showImage">{{payment?.description}}</span>
+                <p class="offers text-truncate" *ngIf="payment.offer">{{payment?.offer}}</p>
+              </div>
+              <i class="psi arrow psi-chevron-down" [class.rotate]="(payment.id === selectedPaymentMethod.id)"></i>
+            </div>
+            <div class="card-body" [ngClass]="{'card-expand': payment.id === selectedPaymentMethod.id, 'card-collapse': !(payment.id === selectedPaymentMethod.id)}">
+              <div class="row">
+                <div class="col pb-15" *ngIf="selectedPaymentMethod === payment" [ngClass]="{'pb-15': selectedPaymentMethod?.id != 'card'}">
+                  <app-custom-payment-method [selectedPaymentMethod]="selectedPaymentMethod" *ngIf="selectedPaymentMethod?.type === 'custom'"></app-custom-payment-method>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ng-container>
+  </ng-container>
+</div>
+<!-- <div class="loader" *ngIf="!paymentMethodsProcessed">
+      <app-section-loader></app-section-loader>
+    </div> -->
+<div class="loader loader-container text-center" *ngIf="!paymentMethodsProcessed">
+  <app-loader></app-loader>
+  Please Wait......
+</div>

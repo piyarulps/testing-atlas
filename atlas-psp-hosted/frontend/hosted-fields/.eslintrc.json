@@ -1,0 +1,12 @@
+{
+  "plugins": ["paysafe"],
+  "extends": ["plugin:paysafe/recommended"],
+  "overrides": [
+    {
+      "files": ["*"],
+      "rules": {
+        "import/extensions": "off"
+      }
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Paysafe Checkout Dev APM Demo</title>
+    <script type="text/javascript">
+      window.paysafeCheckoutPreloadEnvironmentUrl = location.protocol + "//" + location.host + "/";
+    </script>
+    <script src="../../../v1/latest/paysafe.checkout.min.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <style type="text/css">
+        body {
+            font-family: Tahoma;
+        }
+        form, div {
+            margin-bottom: 10px;
+        }
+
+    </style>
+</head>
+<body>
+<h1>Paysafe Checkout Dev APM Demo</h1>
+<form id="setup-form">
+    <div>
+        <label for="input-locale">Locale: </label>
+        <select class="form-control" id="input-locale">
+            <option selected value="en_US">en_US</option>
+            <option value="fr_CA">fr_CA</option>
+        </select>
+    </div>
+
+    <div>
+        <label for="input-currency">Currency: </label>
+        <select class="form-control" id="input-currency">
+            <option selected value="CAD">CAD</option>
+            <option value="EUR">EUR</option>
+            <option value="USD">USD</option>
+        </select>
+    </div>
+
+    <div>
+        <label for="input-simulator">Simulator: </label>
+        <select class="form-control" id="input-simulator">
+            <option selected value="">None</option>
+            <option value="INTERNAL">Internal</option>
+            <option value="EXTERNAL">External</option>
+        </select>
+    </div>
+
+    <div>
+        <label for="input-paypal">PayPal: </label>
+        <select class="form-control" id="input-paypal">
+            <option selected value="">None</option>
+            <option value="INSTRUMENT_DECLINED">INSTRUMENT_DECLINED</option>
+        </select>
+    </div>
+    
+    <div>
+        <label for="input-key">Single use profile token: </label>
+        <input class="form-control" id="input-profile-token" type="text" />
+    </div>
+
+    <div>
+        <label for="input-show-save-card">Show save card checkboxes: </label>
+        <input class="form-control" id="input-show-save-card" type="checkbox" />
+    </div>
+    
+    <div>
+      <label for="should-use-threeDS-V2">Use ThreeDS V2: </label>
+      <input class="form-control" id="should-use-threeDS-V2"  type="checkbox" />
+    </div>
+    
+    <div>
+      <label for="force-threeDS-V1">Force ThreeDS V1: </label>
+      <input class="form-control" id="force-threeDS-V1"  type="checkbox" />
+    </div>
+
+    <div>
+        <button onclick="setupCheckout()">Click for setup</button>
+    </div>
+</form>
+<script type="text/javascript" src="./demo.js"></script>
+</body>
+</html>

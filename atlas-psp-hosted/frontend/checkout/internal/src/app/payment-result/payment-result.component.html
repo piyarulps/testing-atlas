@@ -1,0 +1,25 @@
+<div id ="payment-result" class="modal-form" [ngClass]="paymentStatusClass">
+    <div class="payment-result-container" tabindex="4" [attr.aria-label]="ariaLabel">
+        <p id="payment-result-title"
+           [innerText]="modalStateService.paymentNoteTitle !== undefined ? modalStateService.paymentNoteTitle : paymentTitle"></p>
+
+        <div *ngIf="!modalStateService.hasCustomDetails && modalStateService.checkoutFormState === 'success_result'
+                  && modalStateService.paymentResultSuccessDetails"
+           class="payment-result-details"
+           [innerHtml]="modalStateService.paymentResultSuccessDetails"></div>
+        <div *ngIf="modalStateService.hasCustomDetails && modalStateService.checkoutFormState === 'success_result'
+                  && modalStateService.paymentResultSuccessDetails"
+           class="payment-result-details"
+           [innerText]="modalStateService.paymentResultSuccessDetails"></div>
+
+        <div *ngIf="modalStateService.paymentNote" class="payment-result-note-container">
+            <p class="payment-result-note" [innerText]="modalStateService.paymentNote"></p>
+        </div>
+    </div>
+    <checkout-button-area 
+        [paymentButtonLabel]="paymentButtonLabel"
+        buttonId="payment-button"
+        [isAmountVisible]="false">
+    </checkout-button-area>
+</div>
+
